@@ -1,0 +1,407 @@
+---
+// Dark case study template, quick functional prototype of Figma
+// "Case — Maggese — Dark v2 — Desktop 1440". Grey boxes are placeholders
+// for media still to be produced. Interactions: scroll-drawn thread,
+// before/after toggle, strategy walkthrough modal, review video tap.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/sections/Nav.astro';
+import NavMobile from '../../components/sections/NavMobile.astro';
+import Footer from '../../components/sections/Footer.astro';
+
+const cal = "https://cal.com/mattia-cs92ne/15min";
+const wapp = "https://wa.me/393287365069?text=Hi%20Mattia%2C%20I%27m%20interested%20in%20working%20together%21";
+const meta = [
+  ["Client", "Chef Fabrizio Marino"],
+  ["Place", "San Miniato, Tuscany"],
+  ["Role", "Strategy, design & dev"],
+  ["Delivered", "2 brands · Maggese site"],
+];
+const results = [
+  { label: "Conversion rate", long: "Conversion rate, site visit to booking", value: "26%", down: false },
+  { label: "Bookings", long: "More bookings", value: "21%", down: false },
+  { label: "Cancellations", long: "Fewer cancellations", value: "27%", down: true },
+];
+const flow = [
+  ["A diner wants a table", "Chef’s Instagram", "Messages the chef to book. Waits for a reply between services."],
+  ["A brand wants a consultant", "Restaurant inbox", "Emails the restaurant. Sits between reservation requests."],
+  ["A school wants a class", "Restaurant phone", "Calls during service. Nobody can talk."],
+  ["The result", "One door for everything", "Slow replies, lost bookings, and a chef nobody could hire directly."],
+];
+---
+<Base
+  title="Ristorante Maggese case study (dark) | Mattia Bernini"
+  description="Brand strategy and website for Ristorante Maggese and Chef Fabrizio Marino, San Miniato."
+  noindex
+>
+  <Nav />
+  <NavMobile />
+  <main class="cs">
+    <div class="cs-col">
+      <div class="cs-thread" aria-hidden="true"><div class="cs-thread__fill"></div></div>
+
+      <!-- HERO -->
+      <header class="cs-hero">
+        <div class="cs-hero__l">
+          <a class="cs-back" href="/#work">← All work</a>
+          <div class="cs-tag">CASE STUDY · HOSPITALITY · 2026</div>
+          <h1 class="cs-h1">One chef, two brands, and a restaurant that fills tables.</h1>
+          <p class="cs-lead">Chef Fabrizio Marino’s restaurant and his own name were blended into one brand. Diners, students and clients all knocked on the same door. I split them into two brands that each do one job.</p>
+          <a class="cs-btn" href={cal} target="_blank" rel="noopener"><img src="/images/profile-p-500.webp" alt="" />Book your call</a>
+        </div>
+        <aside class="cs-card cs-project">
+          <div class="cs-eyebrow is-grey">PROJECT</div>
+          <div class="cs-project__name">Maggese + Marino</div>
+          <dl>
+            {meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div><dt>Live</dt><dd><a href="https://ristorantemaggese.it" target="_blank" rel="noopener">ristorantemaggese.it ↗</a></dd></div>
+          </dl>
+          <div class="cs-eyebrow is-grey cs-project__res">THE RESULTS</div>
+          {results.map((r) => (
+            <div class="cs-project__row"><span>{r.label}</span><i></i><b>{r.down ? "↘" : "↗"} {r.value}</b></div>
+          ))}
+        </aside>
+      </header>
+
+      <div class="cs-glow">
+        <img src="/images/maggese_design-1.jpg" alt="Maggese home page with a grid of dishes around the line Cucina. Agricola. Spontanea." />
+        <span class="cs-note">▶ HERO LOOP · browser frame · dish-grid drag + homepage scroll · 12–15s, autoplay, muted</span>
+      </div>
+
+      <!-- 01 CHALLENGE -->
+      <section class="cs-ch" data-node>
+        <div class="cs-eyebrow">01 — THE CHALLENGE</div>
+        <h2 class="cs-h2">Two businesses, one blurred brand.</h2>
+        <div class="cs-split">
+          <div>
+            <p class="cs-body">Maggese was Chef Marino’s restaurant, and everything went through it. Consultancy came in through the restaurant, teaching gigs through the restaurant, and guests tried to book tables through the chef. Neither brand could do its job.</p>
+            <ul class="cs-list">
+              <li>Consulting and teaching requests landing in the restaurant inbox</li>
+              <li>Diners trying to book a table through the chef</li>
+              <li>Chef Marino’s name never working as a brand of its own</li>
+            </ul>
+            <div class="cs-ph" style="aspect-ratio:16/9">BEFORE · old website, homepage screenshot</div>
+          </div>
+          <div class="cs-card cs-flow">
+            <div class="cs-eyebrow is-grey">WHERE REQUESTS LANDED · BEFORE</div>
+            {flow.map(([t, s, d]) => (
+              <div class="cs-flow__step"><span class="cs-flow__dot"></span><div><b>{t}</b><small>{s}</small><p>{d}</p></div></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 STRATEGY -->
+      <section class="cs-ch" data-node>
+        <div class="cs-eyebrow">02 — THE STRATEGY</div>
+        <h2 class="cs-h2">Split the chef from the restaurant.</h2>
+        <p class="cs-body cs-narrow">Two brands, one job each. Maggese sells the table and the experience. Marino sells the chef: consultancy, teaching and events. Each with its own name, voice and front door.</p>
+        <div class="cs-board">
+          <img src="/images/case-maggese_board.jpg" alt="Strategy whiteboard: sticky notes reading Cucina. Agricola. Spontanea., Own the Chef Marino name, Guests want the farm story, Make booking easy." />
+          <button class="cs-board__hot" type="button" data-open-modal aria-label="Watch me walk through it, 1 minute 20"></button>
+        </div>
+        <div class="cs-grid3">
+          <div class="cs-card cs-pillar"><div class="cs-eyebrow">MAGGESE · THE RESTAURANT</div><p>Tables, menus and the farm-to-plate experience in San Miniato.</p></div>
+          <div class="cs-card cs-pillar"><div class="cs-eyebrow">MARINO · THE CHEF</div><p>Consultancy, teaching and events. The chef, bookable directly.</p></div>
+          <div class="cs-card cs-pillar"><div class="cs-eyebrow">SHARED ROOT</div><p>Cucina agricola spontanea: the philosophy underneath both brands.</p></div>
+        </div>
+      </section>
+
+      <!-- 03 DESIGN -->
+      <section class="cs-ch" data-node>
+        <div class="cs-eyebrow">03 — THE DESIGN</div>
+        <h2 class="cs-h2">Maggese: food forward.</h2>
+        <div class="cs-split">
+          <div>
+            <p class="cs-body">A calm, avant-garde website that leads with the food and gives guests a first taste of the experience before they arrive.</p>
+            <div class="cs-comment">
+              <img src="/images/client_fab.webp" alt="" />
+              <div><b>Fabrizio Marino · on Design</b><q>Comment pending.</q><small>Ask Fabrizio: how do guests react to the new website?</small></div>
+            </div>
+          </div>
+          <div class="cs-card cs-ba" data-ba="after">
+            <div class="cs-ba__toggle">
+              <button type="button" data-ba-set="before">Before</button>
+              <button type="button" data-ba-set="after">After</button>
+            </div>
+            <div class="cs-ba__view">
+              <div class="cs-ba__before cs-ph">BEFORE · old site, same viewport</div>
+              <img class="cs-ba__after" src="/images/maggese_design-2.jpg" alt="New Maggese site: candle-lit dining room hero." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-glow">
+        <img src="/images/maggese_design-4.jpg" alt="Maggese menu page, Menù l’Incontro." />
+        <span class="cs-note">▶ DESIGN LOOP · full-site scroll, autoplay, muted</span>
+      </div>
+
+      <div class="cs-mosaic">
+        <img class="m1" src="/images/maggese_design-4.jpg" alt="Menù l’Incontro page." />
+        <div class="cs-ph m2">▶ VIDEO · mobile, menu scroll</div>
+        <div class="cs-ph m3">▶ VIDEO · mobile, booking in 3 taps</div>
+        <div class="cs-ph m4">IMAGE · type + colour palette</div>
+        <img class="m5" src="/images/maggese_design-3.jpg" alt="Chef page with Chef Fabrizio Marino plating." />
+        <div class="cs-ph m6">▶ VIDEO · booking flow, desktop</div>
+      </div>
+      <div class="cs-card cs-build">
+        <div><div class="cs-eyebrow">BUILD</div><p>Built in Webflow for a fast launch. The dish grid is a custom drag interaction, and the team updates menus themselves.</p></div>
+        <div class="cs-ph">▶ VIDEO · dish-grid drag, close-up</div>
+      </div>
+
+      <section class="cs-ch" data-node>
+        <div class="cs-eyebrow">03 — THE DESIGN · PART 2</div>
+        <h2 class="cs-h2">Marino: the chef as the brand.</h2>
+        <div class="cs-split">
+          <div>
+            <p class="cs-body">A separate identity for Chef Marino. Consultancy, teaching and events, so clients can hire the chef without going through the restaurant.</p>
+            <span class="cs-todo">TO CONFIRM · WHAT’S LIVE FOR MARINO</span>
+          </div>
+          <div class="cs-ph" style="height:300px">IMAGE · Marino identity: logo, type, colour</div>
+        </div>
+        <div class="cs-grid2">
+          <div class="cs-ph">IMAGE · Marino site or deck: consultancy / teaching</div>
+          <div class="cs-ph">IMAGE · event or class photo with Marino branding</div>
+        </div>
+      </section>
+
+      <!-- 04 TWIST -->
+      <section class="cs-ch cs-twist" data-node>
+        <div class="cs-eyebrow">04 — THE TWIST</div>
+        <h2>Chef Marino came in for a website. What they didn’t know is that they needed clarity.</h2>
+        <p>Fabrizio asked for a new site. What changed the business was deciding what belonged to the restaurant and what belonged to the chef. Once that was clear, the website was the easy part.</p>
+      </section>
+
+      <!-- 05 RESULTS -->
+      <section class="cs-ch" data-node>
+        <div class="cs-eyebrow">05 — THE RESULTS</div>
+        <h2 class="cs-h2">More bookings, fewer empty nights.</h2>
+        <p class="cs-body cs-narrow">Diners now book through Maggese. Clients, schools and events go straight to Marino. The restaurant numbers since relaunch:</p>
+        <div class="cs-grid3">
+          {results.map((r) => (
+            <div class="cs-card cs-result"><b>{r.down ? "↘" : "↗"} {r.value}</b><p>{r.long}</p></div>
+          ))}
+        </div>
+        <ul class="cs-list">
+          <li>A table is one tap away from every page</li>
+          <li>Slow nights filling through direct bookings</li>
+          <li>Consultancy, teaching and events going straight to Marino</li>
+        </ul>
+      </section>
+
+      <div class="cs-card cs-review">
+        <div>
+          <div class="cs-eyebrow">CLIENT STORY</div>
+          <div class="cs-stars">★★★★★</div>
+          <blockquote>“From the day we relaunched we all felt a wave of new customers walking in the restaurant. Beyond that, the work done on the strategy and clarity was foundational for our growth.”</blockquote>
+          <div class="cs-who"><img src="/images/client_fab.webp" alt="" /><div><b>Fabrizio Marino</b><small>Chef &amp; Founder, Maggese and Marino</small></div></div>
+          <button class="cs-link" type="button" data-play>▶ Watch Fabrizio tell it (1:30)</button>
+        </div>
+        <div class="cs-vid" data-vid>
+          <button class="cs-play" type="button" data-play aria-label="Play Fabrizio's video">▶</button>
+          <span class="cs-note">VIDEO · Fabrizio, 60–90s story review, vertical. Autoplay muted with captions, tap for sound.</span>
+          <div class="cs-vid__meta"><span class="cs-cc">CC Captions on</span><b>Fabrizio Marino</b><small>“Why we split the brands” · 1:30</small></div>
+        </div>
+      </div>
+
+      <!-- END -->
+      <section class="cs-ch cs-end" data-node>
+        <div class="cs-card cs-cta">
+          <div class="cs-eyebrow">WORK WITH ME</div>
+          <h3>Want results like these?</h3>
+          <p>Running a business that deserves to be found? Let’s talk through your goals and what you actually need. No fluff.</p>
+          <a class="cs-btn" href={cal} target="_blank" rel="noopener"><img src="/images/profile-p-500.webp" alt="" />Book your call</a>
+          <a class="cs-link" href={wapp} target="_blank" rel="noopener">Prefer to chat? WhatsApp me →</a>
+        </div>
+        <a class="cs-card cs-next" href="/#work">
+          <div class="cs-eyebrow is-grey">NEXT CASE</div>
+          <div class="cs-ph">IMAGE · Genki Greens cover</div>
+          <h3>Genki Greens</h3>
+          <p>From B2B supplier to a D2C subscription brand.</p>
+          <span class="cs-link">Read the case →</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="cs-modal" id="cs-modal">
+    <button class="cs-modal__x" type="button" data-close aria-label="Close">✕</button>
+    <div class="cs-ph cs-modal__vid">SCREEN RECORDING · Mattia walking through the strategy board, 60–90s</div>
+    <div class="cs-chapters"><span><b>0:00</b> The mess</span><span><b>0:25</b> Why the split</span><span><b>0:55</b> What I threw out</span></div>
+    <p class="cs-modal__hint">Esc to close</p>
+  </dialog>
+
+  <Footer />
+</Base>
+
+<style is:global>
+  body:has(.cs){background:#0b0b0b}
+  body:has(.cs) :is(.n_nav,.n_footer) .grid_item{background-color:#0b0b0b;border-color:#222}
+  body:has(.cs) .n_footer{color:#bbb}
+  .cs{--c-bg:#0b0b0b;--c-card:#161616;--c-line:#262628;--c-mut:#9a9a9f;--c-v:#8b5cf6;--c-g:#2fbf4a;color:#fff;font-family:var(--font-sans);background:var(--c-bg);padding:0 0 120px}
+  .cs *{box-sizing:border-box}
+  .cs-col{position:relative;max-width:1152px;margin:0 auto;padding:40px 96px 0;border-inline:1px dashed #222;background-image:radial-gradient(circle,#2c2c2f 1.2px,transparent 1.3px);background-size:24px 24px}
+  .cs-thread{position:absolute;left:47px;top:var(--t-top,900px);height:var(--t-h,0px);width:2px;background:#1d1d20}
+  .cs-thread__fill{width:100%;height:0;background:var(--c-v);box-shadow:0 0 12px var(--c-v)}
+  .cs-ch{position:relative;padding-top:120px}
+  .cs-ch::before{content:"";position:absolute;left:-55px;top:122px;width:14px;height:14px;border:2px solid #333;border-radius:3px;background:var(--c-bg);transition:.3s}
+  .cs-ch.is-on::before{border-color:var(--c-v);box-shadow:0 0 10px var(--c-v)}
+  .cs-ch.is-on>.cs-eyebrow:first-child{color:#c4b5fd}
+  .cs-eyebrow{font-size:12px;letter-spacing:.14em;font-weight:600;color:#a78bfa;text-transform:uppercase}
+  .cs-eyebrow.is-grey{color:var(--c-mut)}
+  .cs .cs-h1{font-size:64px;line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:16px 0 28px;font-family:var(--font-sans);color:#fff}
+  .cs .cs-h2{font-size:52px;line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:12px 0 32px;font-family:var(--font-sans);color:#fff}
+  .cs-lead,.cs-body{font-size:19px;line-height:1.55;color:#b5b5ba;margin:0 0 28px}
+  .cs-narrow{max-width:560px}
+  .cs-back{color:#a78bfa;text-decoration:none;font-size:14px;display:block}
+  .cs-tag{display:inline-block;margin-top:24px;border:1px dashed var(--c-v);background:#1c1430;padding:4px 8px;font-size:11px;letter-spacing:.1em;font-weight:600}
+  .cs-btn{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:2px dashed #fff;border-radius:14px;background:#000;color:#fff;font-weight:600;text-decoration:none;font-size:16px;transition:transform .2s}
+  .cs-btn:hover{transform:translateY(-2px)}
+  .cs-btn img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .cs-card{background:var(--c-card);border:1px solid var(--c-line);border-radius:18px;padding:26px}
+  .cs-hero{display:grid;grid-template-columns:1fr 390px;gap:32px;align-items:start;padding-top:20px}
+  .cs-project{margin-top:80px}
+  .cs-project__name{font-size:26px;font-weight:700;margin:6px 0 16px}
+  .cs-project dl{margin:0;padding-bottom:18px;border-bottom:1px solid var(--c-line)}
+  .cs-project dl>div{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+  .cs-project dt{color:var(--c-mut)} .cs-project dd{margin:0} .cs-project a{color:#fff}
+  .cs-project__res{margin:20px 0 8px}
+  .cs-project__row{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:15px}
+  .cs-project__row i{flex:1;height:1px;background:#333}
+  .cs-project__row b{color:var(--c-g);font-size:22px}
+  .cs-glow{position:relative;margin-top:100px;border:2px solid var(--c-v);border-radius:20px;overflow:hidden;aspect-ratio:960/568;background:#111;box-shadow:0 0 50px rgba(139,92,246,.35)}
+  .cs-glow img{width:100%;height:100%;object-fit:cover;display:block}
+  .cs-note{position:absolute;left:12px;bottom:10px;font-size:11px;color:#bbb;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:6px}
+  .cs-ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#121212;border:1px solid var(--c-line);border-radius:16px;color:#77777c;font-size:13px;min-height:120px}
+  .cs-split{display:grid;grid-template-columns:1fr 451px;gap:30px;align-items:start}
+  .cs-list{list-style:none;padding:0;margin:0 0 28px}
+  .cs-list li{padding:5px 0;font-size:16px;color:#ddd}
+  .cs-list li::before{content:"— "}
+  .cs-flow .cs-eyebrow{margin-bottom:20px}
+  .cs-flow__step{display:flex;gap:14px;position:relative;padding-bottom:16px}
+  .cs-flow__step:not(:last-child)::after{content:"";position:absolute;left:12px;top:26px;bottom:0;width:1px;background:#333}
+  .cs-flow__dot{flex:none;width:25px;height:25px;border:1.5px solid #555;border-radius:50%}
+  .cs-flow b{display:block;font-size:16px} .cs-flow small{color:var(--c-mut);font-size:12px}
+  .cs-flow p{margin:8px 0 0;background:#222;border-radius:10px;padding:10px 14px;font-size:14px;color:#ccc}
+  .cs-board{position:relative;margin-bottom:24px}
+  .cs-board img{width:100%;display:block;border-radius:20px}
+  .cs-board__hot{position:absolute;left:4%;top:87.4%;width:31.8%;height:7.8%;border-radius:40px;background:transparent;border:0;cursor:pointer;transition:box-shadow .2s}
+  .cs-board__hot:hover,.cs-board__hot:focus-visible{box-shadow:0 0 0 2px #a78bfa,0 0 20px rgba(139,92,246,.6);outline:none}
+  .cs-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .cs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .cs-grid2 .cs-ph{height:300px}
+  .cs-pillar p{font-size:16px;line-height:1.45;color:#ddd;margin:14px 0 0}
+  .cs-comment{display:flex;gap:12px;max-width:340px;margin-top:60px;border:1px solid #2dd4a7;border-radius:14px;padding:16px;background:#141414}
+  .cs-comment img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .cs-comment b{color:#2dd4a7;font-size:13px;display:block} .cs-comment q{display:block;margin:4px 0;font-size:15px} .cs-comment small{color:var(--c-mut);font-size:12px}
+  .cs-ba__toggle{display:inline-flex;background:#222;border-radius:30px;padding:3px;margin-bottom:16px}
+  .cs-ba__toggle button{border:0;background:none;color:#aaa;padding:6px 18px;border-radius:30px;font:600 14px var(--font-sans);cursor:pointer}
+  .cs-ba[data-ba=before] [data-ba-set=before],.cs-ba[data-ba=after] [data-ba-set=after]{background:#fff;color:#000}
+  .cs-ba__view{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+  .cs-ba__view>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+  .cs-ba[data-ba=after] .cs-ba__before,.cs-ba[data-ba=before] .cs-ba__after{opacity:0}
+  .cs-mosaic{display:grid;grid-template-columns:473fr 229fr 229fr;grid-template-rows:420px 300px;gap:14px;margin-top:100px}
+  .cs-mosaic>*{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--c-line)}
+  .cs-mosaic .m4,.cs-mosaic .m5,.cs-mosaic .m6{grid-row:2}
+  .cs-build{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:40px}
+  .cs-build p{font-size:17px;line-height:1.5;margin:12px 0 0}
+  .cs-todo{display:inline-block;border:1px dashed #d4a017;background:#2a2008;color:#f4d27a;font-size:10px;letter-spacing:.08em;font-weight:600;padding:5px 10px}
+  .cs-twist{text-align:center;padding-inline:50px}
+  .cs .cs-twist h2{font-size:52px;line-height:1.12;letter-spacing:-.03em;font-weight:700;margin:20px 0 16px;font-family:var(--font-sans);color:#fff}
+  .cs-twist p{max-width:560px;margin:0 auto;color:var(--c-mut);font-size:18px;line-height:1.5}
+  .cs-result b{display:block;font-size:64px;color:var(--c-g);font-weight:700;letter-spacing:-.03em}
+  .cs-result p{color:#bbb;margin:12px 0 0}
+  .cs-ch .cs-grid3+.cs-list{margin-top:32px}
+  .cs-review{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:60px;margin-top:140px}
+  .cs-stars{color:#fde68a;margin:16px 0}
+  .cs-review blockquote{margin:0 0 30px;font-size:26px;line-height:1.35;font-weight:500;border:0;padding:0}
+  .cs-who{display:flex;gap:14px;align-items:center;margin-bottom:28px}
+  .cs-who img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+  .cs-who small{display:block;color:var(--c-mut)}
+  .cs-link{background:none;border:0;padding:0;color:#a78bfa;font:500 15px var(--font-sans);cursor:pointer;text-decoration:none}
+  .cs-vid{position:relative;min-height:520px;border-radius:16px;border:1px solid var(--c-line);background:linear-gradient(#1c1c1c,#0d0d0d);display:flex;align-items:center;justify-content:center}
+  .cs-vid .cs-note{left:50%;bottom:auto;top:58%;transform:translateX(-50%);width:80%;text-align:center;background:none;color:#666}
+  .cs-play{width:72px;height:72px;border-radius:50%;border:0;background:#fff;color:#000;font-size:26px;cursor:pointer;transition:transform .2s,background .2s}
+  .cs-play:hover{transform:scale(1.08)}
+  .cs-vid.is-playing .cs-play{background:var(--c-v);color:#fff}
+  .cs-vid__meta{position:absolute;left:20px;bottom:20px}
+  .cs-vid__meta b{display:block;margin-top:14px} .cs-vid__meta small{color:#aaa}
+  .cs-cc{font-size:12px;background:#1f1f1f;padding:5px 10px;border-radius:6px}
+  .cs-end{display:grid;grid-template-columns:485fr 451fr;gap:24px;align-items:start}
+  .cs-end::before{top:124px}
+  .cs .cs-cta h3,.cs .cs-next h3{font-size:30px;margin:12px 0;font-weight:700;color:#fff;font-family:var(--font-sans)}
+  .cs-cta p,.cs-next p{color:#bbb;line-height:1.5;margin:0 0 24px}
+  .cs-cta .cs-link{display:block;margin-top:22px}
+  .cs-next{color:#fff;text-decoration:none;transition:border-color .2s}
+  .cs-next:hover{border-color:var(--c-v)}
+  .cs-next .cs-ph{height:200px;margin-top:14px}
+  .cs-modal{border:0;padding:0;background:transparent;width:min(960px,92vw);overflow:visible;color:#fff}
+  .cs-modal::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(8px)}
+  .cs-modal__vid{aspect-ratio:16/9;border:2px solid var(--c-v);box-shadow:0 0 50px rgba(139,92,246,.4)}
+  .cs-modal__x{position:absolute;right:0;top:-48px;width:36px;height:36px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;cursor:pointer}
+  .cs-chapters{display:flex;gap:10px;margin-top:14px}
+  .cs-chapters span{background:#161616;border:1px solid #2a2a2a;border-radius:8px;padding:8px 12px;font-size:13px}
+  .cs-chapters b{color:#a78bfa;margin-right:6px}
+  .cs-modal__hint{text-align:center;color:#777;font-size:12px}
+  @media (max-width:991px){
+    .cs-col{padding:24px 24px 0 48px;border:0}
+    .cs-thread{left:20px}.cs-ch::before{left:-34px}
+    .cs-hero,.cs-split,.cs-review,.cs-end,.cs-build{grid-template-columns:1fr}
+    .cs-project{margin-top:0}
+    .cs .cs-h1{font-size:44px}.cs .cs-h2,.cs .cs-twist h2{font-size:36px}
+    .cs-grid3,.cs-grid2{grid-template-columns:1fr}
+    .cs-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+    .cs-mosaic>*{grid-row:auto!important;aspect-ratio:3/4;height:auto}
+    .cs-mosaic .m1{grid-column:1/-1;aspect-ratio:4/3}
+    .cs-review{padding:28px}.cs-twist{padding-inline:0}
+  }
+</style>
+
+<script>
+  // Thread runs from the first chapter node to the last and fills with scroll;
+  // each node lights up once the line reaches it.
+  const col = document.querySelector<HTMLElement>('.cs-col');
+  const thread = document.querySelector<HTMLElement>('.cs-thread');
+  const fill = document.querySelector<HTMLElement>('.cs-thread__fill');
+  const nodes = [...document.querySelectorAll<HTMLElement>('[data-node]')];
+  const NODE_Y = 129; // centre of the node square inside each chapter
+  const layout = () => {
+    if (!col || !thread || !nodes.length) return;
+    const c = col.getBoundingClientRect().top;
+    const first = nodes[0].getBoundingClientRect().top - c + NODE_Y - 200;
+    const last = nodes[nodes.length - 1].getBoundingClientRect().top - c + NODE_Y;
+    thread.style.setProperty('--t-top', first + 'px');
+    thread.style.setProperty('--t-h', (last - first) + 'px');
+  };
+  const draw = () => {
+    if (!thread || !fill) return;
+    const r = thread.getBoundingClientRect();
+    const h = Math.max(0, Math.min(r.height, innerHeight * 0.6 - r.top));
+    fill.style.height = h + 'px';
+    const tip = r.top + h;
+    nodes.forEach((n) => n.classList.toggle('is-on', n.getBoundingClientRect().top + NODE_Y <= tip + 4));
+  };
+  const all = () => { layout(); draw(); };
+  addEventListener('scroll', draw, { passive: true });
+  addEventListener('resize', all);
+  addEventListener('load', all);
+  all();
+
+  // Before / after toggle
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((ba) =>
+    ba.querySelectorAll<HTMLButtonElement>('[data-ba-set]').forEach((b) =>
+      b.addEventListener('click', () => { ba.dataset.ba = b.dataset.baSet; })));
+
+  // Strategy walkthrough modal
+  const modal = document.getElementById('cs-modal') as HTMLDialogElement | null;
+  document.querySelector('[data-open-modal]')?.addEventListener('click', () => modal?.showModal());
+  modal?.querySelector('[data-close]')?.addEventListener('click', () => modal.close());
+  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+  // Review video: placeholder play state
+  const vid = document.querySelector<HTMLElement>('[data-vid]');
+  document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+    vid?.classList.toggle('is-playing');
+    vid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+</script>
