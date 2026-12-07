@@ -1,0 +1,88 @@
+---
+// Case study hero: the homepage hero's layout, dotted grid and intro animation,
+// in black. Same class names and data-ix hooks as Hero.astro, so the hero
+// motion plays here too; the homepage Hero.astro stays untouched.
+import Icon from "../ui/Icon.astro";
+
+interface Metric { icon: string; label: string; value: string; down?: boolean }
+interface Props {
+  eyebrow: { before?: string; capsule?: string; after?: string };
+  /** Headline: first line, the line around the purple "up" box, last line */
+  title: { top: string; before: string; up?: string; after: string; bottom: string };
+  /** Intro paragraph (HTML allowed) */
+  intro: string;
+  resultsLabel?: string;
+  metrics: Metric[];
+  cta: { href: string; title: string; sub: string };
+  sticker?: string;
+}
+
+const { eyebrow, title, intro, resultsLabel = "Results:", metrics, cta, sticker } = Astro.props;
+const up = title.up ?? "up";
+---
+<section class="section_hero hero-v2 is-dark">
+<div class="grid_global is-hero">
+<div class="grid_item is-side is-left is-hero"></div>
+<div class="grid_item is-central is-pattern">
+<div class="hero_wrap">
+<div class="caps-block_wrap is-hero" data-ix="caps-block-wrap-hero">
+<div class="text-block-7">{eyebrow.before} {eyebrow.capsule && <span class="is-highlight-capsule">{eyebrow.capsule}</span>} {eyebrow.after}</div>
+</div>
+<div class="spacer-small"></div>
+<div class="hero_h1-wrap">
+<h1 class="h1_hero">{title.top}</h1>
+</div>
+<div class="hero_h1-wrap is-mid">
+<h1 class="h1_hero">{title.before}</h1>
+<div class="purple-highlight_wrap is-hero" data-ix="purple-highlight-wrap-hero">
+<div class="arrow_impact-data is-hero" data-ix="arrow-impact-data-hero">↑</div>
+<div class="is-up-text" data-ix="up-text">{up}</div>
+</div>
+<h1 class="h1_hero is-inline is-boxed">↑{up}</h1>
+<h1 class="h1_hero">{title.after}</h1>
+</div>
+<div class="hero_h1-wrap">
+<h1 class="h1_hero">{title.bottom}</h1>
+</div>
+<div class="spacer-small"></div>
+<div class="hero-p_wrap">
+<div class="hero_p-wrap">
+<p data-ix="p-i-help-founders-think-cl"><Fragment set:html={intro} /></p>
+<div class="spacer-small"></div>
+<p data-ix="p-results-you-can-expect-w">{resultsLabel}</p>
+</div>
+<div class="spacer-small"></div>
+<div class="hero-benetifs_wrap">
+{metrics.map((m) => (
+<div class="impact_capsule is-hero">
+<div class="icon_impact w-embed"><Icon name={m.icon} /></div>
+<div>{m.label}</div>
+<div class="impact-data_wrap">
+<div class:list={["arrow_impact-data", { "is-down": m.down }]}>↑</div>
+<div>{m.value}</div>
+</div>
+</div>
+))}
+</div>
+</div>
+<div class="spacer-medium"></div>
+<a class="btn_primary w-inline-block" data-ix="btn-primary" href={cta.href} target="_blank" rel="noopener"><img alt="Mattia, smiling, against a black background." class="img_profile is-mattia" loading="lazy" sizes="(max-width: 636px) 100vw, 636px" src="/images/profile.webp" srcset="/images/profile-p-500.webp 500w, /images/profile.webp 636w"/>
+<div class="btn-txt_wrap">
+<div class="btn-headingg-wrap">
+<div class="txt-btn-primary is-price">{cta.title}</div>
+</div>
+<div class="btn-subtxt-wrap">
+<div>{cta.sub}</div>
+</div>
+</div>
+</a>
+{sticker && (
+<div class="sticker is-hero">
+<div>{sticker}</div>
+</div>
+)}
+</div>
+</div>
+<div class="grid_item is-side is-right is-hero" data-ix="grid-item-side-right-hero"></div>
+</div>
+</section>

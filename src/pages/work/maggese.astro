@@ -1,0 +1,31 @@
+---
+// Case study template, first instance: Ristorante Maggese.
+// Hero only for now; more sections will follow below it.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/sections/Nav.astro';
+import NavMobile from '../../components/sections/NavMobile.astro';
+import CaseHero from '../../components/sections/CaseHero.astro';
+import Footer from '../../components/sections/Footer.astro';
+---
+<Base
+  title="Ristorante Maggese case study | Mattia Bernini"
+  description="Brand strategy and website for Ristorante Maggese, Chef Fabrizio Marino's vegetarian fine-dining restaurant in San Miniato."
+  noindex
+>
+  <Nav />
+  <NavMobile />
+  <CaseHero
+    eyebrow={{ before: "Case study", capsule: "FINE DINING", after: "San Miniato" }}
+    title={{ top: "Brand & website", before: "to", after: "Maggese", bottom: "bookings" }}
+    intro='I partnered with Chef Fabrizio Marino to shape the <strong>brand strategy</strong> and <strong>website</strong> for Maggese, his vegetarian fine-dining restaurant, turning “cucina agricola spontanea” into an experience that fills tables.'
+    resultsLabel="Results after launch:"
+    metrics={[
+      { icon: "impact", label: "Conversion rate", value: "26%" },
+      { icon: "impact-2", label: "Bookings", value: "21%" },
+      { icon: "impact-3", label: "Cancellations", value: "27%", down: true },
+    ]}
+    cta={{ href: "https://cal.com/mattia-cs92ne/15min", title: "Book your discovery call", sub: "Easy going, zero strings attached" }}
+    sticker="Chef Fabrizio Marino, Maggese"
+  />
+  <Footer />
+</Base>

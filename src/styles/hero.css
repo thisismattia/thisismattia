@@ -92,3 +92,27 @@
 }
 
 .hero-v2 .hero_p-wrap p { text-wrap: balance; }
+
+/* Dark hero (case study pages): same grid, dots and motion, on black */
+.hero-v2.is-dark .grid_item {
+  background-color: var(--neutral-800);
+  border-color: #2e2e31;
+}
+
+.hero-v2.is-dark .grid_item.is-central.is-pattern {
+  background-color: var(--neutral-900);
+  background-image: url('/images/pattern-dot_dark.svg');
+}
+
+.hero-v2.is-dark .hero_wrap,
+.hero-v2.is-dark .h1_hero,
+.hero-v2.is-dark .impact_capsule,
+.hero-v2.is-dark .text-block-7 {
+  color: var(--text-inverse);
+}
+
+.hero-v2.is-dark .hero_p-wrap { color: rgba(255, 255, 255, .78); }
+.hero-v2.is-dark .icon_impact { color: var(--violet-400); }
+.hero-v2.is-dark .impact-data_wrap { background-color: rgba(39, 181, 62, .16); color: #4fd468; }
+.hero-v2.is-dark .is-highlight-capsule { background-color: var(--violet-50); }
+.hero-v2.is-dark .sticker { color: var(--text-primary); }
