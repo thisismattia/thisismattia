@@ -272,8 +272,11 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         if (track && thumb) {
           const h = track.clientHeight, max = col.scrollHeight - col.clientHeight;
           const size = Math.max(24, h * (col.clientHeight / col.scrollHeight));
+          const top = Math.round(max > 0 ? (h - size) * (col.scrollTop / max) : 0);
           thumb.style.height = `${size}px`;
-          thumb.style.top = `${max > 0 ? (h - size) * (col.scrollTop / max) : 0}px`;
+          thumb.style.top = `${top}px`;
+          thumb.style.setProperty('--track-h', `${h}px`);
+          thumb.style.backgroundPosition = `right 0 top ${-top}px, right 0 top ${-top}px`;
         }
       };
       col.addEventListener('scroll', on, { passive: true });
