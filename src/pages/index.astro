@@ -227,7 +227,20 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     import { initCursor } from '../scripts/cursor';
     import { initDither } from '../scripts/dither';
     import { initChat } from '../scripts/chat';
+    import { gsap } from 'gsap';
     initCursor();
+
+    // Load: columns start folded behind the intro and open out one after another, like an accordion,
+    // so it's clear there's more to the right.
+    {
+      const cols = Array.from(document.querySelectorAll<HTMLElement>('.cols > section.col'));
+      const desk = matchMedia('(min-width: 761px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (desk && cols.length) {
+        const side = document.querySelector('.side')!.getBoundingClientRect().right;
+        cols.forEach((c) => gsap.set(c, { x: side - c.getBoundingClientRect().left }));
+        gsap.to(cols, { x: 0, duration: 1.1, ease: 'expo.inOut', stagger: { each: 0.09, from: 'end' }, delay: 0.25, clearProps: 'transform' });
+      }
+    }
 
     // Live local time in Barichara.
     const el = document.querySelector<HTMLElement>('[data-clock]');
@@ -350,7 +363,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const c = edge(); if (!c) return;
         c.classList.remove('is-nudge'); void c.offsetWidth; c.classList.add('is-nudge');
       };
-      const first = setTimeout(nudge, 2200);
+      const first = setTimeout(nudge, 2600);
       const loop = setInterval(nudge, 4200);
       const stop = () => { clearTimeout(first); clearInterval(loop); sc.querySelectorAll('.is-nudge').forEach((c) => c.classList.remove('is-nudge')); };
       sc.addEventListener('scroll', () => { if (sc.scrollLeft > 20) stop(); }, { passive: true });
