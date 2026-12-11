@@ -508,3 +508,13 @@ a.ship:hover { color: var(--text); }
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%);
   }
 }
+
+/* Focus version (/focus): dim everything but the title until the column reaches first position */
+@media (min-width: 761px) {
+  .focus > section.col { --lit: 1; }
+  .focus > section.col .col-head p,
+  .focus > section.col .col-body {
+    opacity: calc(0.22 + 0.78 * var(--lit));
+    filter: saturate(calc(0.2 + 0.8 * var(--lit)));
+  }
+}
