@@ -80,7 +80,8 @@ const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" ar
 const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="#4a4a4a"/></svg>';
 ---
 <Redesign>
-  <main class="cols">
+  <main class="cols stack">
+    <canvas class="stack-bg" data-stack-bg aria-hidden="true"></canvas>
     <aside class="col side" aria-label="About Mattia">
       <canvas class="side-texture" data-dither aria-hidden="true"></canvas>
       <h1>Mattia Bernini</h1>
@@ -122,7 +123,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
               <p class="card-desc">{w.desc}</p>
               <div class="impact">
                 {w.impact.map(([label, arrow, value]) => (
-                  <span>{label}<b>{arrow && <span aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↑' ? 'up ' : 'down '}</span>}{value}</b></span>
+                  <span>{label}<b>{arrow && <span class="arr" aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↑' ? 'up ' : 'down '}</span>}{value}</b></span>
                 ))}
               </div>
             </div>
@@ -218,6 +219,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         </div>
       </div>
     </section>
+    <div class="stack-end" data-stack-end aria-hidden="true"></div>
   </main>
 
   <script>
@@ -238,6 +240,25 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     const cv = document.querySelector<HTMLCanvasElement>('[data-dither]');
     const side = document.querySelector<HTMLElement>('.side');
     if (cv && side) initDither(cv, { host: side });
+
+    // Background field revealed after the last column stacks.
+    const bg = document.querySelector<HTMLCanvasElement>('[data-stack-bg]');
+    const end = document.querySelector<HTMLElement>('[data-stack-end]');
+    const stackScroller = document.querySelector<HTMLElement>('.cols');
+    if (bg && end && stackScroller) initDither(bg, { host: stackScroller, hover: end, shape: 'field', pixel: 4, on: [0x1d, 0x1d, 0x1d] });
+
+    // Columns are sticky, so jump to where each column sits before it stacks.
+    document.querySelectorAll<HTMLAnchorElement>('.nav a, .side a[href^="#"]').forEach((a) => {
+      const target = document.querySelector<HTMLElement>(a.hash);
+      if (!target || !target.classList.contains('col') || !stackScroller) return;
+      a.addEventListener('click', (e) => {
+        if (matchMedia('(max-width: 760px)').matches) return;
+        e.preventDefault();
+        const cols = [...stackScroller.querySelectorAll<HTMLElement>('section.col')];
+        const idx = cols.indexOf(target);
+        stackScroller.scrollTo({ left: idx * target.offsetWidth, behavior: 'smooth' });
+      });
+    });
 
     // Pinned section title: appears once a column is scrolled, click to go back up.
     document.querySelectorAll<HTMLElement>('section.col').forEach((col) => {
