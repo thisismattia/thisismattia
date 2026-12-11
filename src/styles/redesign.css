@@ -136,4 +136,16 @@ a.ship:hover { color: var(--text); }
   .side .spacer { display: none; }
 }
 
+/* Pixel cursor (mouse only; see scripts/cursor.ts) */
+.px-cursor, .px-cursor * { cursor: none !important; }
+.px-cursor-el { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; opacity: 0; will-change: transform; }
+.px-cursor-el.is-on { opacity: 1; }
+.px-cursor-el svg { position: absolute; top: 0; left: 0; shape-rendering: crispEdges; transition: opacity 0.1s, transform 0.12s; }
+.px-brackets { top: -14px !important; left: -14px !important; opacity: 0; mix-blend-mode: difference; }
+.px-cursor-el.is-hover .px-arrow { opacity: 0; }
+.px-cursor-el.is-hover .px-brackets { opacity: 1; }
+.px-cursor-el.is-down .px-brackets { transform: scale(0.8); }
+.px-cursor-el.is-down .px-arrow { transform: translate(1px, 1px); }
+.px-ripple { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 99; pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) { .cols { scroll-behavior: auto; } }

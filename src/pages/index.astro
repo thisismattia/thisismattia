@@ -211,6 +211,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
   </main>
 
   <script>
+    import { initCursor } from '../scripts/cursor';
+    initCursor();
+
     // Live local time in Barichara.
     const el = document.querySelector<HTMLElement>('[data-clock]');
     const tick = () => {
