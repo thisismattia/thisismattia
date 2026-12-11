@@ -377,11 +377,25 @@ a.ship:hover { color: var(--text); }
 .chat-btn { border-radius: 0; font-family: var(--pixel); font-size: 15px; min-height: 46px; padding: 0 20px; }
 .chat-btn:focus-visible { outline: 0; border-color: rgba(255,255,255,.5); }
 
-/* Main CTA: pixel dash in orange, grows on hover */
+/* Main CTA: dash is solid in the middle and breaks into pixels at both ends; springs wider on hover */
 .cta--main { gap: 10px; }
 .cta-dash {
-  display: inline-block; width: 15px; height: 3px; margin-top: 1px;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 4px);
-  transition: width .32s steps(5);
+  --p: 2px; position: relative; display: inline-block; width: 32px; height: calc(var(--p) * 2); margin-top: 1px;
+  padding: 0 12px; box-sizing: border-box; background: var(--accent); background-clip: content-box;
+  transition: width .5s cubic-bezier(.3, 1.8, .5, 1);
+  transition: width .75s linear(0, .55 9%, 1.18 22%, .93 36%, 1.04 50%, .99 66%, 1);
 }
-.cta--main:hover .cta-dash, .cta--main:focus-visible .cta-dash { width: 35px; }
+.cta-dash::before, .cta-dash::after {
+  content: ''; position: absolute; top: 0; width: var(--p); height: var(--p); background: var(--accent);
+}
+/* outer edge → inner: scattered, then checker, then solid */
+.cta-dash::before {
+  left: 0;
+  box-shadow: 4px 2px var(--accent), 6px 0 var(--accent), 8px 2px var(--accent), 10px 0 var(--accent), 10px 2px var(--accent);
+}
+.cta-dash::after {
+  right: 0;
+  box-shadow: -4px 2px var(--accent), -6px 0 var(--accent), -8px 2px var(--accent), -10px 0 var(--accent), -10px 2px var(--accent);
+}
+.cta--main:hover .cta-dash, .cta--main:focus-visible .cta-dash { width: 56px; }
+@media (prefers-reduced-motion: reduce) { .cta-dash { transition: none; } }
