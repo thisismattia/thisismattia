@@ -357,7 +357,7 @@ a.ship:hover { color: var(--text); }
     linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--arm) no-repeat;
 }
 .cta:hover { --ret: -3px; --c: #9a9a9a; border-color: rgba(255, 255, 255, 0.4); background: #1a1a1a; }
-.cta:focus-visible { outline: 0; --c: var(--accent); }
+.cta:focus-visible { outline: 0; --ret: -3px; --c: #9a9a9a; border-color: rgba(255, 255, 255, 0.4); }
 .cta:disabled { opacity: .35; pointer-events: none; }
 
 /* Chat buttons */
@@ -372,3 +372,16 @@ a.ship:hover { color: var(--text); }
 .chat-opts--multi .chat-opt.is-on .chat-opt__a { opacity: 1; color: var(--accent); }
 .chat-opts--multi .chat-opt:hover:not(.is-on) { background: #1a1a1a; border-color: rgba(255,255,255,.32); }
 .chat-opts--multi .chat-opt:focus-visible:not(.is-on) .chat-opt__a { opacity: .45; color: var(--text-3); }
+
+/* Start over: square, no corners, no accent */
+.chat-btn { border-radius: 0; font-family: var(--pixel); font-size: 15px; min-height: 46px; padding: 0 20px; }
+.chat-btn:focus-visible { outline: 0; border-color: rgba(255,255,255,.5); }
+
+/* Main CTA: pixel dash in orange, grows on hover */
+.cta--main { gap: 10px; }
+.cta-dash {
+  display: inline-block; width: 15px; height: 3px; margin-top: 1px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 4px);
+  transition: width .32s steps(5);
+}
+.cta--main:hover .cta-dash, .cta--main:focus-visible .cta-dash { width: 35px; }

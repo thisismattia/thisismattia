@@ -124,7 +124,7 @@ export function initChat(root: HTMLElement) {
         `<div class="chat-actions"><button type="button" class="cta" data-chat-submit>Send to Mattia ${ARROW}</button><button type="button" class="chat-btn" data-chat-restart>Start over</button><span class="chat-err" role="alert"></span></div>`;
     }
     if (s.type === 'thanks') {
-      return `<div class="chat-thanks"><p>Got it. I read every message myself and reply within a day or two, usually sooner, to <b>${esc(a.email)}</b>.</p>` +
+      return `<div class="chat-thanks"><p>Got it. I read every message myself and usually reply pretty fast, within 1–2 days, to <b>${esc(a.email)}</b>.</p>` +
         `<p>Rather talk now? <a href="https://cal.com/mattia-cs92ne/15min" target="_blank" rel="noopener">Book a 15-min call ↗</a></p><span class="chat-sign">Mattia</span></div>`;
     }
     return '';
