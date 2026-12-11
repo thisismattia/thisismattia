@@ -89,8 +89,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       <nav class="nav" aria-label="Sections">
         <a href="#work" aria-current="true">Work</a>
         <a href="#shipped">Shipped</a>
-        <a href="#words">Kind words</a>
-        <a href="#toolkit">Toolkit</a>
+        <a href="#words">Testimonials</a>
         <a href="#resume">Resume</a>
       </nav>
       <div class="spacer"></div>
@@ -156,9 +155,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
 
     <section id="words" class="col words" aria-labelledby="words-h">
       <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
-      <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Kind words"><span>Kind words</span></button></div>
+      <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Testimonials"><span>Testimonials</span></button></div>
       <header class="col-head">
-        <h2 id="words-h">Kind words</h2>
+        <h2 id="words-h">Testimonials</h2>
         <p>From founders I've partnered with.</p>
       </header>
       <div class="col-body">
@@ -174,24 +173,6 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         ))}
         <div class="also-label">Also worked with</div>
         <p class="also">SPACE10, CHAOS, Karun, Parley, Fab Lab, Nouns</p>
-      </div>
-    </section>
-
-    <section id="toolkit" class="col toolkit" aria-labelledby="toolkit-h">
-      <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
-      <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Toolkit"><span>Toolkit</span></button></div>
-      <header class="col-head">
-        <h2 id="toolkit-h">Toolkit</h2>
-        <p>What I bring to the table, from first question to live site.</p>
-      </header>
-      <div class="col-body">
-        {tools.map(([name, desc], i) => (
-          <div class="tool">
-            <div class="tool-n">{String(i + 1).padStart(2, '0')}</div>
-            <div class="tool-name">{name}</div>
-            <div class="tool-desc">{desc}</div>
-          </div>
-        ))}
       </div>
     </section>
 
