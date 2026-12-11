@@ -508,3 +508,17 @@ a.ship:hover { color: var(--text); }
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%);
   }
 }
+
+/* Work cards: lit from the start (most important part of the site). Hover: a touch brighter + thin light-grey stroke. */
+.card { outline: 1px solid transparent; outline-offset: 0; transition: outline-color .3s ease; }
+.card:hover { outline-color: rgba(255, 255, 255, 0.22); }
+.card-media::after { background: rgba(14, 14, 14, 0.4); }
+.card:hover .card-media::after { background: rgba(14, 14, 14, 0.2); }
+.card-body { background: #161616; }
+.card:hover .card-body { background: #1a1a1a; }
+.card-title { color: var(--text); }
+.card-desc { color: var(--text-3); }
+.card:hover .card-desc { color: var(--text-2); }
+.impact > span { color: var(--muted); }
+.card:hover .impact > span { color: var(--text-3); }
+.impact b, .impact .arr { color: var(--text-2); }
