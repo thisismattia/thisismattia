@@ -94,7 +94,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     <aside class="col side" aria-label="About Mattia">
       <canvas class="side-texture" data-dither aria-hidden="true"></canvas>
       <h1>Mattia Bernini</h1>
-      <p>Hej, welcome! I'm a senior designer helping founders build epic brands. For the past 3 years I've focused on <a href="#work">Food &amp; Bev brands</a>. Previously, I've been the Design Director at <a href="https://www.preciousplastic.com" target="_blank" rel="noopener">Precious Plastic</a>, having a go at plastic pollution, the open source way.</p>
+      <p>Hej, welcome! I'm a senior designer helping founders build brands that convert. For the past 3 years I've focused on <a href="#work">Food &amp; Bev brands</a>. Previously, I've been the Design Director at <a href="https://www.preciousplastic.com" target="_blank" rel="noopener">Precious Plastic</a>, having a go at plastic pollution, the open source way.</p>
       <nav class="nav" aria-label="Sections">
         <a href="#work" aria-current="true">Work</a>
         <a href="#shipped">Shipped</a>
@@ -322,16 +322,33 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a')];
     const setCurrent = (id: string) => links.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${id}`)));
     links.forEach((a) => a.addEventListener('click', () => setCurrent(a.hash.slice(1))));
-    const scroller = document.querySelector('.cols');
-    if ('IntersectionObserver' in window && scroller) {
-      const phone = matchMedia('(max-width: 760px)').matches;
+    const scroller = document.querySelector<HTMLElement>('.cols');
+    if (scroller && matchMedia('(min-width: 761px)').matches) {
+      // Desktop (stacked columns): the current section is the one sitting in first position next to the intro,
+      // or Contact once scrolled to the very end. Computed from positions, not intersection, because the
+      // stacked columns all overlap.
+      const side = document.querySelector('.side')!;
+      const cols = [...scroller.querySelectorAll<HTMLElement>(':scope > section.col[id]')];
+      const chat = document.getElementById('chat');
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        if (chat && scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 40) return setCurrent('chat');
+        const edge = side.getBoundingClientRect().right;
+        let cur = cols[0];
+        cols.forEach((c) => { if (c.getBoundingClientRect().left <= edge + c.offsetWidth * 0.5) cur = c; });
+        setCurrent(cur.id);
+      };
+      scroller.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+      setTimeout(update, 2000); // after the opening accordion
+    } else if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => e.isIntersecting && setCurrent(e.target.id)),
-        { root: phone ? null : scroller, rootMargin: phone ? '0px 0px -60% 0px' : '0px -50% 0px -320px', threshold: 0 },
+        { rootMargin: '0px 0px -60% 0px', threshold: 0 },
       );
       document.querySelectorAll('section.col[id]').forEach((s) => io.observe(s));
     }
-  
+
   // CTA dash: on hover the loose end pixels scramble briefly, then settle back.
   const dash = document.querySelector<HTMLElement>('.cta-dash');
   if (dash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
