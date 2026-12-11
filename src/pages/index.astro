@@ -49,14 +49,13 @@ const shipped: [string, [string, string?][]][] = [
   ['[YEAR]', [['Dandy Diary'], ['Dandy Diner'], ['Anekdot'], ['SPACE10']]],
 ];
 
-// Tooltip copy for Shipped rows: [disciplines, one-liner]. Rows without an entry get no tooltip.
+// Tooltip copy for Shipped rows: [disciplines, one-liner]. Rows without an entry show a placeholder.
 const shipInfo: Record<string, [string, string]> = {
   'Ristorante Maggese': ['Strategy · Brand · Website', 'Vegetarian fine dining in San Miniato. A site that leads with the food and fills slow nights.'],
   'Genki Greens': ['Go-to-market · Website', 'Subscription launch for a microgreens start-up, built in Webflow.'],
   'Pure Melt': ['Brand · Packaging · Website', 'Full rebrand for a small chocolate maker: logo, packaging and site.'],
   'Precious Plastic': ['Design direction', 'Nine years leading design for the open-source plastic recycling project.'],
 };
-const infoIcon = '<svg class="i" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 5.2v3.3M6 3.4v.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
 
 const quotes = [
   { text: 'Having Mattia roast my assumptions was uncomfortable at times, but the best ideas are never born from comfort.', who: 'Alf Wheeler', role: 'Founder, Zeoform', img: 'alf' },
@@ -153,10 +152,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             <div class="year">{year}</div>
             {items.map(([name, url], i) => {
               const last = i === items.length - 1 ? ' last' : '';
-              const info = shipInfo[name];
-              const label = info
-                ? <span class="ship-name">{name}<span class="ship-i"><Fragment set:html={infoIcon} /><span class="tip" role="tooltip"><Fragment set:html={infoIcon} /><span><b>{info[0]}</b>{info[1]}</span></span></span></span>
-                : <span>{name}</span>;
+              const info = shipInfo[name] || ['[Services]', '[One-line description]'];
+              const label = <span class="ship-name">{name}<span class="tip" role="tooltip"><b>{info[0]}</b>{info[1]}</span></span>;
               return url
                 ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener">{label}<Fragment set:html={linkIcon} /></a>
                 : <div class={`ship${last}`}>{label}</div>;
@@ -192,8 +189,6 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             ))}
           </div>
         ))}
-        <div class="also-label">Also worked with</div>
-        <p class="also">SPACE10, CHAOS, Karun, Parley, Fab Lab, Nouns</p>
       </div>
     </section>
 

@@ -438,3 +438,22 @@ a.ship:hover { color: var(--text); }
 .card::before { display: none; }
 .card-title { color: var(--text-3); transition: color .3s ease; }
 .card:hover .card-title { color: var(--text); }
+
+/* Shipped tooltip v2: no icons, whole row triggers, sits above the name */
+.ship-name { position: relative; }
+.ship-name .tip {
+  position: absolute; left: -10px; bottom: calc(100% + 10px); z-index: 20;
+  display: block; width: max-content; max-width: 260px;
+  padding: 7px 10px; background: #181818; border: 1px dashed #3a3a3a; border-radius: 6px;
+  font-size: 12px; line-height: 17px; color: var(--muted); white-space: normal;
+  opacity: 0; transform: translateY(3px); pointer-events: none; transition: opacity .18s, transform .18s;
+}
+.ship-name .tip b { display: block; font-weight: 500; color: var(--text-2); }
+.ship:hover .ship-name .tip, .ship:focus-visible .ship-name .tip { opacity: 1; transform: none; transition-delay: .12s; }
+@media (hover: none) { .ship-name .tip { display: none; } }
+
+/* Work: narrower cards, more air */
+#work .col-body { padding-right: 76px; }
+
+/* Testimonials: no corner brackets */
+.quote::before { display: none; }
