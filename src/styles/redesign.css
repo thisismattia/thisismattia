@@ -42,7 +42,7 @@ a:hover { text-decoration-color: var(--text); }
 
 /* Layout: one horizontal row of independently scrolling columns */
 .cols { display: flex; height: 100vh; height: 100dvh; min-height: 640px; overflow-x: auto; scroll-behavior: smooth; }
-.col { flex: none; width: 500px; height: 100%; overflow-y: auto; border-right: 1px solid var(--line-col); scrollbar-width: none; }
+.col { flex: none; width: var(--colw); height: 100%; overflow-y: auto; border-right: 1px solid var(--line-col); scrollbar-width: none; }
 .col::-webkit-scrollbar { display: none; }
 .col:last-child { border-right: 0; }
 .col-head { height: 148px; padding: 32px 28px 0; }
@@ -176,7 +176,7 @@ a.ship:hover { color: var(--text); }
 .stack-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; image-rendering: pixelated; pointer-events: none; }
 .stack section.col { position: sticky; left: 320px; z-index: 1; background: var(--bg); border-right: 1px solid var(--line-col); transition: box-shadow 0.25s; }
 .stack section.col.is-moving { box-shadow: -18px 0 30px -14px rgba(0, 0, 0, 0.9); }
-.stack-end { flex: none; width: calc(100vw - 820px); min-width: 120px; height: 100%; position: relative; z-index: 0; }
+.stack-end { flex: none; width: calc(100vw - 320px - var(--colw)); min-width: 120px; height: 100%; position: relative; z-index: 0; }
 .stack-end { display: flex; align-items: center; justify-content: center; padding: 40px; }
 
 /* Conversational contact (scripts/chat.ts) */
@@ -420,19 +420,11 @@ a.ship:hover { color: var(--text); }
 @keyframes col-nudge { 0%, 100% { transform: none; } 18% { transform: translateX(-26px); } 36% { transform: translateX(0); } 50% { transform: translateX(-10px); } 64% { transform: none; } }
 .col.is-nudge { animation: col-nudge .9s cubic-bezier(.3, .7, .4, 1); }
 
-/* Centre-screen sideways hint over a soft black pool; gone after the first sideways scroll */
-.scroll-hint {
-  position: fixed; left: 50%; top: 50%; z-index: 40; width: 680px; height: 380px; margin: -190px 0 0 -340px;
-  display: grid; place-items: center; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(0,0,0,.95), rgba(0,0,0,.8) 40%, rgba(0,0,0,0));
-  opacity: 0; transition: opacity .5s ease;
-}
-.scroll-hint.is-on { opacity: 1; }
-.scroll-hint__in { display: flex; align-items: center; gap: 14px; color: var(--text); font-family: var(--pixel); font-size: 15px; }
-.scroll-hint svg { color: var(--accent); }
-.scroll-hint .sh-l { animation: sh-l 1.4s steps(4) infinite; }
-.scroll-hint .sh-r { animation: sh-r 1.4s steps(4) infinite; }
-@keyframes sh-l { 0%, 100% { transform: none; } 50% { transform: translateX(-6px); } }
-@keyframes sh-r { 0%, 100% { transform: none; } 50% { transform: translateX(6px); } }
-@media (max-width: 760px) { .scroll-hint { display: none; } }
-@media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
+
+/* Columns scale with the screen so ~2.4 fit beside the intro: the third is always visibly cut */
+:root { --colw: clamp(440px, calc((100vw - 320px) / 2.4), 680px); }
+
+/* Rulers only while the column is hovered */
+.rail-track { transition: opacity .25s ease; }
+.col.has-rail .rail-track { opacity: 0; }
+.col.has-rail:hover .rail-track { opacity: 1; }
