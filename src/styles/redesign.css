@@ -30,8 +30,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Geist Sans', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: 16px;
+  line-height: 26px;
   -webkit-font-smoothing: antialiased;
 }
 p, h1, h2, h3, figure, blockquote, ul { margin: 0; }
@@ -428,3 +428,13 @@ a.ship:hover { color: var(--text); }
 .rail-track { transition: opacity .25s ease; }
 .col.has-rail .rail-track { opacity: 0; }
 .col.has-rail:hover .rail-track { opacity: 1; }
+
+/* Column heads: bolder title; subheader lines up with the intro paragraph and matches its brightness */
+.col-head { height: auto; min-height: 176px; }
+.col-head h2 { font-weight: 500; }
+.col-head p { margin-top: 20px; color: var(--text); max-width: 300px; }
+
+/* Work cards: no corner brackets; title is just the name, dim until hover */
+.card::before { display: none; }
+.card-title { color: var(--text-3); transition: color .3s ease; }
+.card:hover .card-title { color: var(--text); }

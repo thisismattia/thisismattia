@@ -272,7 +272,18 @@ export function initChat(root: HTMLElement) {
   const start = () => { if (started) return; started = true; render(1); };
   if ('IntersectionObserver' in window) {
     if (!REDUCED) gsap.set(root, { autoAlpha: 0 });
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting && en.intersectionRatio > 0.5) { reveal(); io.disconnect(); } }, { threshold: [0, 0.5, 1] });
+    // Replays: once the form has fully left the screen it hides again, so coming back runs the opening once more.
+    // Answers given so far are kept; a finished (sent) conversation stays as is.
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && en.intersectionRatio > 0.5) return reveal();
+      if (!en.isIntersecting && revealed && st.cur !== 'thanks' && !st.sending) {
+        tl?.kill(); tl = null; busy = false; gsap.killTweensOf(root); gsap.killTweensOf(Array.from(root.children));
+        if (split) { split.revert(); split = null; }
+        revealed = false; started = false;
+        gsap.set(root, { autoAlpha: 0, clearProps: 'transform' });
+        now.innerHTML = ''; log.innerHTML = '';
+      }
+    }, { threshold: [0, 0.5, 1] });
     io.observe(root);
   } else start();
   root.addEventListener('focusin', () => { reveal(); start(); });

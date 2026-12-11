@@ -127,7 +127,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
               </span>
             )}
             <div class="card-body">
-              <div class="card-title">{w.title}</div>
+              <div class="card-title">{w.title.split(' — ')[0]}</div>
               <p class="card-desc">{w.desc}</p>
               <div class="impact">
                 {w.impact.map(([label, arrow, value]) => (
