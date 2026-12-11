@@ -235,9 +235,17 @@ export function initChat(root: HTMLElement) {
   const reveal = () => {
     if (revealed) return; revealed = true;
     if (REDUCED) return start();
-    gsap.timeline({ onComplete: start })
-      .fromTo(root, { autoAlpha: 0, scale: 0.94, '--ret': '18px' }, { autoAlpha: 1, scale: 1, '--ret': '-4px', duration: 0.7, ease: 'expo.out' })
-      .from(root.querySelector('.chat-top'), { autoAlpha: 0, y: 10, duration: 0.4, ease: 'power2.out' }, '-=.35');
+    // Mechanical: a dot opens to a line from the centre, the line opens to the box, in hard steps.
+    const kids = Array.from(root.children);
+    gsap.set(kids, { autoAlpha: 0 });
+    gsap.timeline({ delay: 0.6, onComplete: start })
+      .set(root, { autoAlpha: 1, transformOrigin: '50% 50%', scaleX: 0.01, scaleY: 0.006, '--ret': '-4px' })
+      .to(root, { scaleX: 1, duration: 0.42, ease: 'steps(7)' })
+      .to(root, { scaleY: 1, duration: 0.42, ease: 'steps(7)' }, '+=.12')
+      .set(root, { clearProps: 'transform' })
+      .to(kids, { autoAlpha: 1, duration: 0.01 }, '+=.25')
+      .from(root.querySelector('.chat-top'), { autoAlpha: 0, y: 6, duration: 0.3, ease: 'steps(4)' }, '<')
+      .to({}, { duration: 0.7 });
   };
   // Start the conversation once the panel is in.
   const start = () => { if (started) return; started = true; render(1); };
