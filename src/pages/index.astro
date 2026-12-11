@@ -91,6 +91,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         <a href="#shipped">Shipped</a>
         <a href="#words">Testimonials</a>
         <a href="#resume">Resume</a>
+        <a href="#chat">Contact</a>
       </nav>
       <div class="spacer"></div>
       <p>You can find me on <a href={L.linkedin}>LinkedIn</a>, <a href={L.booking}>book a call</a> or send me an <a href={L.email}>email</a>.</p>
@@ -200,12 +201,22 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         </div>
       </div>
     </section>
-    <div class="stack-end" data-stack-end aria-hidden="true"></div>
+    <div class="stack-end" id="chat" data-stack-end>
+      <section class="chat" data-chat data-endpoint="" aria-labelledby="chat-q" aria-label="Contact Mattia">
+        <header class="chat-top">
+          <span class="chat-who"><img src="/images/profile.webp" alt="" width="36" height="36" /><span><b>Mattia Bernini</b><small>Usually replies within a day</small></span></span>
+          <span class="chat-meta"><button type="button" class="chat-back" data-chat-back hidden>← Back</button><span class="chat-count" aria-live="polite"><b>01</b> / 10</span></span>
+        </header>
+        <div class="chat-log" aria-live="polite"></div>
+        <div class="chat-now"><button type="button" class="chat-start" data-chat-startbtn>Start a conversation</button></div>
+      </section>
+    </div>
   </main>
 
   <script>
     import { initCursor } from '../scripts/cursor';
     import { initDither } from '../scripts/dither';
+    import { initChat } from '../scripts/chat';
     initCursor();
 
     // Live local time in Barichara.
@@ -221,6 +232,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     const cv = document.querySelector<HTMLCanvasElement>('[data-dither]');
     const side = document.querySelector<HTMLElement>('.side');
     if (cv && side) initDither(cv, { host: side });
+
+    const chatEl = document.querySelector<HTMLElement>('[data-chat]');
+    if (chatEl) initChat(chatEl);
 
     // Background field revealed after the last column stacks.
     const bg = document.querySelector<HTMLCanvasElement>('[data-stack-bg]');
