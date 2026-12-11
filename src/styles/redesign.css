@@ -65,10 +65,10 @@ a:hover { text-decoration-color: var(--text); }
 .spacer { flex-grow: 1; }
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
-  border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35); color: var(--text);
+  border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35); background: #1c1c1c; color: var(--text);
   font-family: var(--pixel); font-size: 15px; text-decoration: none; transition: border-color 0.2s;
 }
-.cta:hover { border-color: rgba(255, 255, 255, 0.7); }
+.cta:hover { border-color: rgba(255, 255, 255, 0.7); background: #232323; }
 .clock { font-size: 12px; line-height: 16px; color: var(--muted); }
 
 /* Work cards */
@@ -76,7 +76,10 @@ a:hover { text-decoration-color: var(--text); }
 .card { display: block; position: relative; border-radius: 14px; overflow: hidden; background: var(--card); border: 1px solid var(--line-col); color: var(--text); text-decoration: none; transition: background 0.2s; }
 .card:hover { background: var(--card-hover); }
 .card-media { position: relative; }
-.card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0b0b0b; }
+.card-media { position: relative; }
+.card-media::after { content: ''; position: absolute; inset: 0; background: rgba(14, 14, 14, 0.72); transition: background 0.3s; }
+.card:hover .card-media::after { background: rgba(14, 14, 14, 0.35); }
+.card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0b0b0b; filter: saturate(0.8); }
 .card-body { padding: 16px 18px 18px; }
 .card-title { font-weight: 500; }
 .card-desc { margin-top: 6px; color: var(--text-3); }
@@ -126,7 +129,8 @@ a.ship:hover { color: var(--text); }
 .cv-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .cv-row:last-child { border-bottom: 0; }
 .cv-row span { color: var(--muted); }
-.cv-row a { display: inline-flex; vertical-align: middle; margin-left: 6px; }
+.cv-row a { display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--faint); }
+.cv-row a:hover { color: var(--text); }
 
 /* Phone: columns stack */
 @media (max-width: 760px) {

@@ -199,7 +199,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         <div>
           <div class="cv-label">Experience</div>
           {experience.map(([role, where, url, name]) => (
-            <div class="cv-row">{role}<span> — {where}</span>{url && <a href={url} target="_blank" rel="noopener" aria-label={`${name} website`} style="color:#ff5b1f"><Fragment set:html={linkIcon} /></a>}</div>
+            <div class="cv-row">{role}<span> — {where}</span>{url && <a href={url} target="_blank" rel="noopener" aria-label={`${name} website`}><Fragment set:html={linkIcon} /></a>}</div>
           ))}
         </div>
         <div>
