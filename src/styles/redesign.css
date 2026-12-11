@@ -474,3 +474,15 @@ a.ship:hover { color: var(--text); }
   #work .col-body { padding-right: 72px; }
   .col-pin { left: 27px; }
 }
+
+/* Work cards at rest: sunk into the page. Hover brings them back up. */
+.card-media::after { background: rgba(14, 14, 14, 0.82); transition: background .35s ease; }
+.card:hover .card-media::after { background: rgba(14, 14, 14, 0.3); }
+.card-body { background: #121212; transition: background .35s ease; }
+.card:hover .card-body { background: #171717; }
+.card-title { color: #6e6e6e; }
+.card-desc { color: #545454; transition: color .35s ease; }
+.card:hover .card-desc { color: var(--text-3); }
+.impact > span { color: #4e4e4e; transition: color .35s ease; }
+.card:hover .impact > span { color: var(--muted); }
+.impact b, .impact .arr { color: #5e5e5e; }
