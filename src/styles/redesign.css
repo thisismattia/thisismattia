@@ -486,3 +486,9 @@ a.ship:hover { color: var(--text); }
 .impact > span { color: #4e4e4e; transition: color .35s ease; }
 .card:hover .impact > span { color: var(--muted); }
 .impact b, .impact .arr { color: #5e5e5e; }
+
+/* Cursor: hand for links/cards, brackets only for buttons. Fingertip is the hotspot. */
+.px-hand { left: -6px !important; top: -1px !important; opacity: 0; }
+.px-cursor-el.is-link .px-arrow { opacity: 0; }
+.px-cursor-el.is-link .px-hand { opacity: 1; }
+.px-cursor-el.is-down .px-hand { transform: translateY(2px); }

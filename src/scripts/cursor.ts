@@ -5,7 +5,13 @@ const ARROW = 'M0 0h1v1H0zM0 1h2v1H0zM0 2h1v1H0zM2 2h1v1H2zM0 3h1v1H0zM3 3h1v1H3
 const ARROW_FILL = 'M1 2h1v1H1zM1 3h2v1H1zM1 4h3v1H1zM1 5h4v1H1zM1 6h5v1H1zM1 7h6v1H1zM1 8h7v1H1zM1 9h8v1H1zM1 10h5v1H1zM1 11h2v1H1zM4 11h2v1H4zM1 12h1v1H1zM5 12h2v1H5zM5 13h2v1H5zM6 14h2v1H6zM6 15h2v1H6z';
 const BRACKETS = 'M0 0h4v1H0zM0 1h1v3H0zM12 0h4v1h-4zM15 1h1v3h-1zM0 12h1v3H0zM0 15h4v1H0zM15 12h1v3h-1zM12 15h4v1h-4zM7 7h2v2H7z';
 
+// Pointing hand for links, cards, rows, tabs: everything clickable that isn't a button.
+const HAND = 'M4 0h2v1H4zM3 1h1v1H3zM6 1h1v1H6zM3 2h1v1H3zM6 2h1v1H6zM3 3h1v1H3zM6 3h1v1H6zM3 4h1v1H3zM6 4h3v1H6zM3 5h1v1H3zM6 5h1v1H6zM9 5h3v1H9zM3 6h1v1H3zM6 6h1v1H6zM9 6h1v1H9zM12 6h2v1H12zM1 7h3v1H1zM6 7h1v1H6zM9 7h1v1H9zM12 7h1v1H12zM14 7h1v1H14zM0 8h1v1H0zM14 8h1v1H14zM0 9h1v1H0zM14 9h1v1H14zM0 10h1v1H0zM14 10h1v1H14zM1 11h1v1H1zM13 11h1v1H13zM1 12h1v1H1zM13 12h1v1H13zM2 13h1v1H2zM13 13h1v1H13zM3 14h1v1H3zM13 14h1v1H13zM3 15h1v1H3zM13 15h1v1H13zM3 16h10v1H3z';
+const HAND_FILL = 'M4 1h2v1H4zM4 2h2v1H4zM4 3h2v1H4zM4 4h2v1H4zM4 5h2v1H4zM7 5h2v1H7zM4 6h2v1H4zM7 6h2v1H7zM10 6h2v1H10zM4 7h2v1H4zM7 7h2v1H7zM10 7h2v1H10zM13 7h1v1H13zM1 8h13v1H1zM1 9h13v1H1zM1 10h13v1H1zM2 11h11v1H2zM2 12h11v1H2zM3 13h10v1H3zM4 14h9v1H4zM4 15h9v1H4z';
+
 const CLICKABLE = 'a, button, [role="button"], label, summary';
+// Buttons get the brackets; every other clickable gets the hand.
+const BUTTON = '.cta, .chat-btn, .chat-opt, .chat-send, .col-pin, [data-chat-skip], [data-chat-back]';
 
 export function initCursor() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -18,7 +24,8 @@ export function initCursor() {
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML =
     `<svg class="px-arrow" viewBox="0 0 17 17" width="22" height="22"><path d="${ARROW_FILL}" fill="#0e0e0e"/><path d="${ARROW}" fill="#fff"/></svg>` +
-    `<svg class="px-brackets" viewBox="0 0 16 16" width="28" height="28"><path d="${BRACKETS}" fill="#fff"/></svg>`;
+    `<svg class="px-brackets" viewBox="0 0 16 16" width="28" height="28"><path d="${BRACKETS}" fill="#fff"/></svg>` +
+    `<svg class="px-hand" viewBox="0 0 16 17" width="22" height="23"><path d="${HAND_FILL}" fill="#0e0e0e"/><path d="${HAND}" fill="#fff"/></svg>`;
   document.body.appendChild(el);
 
   let x = -100, y = -100, shown = false;
@@ -27,7 +34,10 @@ export function initCursor() {
     el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     if (!shown) { shown = true; el.classList.add('is-on'); }
     const t = e.target as Element | null;
-    el.classList.toggle('is-hover', !!t?.closest?.(CLICKABLE));
+    const hit = t?.closest?.(CLICKABLE);
+    const btn = !!hit && !!hit.closest(BUTTON);
+    el.classList.toggle('is-hover', btn);
+    el.classList.toggle('is-link', !!hit && !btn);
   };
   addEventListener('pointermove', move, { passive: true });
   document.addEventListener('pointerleave', () => { shown = false; el.classList.remove('is-on'); });
