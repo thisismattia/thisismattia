@@ -329,6 +329,25 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       document.querySelectorAll('section.col[id]').forEach((s) => io.observe(s));
     }
   
+  // CTA dash: on hover the loose end pixels scramble briefly, then settle back.
+  const dash = document.querySelector<HTMLElement>('.cta-dash');
+  if (dash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let timer = 0;
+    const rand = (sign: number) => {
+      const cells = new Set<string>();
+      const n = 4 + Math.floor(Math.random() * 3);
+      while (cells.size < n) cells.add(`${(1 + Math.floor(Math.random() * 6)) * 2 * sign}px ${Math.random() < 0.5 ? 0 : 2}px`);
+      return Array.from(cells).map((c) => `${c} var(--accent)`).join(', ');
+    };
+    dash.closest('a')!.addEventListener('mouseenter', () => {
+      clearInterval(timer); let n = 0;
+      timer = window.setInterval(() => {
+        if (++n > 9) { clearInterval(timer); dash.style.removeProperty('--px-l'); dash.style.removeProperty('--px-r'); return; }
+        dash.style.setProperty('--px-l', rand(1)); dash.style.setProperty('--px-r', rand(-1));
+      }, 55);
+    });
+  }
+
   // Testimonials tabs
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));
   const pick = (t: HTMLButtonElement) => tabs.forEach((b) => {

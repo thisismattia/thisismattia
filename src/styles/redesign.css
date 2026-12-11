@@ -391,11 +391,11 @@ a.ship:hover { color: var(--text); }
 /* outer edge → inner: scattered, then checker, then solid */
 .cta-dash::before {
   left: 0;
-  box-shadow: 4px 2px var(--accent), 6px 0 var(--accent), 8px 2px var(--accent), 10px 0 var(--accent), 10px 2px var(--accent);
+  box-shadow: var(--px-l, 4px 2px var(--accent), 6px 0 var(--accent), 8px 2px var(--accent), 10px 0 var(--accent), 10px 2px var(--accent));
 }
 .cta-dash::after {
   right: 0;
-  box-shadow: -4px 2px var(--accent), -6px 0 var(--accent), -8px 2px var(--accent), -10px 0 var(--accent), -10px 2px var(--accent);
+  box-shadow: var(--px-r, -4px 2px var(--accent), -6px 0 var(--accent), -8px 2px var(--accent), -10px 0 var(--accent), -10px 2px var(--accent));
 }
 .cta--main:hover .cta-dash, .cta--main:focus-visible .cta-dash { width: 56px; }
 @media (prefers-reduced-motion: reduce) { .cta-dash { transition: none; } }
