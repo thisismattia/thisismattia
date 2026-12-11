@@ -419,3 +419,20 @@ a.ship:hover { color: var(--text); }
 /* Sideways-scroll hint */
 @keyframes col-nudge { 0%, 100% { transform: none; } 18% { transform: translateX(-26px); } 36% { transform: translateX(0); } 50% { transform: translateX(-10px); } 64% { transform: none; } }
 .col.is-nudge { animation: col-nudge .9s cubic-bezier(.3, .7, .4, 1); }
+
+/* Centre-screen sideways hint over a soft black pool; gone after the first sideways scroll */
+.scroll-hint {
+  position: fixed; left: 50%; top: 50%; z-index: 40; width: 680px; height: 380px; margin: -190px 0 0 -340px;
+  display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0,0,0,.95), rgba(0,0,0,.8) 40%, rgba(0,0,0,0));
+  opacity: 0; transition: opacity .5s ease;
+}
+.scroll-hint.is-on { opacity: 1; }
+.scroll-hint__in { display: flex; align-items: center; gap: 14px; color: var(--text); font-family: var(--pixel); font-size: 15px; }
+.scroll-hint svg { color: var(--accent); }
+.scroll-hint .sh-l { animation: sh-l 1.4s steps(4) infinite; }
+.scroll-hint .sh-r { animation: sh-r 1.4s steps(4) infinite; }
+@keyframes sh-l { 0%, 100% { transform: none; } 50% { transform: translateX(-6px); } }
+@keyframes sh-r { 0%, 100% { transform: none; } 50% { transform: translateX(6px); } }
+@media (max-width: 760px) { .scroll-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
