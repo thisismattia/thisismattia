@@ -411,7 +411,7 @@ a.ship:hover { color: var(--text); }
 .tabs button { padding: 5px 10px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; transition: color .2s; }
 .tabs button:first-child { padding-left: 0; }
 .tabs button:hover { color: var(--text-2); }
-.tabs button[aria-selected='true'] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.tabs button[aria-selected='true'] { color: var(--text); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .tabs button:focus-visible { outline: 1px dashed rgba(255,255,255,.4); outline-offset: 2px; }
 .tab-panel { display: flex; flex-direction: column; gap: 16px; }
 .tab-panel[hidden] { display: none; }
