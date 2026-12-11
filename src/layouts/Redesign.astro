@@ -1,0 +1,60 @@
+---
+import '@fontsource/geist-sans/400.css';
+import '@fontsource/geist-sans/500.css';
+import '@fontsource/geist-sans/600.css';
+import '../styles/redesign.css';
+import { site } from '../data/site';
+import schema from '../data/schema.json';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={site.ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="google-site-verification" content={site.googleSiteVerification} />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/webclip.jpg" />
+    <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
+    <script is:inline define:vars={{ gaId: site.gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      var gtag = (window.gtag = function () { dataLayer.push(arguments); });
+      gtag('js', new Date());
+      // Internal traffic (filtered out in GA4): previews/staging, and any browser that
+      // opened the site once with ?internal=1 (undo with ?internal=0).
+      var internal = !/^(www\.)?thisismattia\.com$/.test(location.hostname);
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('internal')) q.get('internal') === '0' ? localStorage.removeItem('tm_internal') : localStorage.setItem('tm_internal', '1');
+        if (localStorage.getItem('tm_internal') === '1') internal = true;
+      } catch (e) {}
+      var cfg = {};
+      if (internal) cfg.traffic_type = 'internal';
+      gtag('config', gaId, cfg);
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initTracking } from '../scripts/track';
+      initTracking();
+    </script>
+  </body>
+</html>
