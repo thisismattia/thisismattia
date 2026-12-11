@@ -502,3 +502,9 @@ a.ship:hover { color: var(--text); }
   }
 }
 @media (min-width: 761px) { .cols > section.col .col-body { padding-bottom: 150px; } }
+@media (min-width: 761px) {
+  .cols > section.col::after {
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%);
+  }
+}
