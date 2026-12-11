@@ -119,12 +119,6 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         {work.map((w) => (
           <a class="card is-work" href={w.href} target="_blank" rel="noopener">
             <div class="card-media"><img class="card-img" src={w.img} alt={w.alt} loading="lazy" /></div>
-            {w.pinned && (
-              <span class="pin" title="Featured">
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 1.5l4 4-2.2.8-2.6 2.6.4 3.4-1.4 1.4-3-3-3.6 3.6M5.7 10.3L2.7 7.3l1.4-1.4 3.4.4 2.6-2.6z" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Featured</span>
-              </span>
-            )}
             <div class="card-body">
               <div class="card-title">{w.title.split(' — ')[0]}</div>
               <p class="card-desc">{w.desc}</p>
@@ -153,10 +147,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             {items.map(([name, url], i) => {
               const last = i === items.length - 1 ? ' last' : '';
               const info = shipInfo[name] || ['[Services]', '[One-line description]'];
-              const label = <span class="ship-name">{name}<span class="tip" role="tooltip"><b>{info[0]}</b>{info[1]}</span></span>;
+              const tip = `${info[0]}|${info[1]}`;
               return url
-                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener">{label}<Fragment set:html={linkIcon} /></a>
-                : <div class={`ship${last}`}>{label}</div>;
+                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" data-tip={tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
+                : <div class={`ship${last}`} data-tip={tip}><span>{name}</span><Fragment set:html={linkIcon} /></div>;
             })}
           </>
         ))}
@@ -361,6 +355,31 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const stop = () => { clearTimeout(first); clearInterval(loop); sc.querySelectorAll('.is-nudge').forEach((c) => c.classList.remove('is-nudge')); };
       sc.addEventListener('scroll', () => { if (sc.scrollLeft > 20) stop(); }, { passive: true });
     }
+  }
+
+  // Shipped tooltip: one floating tip that follows the cursor, sitting just to its right.
+  if (matchMedia('(hover: hover)').matches) {
+    const tip = document.createElement('div');
+    tip.className = 'ship-tip'; tip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tip);
+    let raf = 0;
+    document.querySelectorAll<HTMLElement>('[data-tip]').forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        const [h, d] = row.dataset.tip!.split('|');
+        tip.innerHTML = `<b>${h}</b>${d}`; tip.classList.add('is-on');
+      });
+      row.addEventListener('mouseleave', () => tip.classList.remove('is-on'));
+      row.addEventListener('mousemove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const w = tip.offsetWidth, h = tip.offsetHeight;
+          let x = e.clientX + 18, y = e.clientY - h / 2;
+          if (x + w > innerWidth - 8) x = e.clientX - 18 - w;
+          y = Math.max(8, Math.min(innerHeight - h - 8, y));
+          tip.style.transform = `translate(${x}px, ${y}px)`;
+        });
+      });
+    });
   }
 
   // Testimonials tabs
