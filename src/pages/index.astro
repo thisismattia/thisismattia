@@ -102,7 +102,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     </aside>
 
     <section id="work" class="col work section_work-wrap" aria-labelledby="work-h">
-      <div class="rail" aria-hidden="true"><div class="rail-track"><div class="rail-thumb"></div></div></div>
+      <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
       <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Work"><span>Work</span></button></div>
       <header class="col-head">
         <h2 id="work-h">Work</h2>
@@ -133,7 +133,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     </section>
 
     <section id="shipped" class="col" aria-labelledby="shipped-h">
-      <div class="rail" aria-hidden="true"><div class="rail-track"><div class="rail-thumb"></div></div></div>
+      <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
       <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Shipped"><span>Shipped</span></button></div>
       <header class="col-head">
         <h2 id="shipped-h">Shipped</h2>
@@ -155,7 +155,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     </section>
 
     <section id="words" class="col words" aria-labelledby="words-h">
-      <div class="rail" aria-hidden="true"><div class="rail-track"><div class="rail-thumb"></div></div></div>
+      <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
       <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Kind words"><span>Kind words</span></button></div>
       <header class="col-head">
         <h2 id="words-h">Kind words</h2>
@@ -178,7 +178,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     </section>
 
     <section id="toolkit" class="col toolkit" aria-labelledby="toolkit-h">
-      <div class="rail" aria-hidden="true"><div class="rail-track"><div class="rail-thumb"></div></div></div>
+      <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
       <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Toolkit"><span>Toolkit</span></button></div>
       <header class="col-head">
         <h2 id="toolkit-h">Toolkit</h2>
@@ -196,7 +196,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     </section>
 
     <section id="resume" class="col resume" aria-labelledby="resume-h">
-      <div class="rail" aria-hidden="true"><div class="rail-track"><div class="rail-thumb"></div></div></div>
+      <div class="rail" aria-hidden="true"><div class="rail-track"></div></div>
       <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Resume"><span>Resume</span></button></div>
       <header class="col-head">
         <h2 id="resume-h">Resume</h2>
@@ -284,18 +284,15 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const btn = col.querySelector<HTMLButtonElement>('[data-pin]');
       if (!btn) return;
       const track = col.querySelector<HTMLElement>('.rail-track');
-      const thumb = col.querySelector<HTMLElement>('.rail-thumb');
       const on = () => {
         col.classList.toggle('is-scrolled', col.scrollTop > 110);
         col.classList.toggle('has-rail', col.scrollTop > 0);
-        if (track && thumb) {
-          const h = track.clientHeight, max = col.scrollHeight - col.clientHeight;
-          const size = Math.max(24, h * (col.clientHeight / col.scrollHeight));
-          const top = Math.round(max > 0 ? (h - size) * (col.scrollTop / max) : 0);
-          thumb.style.height = `${size}px`;
-          thumb.style.top = `${top}px`;
-          thumb.style.setProperty('--track-h', `${h}px`);
-          thumb.style.backgroundPosition = `right 0 top ${-top}px, right 0 top ${-top}px`;
+        if (track) {
+          const max = col.scrollHeight - col.clientHeight;
+          const size = Math.max(0.06, col.clientHeight / col.scrollHeight);
+          const a = max > 0 ? (1 - size) * (col.scrollTop / max) : 0;
+          track.style.setProperty('--a', `${(a * 100).toFixed(2)}%`);
+          track.style.setProperty('--b', `${((a + size) * 100).toFixed(2)}%`);
         }
       };
       col.addEventListener('scroll', on, { passive: true });

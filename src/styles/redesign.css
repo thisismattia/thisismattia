@@ -66,18 +66,15 @@ a:hover { text-decoration-color: var(--text); }
 /* Scroll timeline: tick ruler on the column's right edge, shows once the column is scrolled */
 .rail { position: sticky; top: 0; height: 0; z-index: 4; }
 .rail-track {
+  /* One set of ticks. The highlight is a mask band: ticks inside it show at full strength, the rest stay dim. */
   position: absolute; top: 16px; right: 3px; width: 9px; height: calc(100vh - 32px); height: calc(100dvh - 32px);
   background:
-    repeating-linear-gradient(to bottom, #1b1b1b 0 1px, transparent 1px 8px) right / 4px 100% no-repeat,
-    repeating-linear-gradient(to bottom, #222 0 1px, transparent 1px 40px) right / 9px 100% no-repeat;
+    repeating-linear-gradient(to bottom, #474747 0 1px, transparent 1px 8px) right / 4px 100% no-repeat,
+    repeating-linear-gradient(to bottom, #5a5a5a 0 1px, transparent 1px 40px) right / 9px 100% no-repeat;
+  --a: 0%; --b: 0%;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.32) var(--a), #000 var(--a), #000 var(--b), rgba(0,0,0,.32) var(--b));
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.32) var(--a), #000 var(--a), #000 var(--b), rgba(0,0,0,.32) var(--b));
   opacity: 0; transition: opacity 0.4s;
-}
-.rail-thumb {
-  /* Same ticks as the track, just brighter: JS keeps the pattern aligned with the track */
-  position: absolute; right: 0; width: 9px;
-  background:
-    repeating-linear-gradient(to bottom, #474747 0 1px, transparent 1px 8px) right 0 / 4px var(--track-h, 100vh) no-repeat,
-    repeating-linear-gradient(to bottom, #5a5a5a 0 1px, transparent 1px 40px) right 0 / 9px var(--track-h, 100vh) no-repeat;
 }
 .col.has-rail .rail-track { opacity: 1; }
 
