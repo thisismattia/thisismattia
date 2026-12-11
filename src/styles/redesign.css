@@ -78,10 +78,10 @@ a:hover { text-decoration-color: var(--text); }
 .spacer { flex-grow: 1; }
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
-  border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35); background: transparent; color: var(--text);
+  border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35); background: var(--bg); color: var(--text);
   font-family: var(--pixel); font-size: 15px; text-decoration: none; transition: border-color 0.2s;
 }
-.cta:hover { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.04); }
+.cta:hover { border-color: rgba(255, 255, 255, 0.7); background: #131313; }
 .clock { font-size: 12px; line-height: 16px; color: var(--muted); }
 
 /* Work cards */
