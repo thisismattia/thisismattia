@@ -508,24 +508,3 @@ a.ship:hover { color: var(--text); }
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%);
   }
 }
-
-/* Focus version (/focus): dim everything but the title until the column reaches first position */
-@media (min-width: 761px) {
-  .focus > section.col { --lit: 1; }
-  .focus > section.col .col-body {
-    opacity: calc(0.22 + 0.78 * var(--lit));
-    filter: saturate(calc(0.2 + 0.8 * var(--lit)));
-  }
-}
-
-/* Focus version: subheader stays white like the title; work cards start lit (the column dimming does the job) */
-.focus .col-head p { color: var(--text); opacity: 1; }
-.focus .card-media::after { background: rgba(14, 14, 14, 0.45); }
-.focus .card:hover .card-media::after { background: rgba(14, 14, 14, 0.2); }
-.focus .card-body { background: #151515; }
-.focus .card:hover .card-body { background: #191919; }
-.focus .card-title { color: var(--text); }
-.focus .card-desc { color: var(--text-3); }
-.focus .impact > span { color: var(--muted); }
-.focus .impact b, .focus .impact .arr { color: var(--text-3); }
-.focus .card:hover .impact b, .focus .card:hover .impact .arr { color: var(--accent); }
