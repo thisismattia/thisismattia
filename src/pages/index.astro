@@ -247,6 +247,25 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     const stackScroller = document.querySelector<HTMLElement>('.cols');
     if (bg && end && stackScroller) initDither(bg, { host: stackScroller, hover: end, shape: 'field', pixel: 4, on: [0x1d, 0x1d, 0x1d] });
 
+    // Shadow only on the column currently sliding over the stack.
+    if (stackScroller) {
+      const stackCols = [...stackScroller.querySelectorAll<HTMLElement>('section.col')];
+      const side = document.querySelector<HTMLElement>('.side');
+      const markMoving = () => {
+        const stop = (side?.getBoundingClientRect().right ?? 320) + 2;
+        stackCols.forEach((c, i) => {
+          const left = c.getBoundingClientRect().left;
+          const prev = stackCols[i - 1];
+          // Moving = not yet stuck, and already covering part of the column before it.
+          const covering = !!prev && left < prev.getBoundingClientRect().right - 0.5;
+          c.classList.toggle('is-moving', left > stop && covering);
+        });
+      };
+      stackScroller.addEventListener('scroll', markMoving, { passive: true });
+      addEventListener('resize', markMoving);
+      markMoving();
+    }
+
     // Columns are sticky, so jump to where each column sits before it stacks.
     document.querySelectorAll<HTMLAnchorElement>('.nav a, .side a[href^="#"]').forEach((a) => {
       const target = document.querySelector<HTMLElement>(a.hash);

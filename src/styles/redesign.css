@@ -177,8 +177,8 @@ a.ship:hover { color: var(--text); }
 /* Stack version (/stack): columns stick next to the intro and slide over each other */
 .stack { position: relative; }
 .stack-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; image-rendering: pixelated; pointer-events: none; }
-.stack section.col { position: sticky; left: 320px; z-index: 1; background: var(--bg); border-right: 1px solid var(--line-col); box-shadow: -18px 0 30px -14px rgba(0, 0, 0, 0.9); }
-.stack section.col:first-of-type { box-shadow: none; }
+.stack section.col { position: sticky; left: 320px; z-index: 1; background: var(--bg); border-right: 1px solid var(--line-col); transition: box-shadow 0.25s; }
+.stack section.col.is-moving { box-shadow: -18px 0 30px -14px rgba(0, 0, 0, 0.9); }
 .stack-end { flex: none; width: calc(100vw - 820px); min-width: 120px; height: 100%; position: relative; z-index: 0; }
 @media (max-width: 760px) {
   .stack section.col { position: relative; left: auto; box-shadow: none; }
