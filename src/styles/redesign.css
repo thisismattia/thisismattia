@@ -50,6 +50,18 @@ a:hover { text-decoration-color: var(--text); }
 .col-head p { margin-top: 12px; color: var(--text-2); max-width: 250px; }
 .col-body { padding: 24px 28px 40px; display: flex; flex-direction: column; }
 
+/* Pinned section title */
+.col-pin-wrap { position: sticky; top: 0; height: 0; z-index: 3; }
+.col-pin {
+  position: absolute; top: 16px; left: 20px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px 7px 12px; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(28, 28, 28, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--text); font: inherit; font-size: 15px; line-height: 20px;
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.2s, transform 0.2s, border-color 0.2s;
+}
+.col-pin:hover { border-color: rgba(255, 255, 255, 0.7); }
+.col.is-scrolled .col-pin { opacity: 1; transform: none; pointer-events: auto; }
+
 /* Sidebar */
 .side {
   width: 320px; padding: 32px 28px 24px; position: sticky; left: 0; z-index: 2; isolation: isolate; background: var(--bg);
@@ -137,6 +149,7 @@ a.ship:hover { color: var(--text); }
   .cols { flex-direction: column; height: auto; min-height: 0; overflow: visible; }
   .col { width: 100%; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
   .side { position: relative; box-shadow: none; }
+  .col-pin-wrap { display: none; }
   .col-head { height: auto; padding-bottom: 8px; }
   .side .spacer { display: none; }
 }
