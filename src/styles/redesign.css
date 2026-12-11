@@ -46,18 +46,18 @@ a:hover { text-decoration-color: var(--text); }
 .col::-webkit-scrollbar { display: none; }
 .col:last-child { border-right: 0; }
 .col-head { height: 148px; padding: 32px 28px 0; }
-.col-head h2 { font-size: 20px; line-height: 28px; font-weight: 400; display: flex; align-items: center; gap: 6px; }
+.col-head h2 { font-size: 28px; line-height: 32px; font-weight: 400; display: flex; align-items: center; gap: 6px; }
 .col-head p { margin-top: 12px; color: var(--text-2); max-width: 250px; }
 .col-body { padding: 24px 44px 40px 28px; display: flex; flex-direction: column; }
 
 /* Pinned section title */
 .col-pin-wrap { position: sticky; top: 0; height: 0; z-index: 3; }
 .col-pin {
-  /* Text lands exactly on the column title: title sits at 32px / 28px, pill adds 4px + 1px border top, 12px + 1px left */
+  /* Text lands exactly on the column title: title sits at 32px / 28px size, pill adds 4px + 1px border top, 12px + 1px left */
   position: absolute; top: 27px; left: 15px; display: inline-flex; align-items: center;
   padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35);
   background: rgba(28, 28, 28, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  color: var(--text); font: inherit; font-size: 20px; line-height: 28px; font-weight: 400;
+  color: var(--text); font: inherit; font-size: 28px; line-height: 32px; font-weight: 400;
   opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.2s, transform 0.2s, border-color 0.2s;
 }
 .col-pin:hover { border-color: rgba(255, 255, 255, 0.7); }
