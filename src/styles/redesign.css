@@ -183,10 +183,10 @@ a.ship:hover { color: var(--text); }
 .chat {
   position: relative; width: min(560px, 100%); height: min(760px, 100%); display: flex; flex-direction: column;
   padding: 24px 28px 28px; background: rgba(14, 14, 14, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  --c: #4f4f4f;
+  --c: #4f4f4f; --ret: -4px;
 }
 .chat::before {
-  content: ''; position: absolute; inset: -4px; pointer-events: none;
+  content: ''; position: absolute; inset: var(--ret); pointer-events: none;
   background:
     linear-gradient(var(--c), var(--c)) top left / 14px 2px no-repeat, linear-gradient(var(--c), var(--c)) top left / 2px 14px no-repeat,
     linear-gradient(var(--c), var(--c)) top right / 14px 2px no-repeat, linear-gradient(var(--c), var(--c)) top right / 2px 14px no-repeat,
@@ -289,7 +289,7 @@ a.ship:hover { color: var(--text); }
 .card { background: transparent; }
 .quote, .tool, .pdf, .card-body { background: #151515; }
 .card::before, .quote::before, .tool::before, .pdf::before {
-  content: ''; position: absolute; inset: -4px; pointer-events: none; z-index: 2;
+  content: ''; position: absolute; inset: var(--ret, -4px); pointer-events: none; z-index: 2; transition: inset 0.35s cubic-bezier(.2,.8,.2,1), background 0.35s;
   background:
     linear-gradient(var(--c), var(--c)) top left / var(--arm) var(--w) no-repeat,
     linear-gradient(var(--c), var(--c)) top left / var(--w) var(--arm) no-repeat,
@@ -306,3 +306,9 @@ a.ship:hover { color: var(--text); }
 .pdf { padding: 14px 10px; }
 .pin { z-index: 3; }
 .work .col-body, .words .col-body, .toolkit .col-body { gap: 32px; }
+
+/* Reticle hover: brackets draw in 1px. Quotes and the resume card sit tighter. */
+.quote, .pdf { --ret: -2px; }
+.quote { background: #181818; }
+.card:hover, .tool:hover { --ret: -3px; }
+.quote:hover, .pdf:hover { --ret: -1px; }

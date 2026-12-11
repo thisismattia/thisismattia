@@ -41,14 +41,15 @@ const STEPS: Record<string, Step> = {
     ] },
   company: { type: 'text', key: 'company', label: 'Company', ph: 'Brand name, and website if there is one',
     q: (a) => (a.role === 'Agency / studio' ? "What's the studio called?" : "What's the company called?") },
+  why: { type: 'choice', key: 'why', label: 'Why now',
+    lead: () => 'Good.', q: () => 'What brings you here?',
+    options: opts(["My site isn't converting", 'Launching a new brand', 'Redesigning my site', 'I need a senior design partner', 'Something else']) },
   help: { type: 'choice', key: 'help', grid: true, label: 'Looking for',
-    lead: () => 'Good.', q: () => 'Where can I help most?',
+    q: () => 'Where can I help most?',
     options: opts(['Strategy & positioning', 'Brand identity', 'Website & Webflow', 'Not sure yet']) },
   stage: { type: 'choice', key: 'stage', grid: true, label: 'Stage',
     q: () => 'Where are you at right now?',
     options: opts(['Just an idea', 'About to launch', 'Live and growing', 'Time for a rebrand']) },
-  goal: { type: 'area', key: 'goal', label: 'A win looks like', ph: 'A sentence or two is plenty.',
-    lead: () => 'Now the important bit.', q: () => 'What would make this a win for you?' },
   when: { type: 'choice', key: 'when', grid: true, label: 'Start',
     q: () => 'When would you like to start?',
     options: opts(['As soon as possible', 'In the next month', 'This quarter', 'Just exploring']) },
@@ -56,11 +57,11 @@ const STEPS: Record<string, Step> = {
     lead: () => 'Two more and we\'re done.', q: () => 'Where should I reply?',
     check: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'That email looks incomplete.') },
   note: { type: 'area', key: 'note', optional: true, label: 'Notes', ph: 'Links, context, anything that helps me prepare.',
-    q: () => 'Anything else I should know?' },
+    q: () => 'Anything else you want to add?' },
   review: { type: 'review', lead: (a) => `Thanks, ${esc(first(a.name))}. Here's what I've got.`, q: () => 'All good?' },
   thanks: { type: 'thanks', q: (a) => `Talk soon, ${esc(first(a.name))}.` },
 };
-const FLOW = ['name', 'role', 'company', 'help', 'stage', 'goal', 'when', 'email', 'note', 'review'];
+const FLOW = ['name', 'role', 'company', 'why', 'help', 'stage', 'when', 'email', 'note', 'review'];
 
 export function initChat(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = root) => c.querySelector(s) as T | null;
@@ -204,7 +205,7 @@ export function initChat(root: HTMLElement) {
   root.addEventListener('click', (e) => {
     const t = (e.target as Element).closest('button');
     if (!t) { hurry(); return; }
-    if (t.hasAttribute('data-chat-startbtn')) return start();
+    if (t.hasAttribute('data-chat-startbtn')) { reveal(); return start(); }
     if (t.hasAttribute('data-chat-back')) return goBack();
     if (t.hasAttribute('data-chat-send')) return submitText();
     if (t.hasAttribute('data-chat-skip')) { if (busy) return; st.a[STEPS[st.cur].key!] = ''; busy = true; return advance(); }
@@ -229,11 +230,21 @@ export function initChat(root: HTMLElement) {
     }
   });
 
-  // Start the conversation the first time the panel comes into view.
+  // Reveal: the panel lands (brackets close in, content fades up), then Mattia starts typing.
+  let revealed = false;
+  const reveal = () => {
+    if (revealed) return; revealed = true;
+    if (REDUCED) return start();
+    gsap.timeline({ onComplete: start })
+      .fromTo(root, { autoAlpha: 0, scale: 0.94, '--ret': '18px' }, { autoAlpha: 1, scale: 1, '--ret': '-4px', duration: 0.7, ease: 'expo.out' })
+      .from(root.querySelector('.chat-top'), { autoAlpha: 0, y: 10, duration: 0.4, ease: 'power2.out' }, '-=.35');
+  };
+  // Start the conversation once the panel is in.
   const start = () => { if (started) return; started = true; render(1); };
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting && en.intersectionRatio > 0.5) { start(); io.disconnect(); } }, { threshold: [0, 0.5, 1] });
+    if (!REDUCED) gsap.set(root, { autoAlpha: 0 });
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting && en.intersectionRatio > 0.5) { reveal(); io.disconnect(); } }, { threshold: [0, 0.5, 1] });
     io.observe(root);
   } else start();
-  root.addEventListener('focusin', start);
+  root.addEventListener('focusin', () => { reveal(); start(); });
 }
