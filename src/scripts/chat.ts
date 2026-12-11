@@ -19,6 +19,8 @@ type Step = {
   ac?: string;
   options?: Opt[];
   grid?: boolean;
+  multi?: boolean;
+  none?: string;
   optional?: boolean;
   check?: (v: string) => string;
   label?: string;
@@ -26,6 +28,7 @@ type Step = {
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const first = (s: string) => String(s || '').trim().split(/\s+/)[0];
+const ARROW = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="#ff5b1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const opts = (list: string[]): Opt[] => list.map((v) => ({ v, label: v }));
 
 const STEPS: Record<string, Step> = {
@@ -44,7 +47,7 @@ const STEPS: Record<string, Step> = {
   why: { type: 'choice', key: 'why', label: 'Why now',
     lead: () => 'Good.', q: () => 'What brings you here?',
     options: opts(["My site isn't converting", 'Launching a new brand', 'Redesigning my site', 'I need a senior design partner', 'Something else']) },
-  help: { type: 'choice', key: 'help', grid: true, label: 'Looking for',
+  help: { type: 'choice', key: 'help', grid: true, multi: true, none: 'Not sure yet', label: 'Looking for',
     q: () => 'Where can I help most?',
     options: opts(['Strategy & positioning', 'Brand identity', 'Website & Webflow', 'Not sure yet']) },
   stage: { type: 'choice', key: 'stage', grid: true, label: 'Stage',
@@ -110,13 +113,15 @@ export function initChat(root: HTMLElement) {
         `<div class="chat-hint"><span><kbd>Enter</kbd> to send${area ? ' · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line' : ''}</span>${s.optional ? '<button type="button" data-chat-skip>Skip</button>' : ''}<span class="chat-err" role="alert"></span></div>`;
     }
     if (s.type === 'choice') {
-      return `<div class="chat-opts${s.grid ? ' chat-opts--grid' : ''}">` + s.options!.map((o, i) =>
-        `<button type="button" class="chat-opt${v === o.v ? ' is-on' : ''}" data-v="${esc(o.v)}"><span class="chat-opt__k">${i + 1}</span><span class="chat-opt__t"><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span><svg class="chat-opt__a" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>`).join('') + '</div>';
+      const picked = s.multi ? v.split(', ').filter(Boolean) : [v];
+      return `<div class="chat-opts${s.grid ? ' chat-opts--grid' : ''}${s.multi ? ' chat-opts--multi' : ''}"${s.multi ? ' role="group"' : ''}>` + s.options!.map((o, i) =>
+        `<button type="button" class="chat-opt${picked.includes(o.v) ? ' is-on' : ''}" data-v="${esc(o.v)}"${s.multi ? ` aria-pressed="${picked.includes(o.v)}"` : ''}><span class="chat-opt__k">${i + 1}</span><span class="chat-opt__t"><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span><svg class="chat-opt__a" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`).join('') + '</div>' +
+        (s.multi ? `<div class="chat-multi"><span class="chat-hint__t">Pick all that apply</span><button type="button" class="cta" data-chat-next${picked[0] ? '' : ' disabled'}>Continue ${ARROW}</button></div>` : '');
     }
     if (s.type === 'review') {
       const rows = st.hist.filter((h) => h !== 'name').map((h) => `<dt>${STEPS[h].label || h}</dt><dd>${esc(shown(h))}</dd>`).join('');
       return `<div class="chat-review"><div class="chat-review__head"><b>${esc(a.name)}</b><small>New enquiry</small></div><dl>${rows}</dl></div>` +
-        `<div class="chat-actions"><button type="button" class="chat-btn chat-btn--solid" data-chat-submit>Send to Mattia</button><button type="button" class="chat-btn" data-chat-restart>Start over</button><span class="chat-err" role="alert"></span></div>`;
+        `<div class="chat-actions"><button type="button" class="cta" data-chat-submit>Send to Mattia ${ARROW}</button><button type="button" class="chat-btn" data-chat-restart>Start over</button><span class="chat-err" role="alert"></span></div>`;
     }
     if (s.type === 'thanks') {
       return `<div class="chat-thanks"><p>Got it. I read every message myself and reply within a day or two, usually sooner, to <b>${esc(a.email)}</b>.</p>` +
@@ -185,13 +190,29 @@ export function initChat(root: HTMLElement) {
     if (msg) { field.classList.add('is-err'); err.textContent = msg; i.focus(); return; }
     answer(v);
   }
+  // Single choice answers straight away; multi choice toggles, then Continue.
+  function pick(o: HTMLButtonElement) {
+    const s = STEPS[st.cur];
+    if (!s.multi) { o.classList.add('is-on'); return answer(o.dataset.v!); }
+    const all = Array.from(root.querySelectorAll<HTMLButtonElement>('.chat-opt'));
+    const on = !o.classList.contains('is-on');
+    if (on && s.none) all.forEach((b) => { if ((o.dataset.v === s.none) !== (b.dataset.v === s.none)) b.classList.remove('is-on'); });
+    o.classList.toggle('is-on', on);
+    all.forEach((b) => b.setAttribute('aria-pressed', String(b.classList.contains('is-on'))));
+    const n = $<HTMLButtonElement>('[data-chat-next]', ans); if (n) n.disabled = !all.some((b) => b.classList.contains('is-on'));
+  }
+  function submitMulti() {
+    hurry();
+    const v = Array.from(root.querySelectorAll<HTMLButtonElement>('.chat-opt.is-on')).map((b) => b.dataset.v!).join(', ');
+    if (v) answer(v);
+  }
   function goBack() {
     if (!st.hist.length) return;
     tl?.kill(); busy = false; st.cur = st.hist.pop()!; render(-1);
   }
   function send(btn: HTMLButtonElement) {
     if (st.sending) return;
-    st.sending = true; btn.disabled = true; btn.textContent = 'Sending…';
+    st.sending = true; btn.disabled = true; btn.innerHTML = 'Sending…';
     const done = () => { st.sending = false; busy = false; (window as any).gtag?.('event', 'contact_submit', { help: st.a.help, role: st.a.role }); go('thanks'); };
     if (!LIVE) { console.info('[chat] demo mode, nothing sent', st.a); setTimeout(done, 800); return; }
     const fd = new FormData();
@@ -199,19 +220,19 @@ export function initChat(root: HTMLElement) {
     fd.append('_subject', `New enquiry: ${st.a.help || 'website'} · ${st.a.name}`);
     fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); done(); })
-      .catch(() => { st.sending = false; btn.disabled = false; btn.textContent = 'Try again'; $('.chat-err', ans)!.textContent = "That didn't go through. Try again, or email hi@thisismattia.com."; });
+      .catch(() => { st.sending = false; btn.disabled = false; btn.innerHTML = `Try again ${ARROW}`; $('.chat-err', ans)!.textContent = "That didn't go through. Try again, or email hi@thisismattia.com."; });
   }
 
   root.addEventListener('click', (e) => {
     const t = (e.target as Element).closest('button');
     if (!t) { hurry(); return; }
-    if (t.hasAttribute('data-chat-startbtn')) { reveal(); return start(); }
     if (t.hasAttribute('data-chat-back')) return goBack();
     if (t.hasAttribute('data-chat-send')) return submitText();
     if (t.hasAttribute('data-chat-skip')) { if (busy) return; st.a[STEPS[st.cur].key!] = ''; busy = true; return advance(); }
     if (t.hasAttribute('data-chat-submit')) return send(t as HTMLButtonElement);
     if (t.hasAttribute('data-chat-restart')) { st = { a: {}, hist: [], cur: 'name', sending: false }; busy = false; return render(1); }
-    if (t.classList.contains('chat-opt')) { hurry(); t.classList.add('is-on'); return answer(t.dataset.v!); }
+    if (t.hasAttribute('data-chat-next')) return submitMulti();
+    if (t.classList.contains('chat-opt')) { hurry(); return pick(t as HTMLButtonElement); }
   });
   root.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
@@ -226,7 +247,7 @@ export function initChat(root: HTMLElement) {
     if (!inField && STEPS[st.cur].type === 'choice' && /^[1-9]$/.test(e.key)) {
       hurry();
       const o = root.querySelectorAll<HTMLButtonElement>('.chat-opt')[+e.key - 1];
-      if (o) { e.preventDefault(); o.classList.add('is-on'); answer(o.dataset.v!); }
+      if (o) { e.preventDefault(); pick(o); }
     }
   });
 

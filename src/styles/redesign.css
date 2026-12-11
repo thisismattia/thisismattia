@@ -212,7 +212,6 @@ a.ship:hover { color: var(--text); }
 .chat-reply { align-self: flex-end; max-width: 80%; padding: 8px 14px; background: #1c1c1c; border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 16px 16px 4px 16px; font-size: 14px; line-height: 21px; color: var(--text); }
 .chat-reply i { color: var(--muted); }
 .chat-now { flex: none; }
-.chat-start { width: 100%; min-height: 52px; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.35); background: var(--bg); color: var(--text); font-family: var(--pixel); font-size: 15px; }
 .chat-typing { display: flex; align-items: center; gap: 5px; height: 22px; margin-bottom: 6px; color: var(--faint); font-size: 12px; }
 .chat-typing i { width: 5px; height: 5px; background: currentColor; animation: chat-dot 1s ease-in-out infinite; }
 .chat-typing i:nth-child(2) { animation-delay: 0.15s; }
@@ -339,3 +338,37 @@ a.ship:hover { color: var(--text); }
 .ship-i .tip b { display: block; font-weight: 500; color: var(--text-2); }
 .ship:hover .tip, .ship:focus-visible .tip { opacity: 1; transform: none; transition-delay: .12s; }
 @media (hover: none) { .ship-i .tip { display: none; } }
+
+/* Main CTA: square, dashed, with the reticle corners used on cards */
+.cta {
+  position: relative; border-radius: 0; border-color: rgba(255, 255, 255, 0.22); background: #151515; min-height: 46px;
+  --c: #5a5a5a; --arm: 9px; --w: 2px; transition: border-color .2s, background .2s;
+}
+.cta::before {
+  content: ''; position: absolute; inset: var(--ret, -5px); pointer-events: none; transition: inset .35s cubic-bezier(.2,.8,.2,1);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--arm) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--arm) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--arm) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--arm) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--arm) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--arm) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--arm) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--arm) no-repeat;
+}
+.cta:hover { --ret: -3px; --c: #9a9a9a; border-color: rgba(255, 255, 255, 0.4); background: #1a1a1a; }
+.cta:focus-visible { outline: 0; --c: var(--accent); }
+.cta:disabled { opacity: .35; pointer-events: none; }
+
+/* Chat buttons */
+.chat-actions .cta, .chat-multi .cta { padding: 0 22px; color: var(--text); }
+.chat-actions { gap: 18px; }
+.chat-btn { color: var(--muted); border-color: rgba(255, 255, 255, 0.18); }
+.chat-btn:hover { color: var(--text-2); }
+.chat-multi { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.chat-hint__t { font-size: 12px; color: var(--faint); padding-left: 4px; }
+/* Check instead of arrow; multi shows a faint check on hover, orange when picked */
+.chat-opts--multi .chat-opt:hover .chat-opt__a { opacity: .45; color: var(--text-3); }
+.chat-opts--multi .chat-opt.is-on .chat-opt__a { opacity: 1; color: var(--accent); }
+.chat-opts--multi .chat-opt:hover:not(.is-on) { background: #1a1a1a; border-color: rgba(255,255,255,.32); }
+.chat-opts--multi .chat-opt:focus-visible:not(.is-on) .chat-opt__a { opacity: .45; color: var(--text-3); }
