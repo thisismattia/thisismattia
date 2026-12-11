@@ -190,7 +190,7 @@ a.ship:hover { color: var(--text); }
 }
 .card:hover { --c: #e2e2e2; background: transparent; }
 .pdf:hover { --c: #e2e2e2; background: #151515; }
-.card-body { padding: 16px 10px 10px; }
+.card-body { padding: 10px; }
 .pdf { padding: 14px 10px; }
 .pin { z-index: 3; }
 .work .col-body, .words .col-body, .toolkit .col-body { gap: 32px; }
