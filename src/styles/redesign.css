@@ -169,13 +169,15 @@ a.ship:hover { color: var(--text); }
 
 @media (prefers-reduced-motion: reduce) { .cols { scroll-behavior: auto; } }
 
-/* Cards as reticles: corner brackets like the hover cursor, no box */
+/* Cards as reticles: corner brackets like the hover cursor (no centre dot), flush with the card edges */
 .card, .quote, .tool, .pdf {
-  position: relative; border: 0; border-radius: 0; background: transparent; overflow: visible;
-  --c: rgba(255, 255, 255, 0.28); --arm: 14px; --w: 2px;
+  position: relative; border: 0; border-radius: 0; overflow: visible;
+  --c: #4f4f4f; --arm: 14px; --w: 2px;
 }
+.card { background: transparent; }
+.quote, .tool, .pdf, .card-body { background: #151515; }
 .card::before, .quote::before, .tool::before, .pdf::before {
-  content: ''; position: absolute; inset: -8px; pointer-events: none; z-index: 1;
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background:
     linear-gradient(var(--c), var(--c)) top left / var(--arm) var(--w) no-repeat,
     linear-gradient(var(--c), var(--c)) top left / var(--w) var(--arm) no-repeat,
@@ -186,7 +188,9 @@ a.ship:hover { color: var(--text); }
     linear-gradient(var(--c), var(--c)) bottom right / var(--arm) var(--w) no-repeat,
     linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--arm) no-repeat;
 }
-.card:hover, .pdf:hover { --c: #e2e2e2; background: transparent; }
-.card-body { padding: 16px 0 4px; }
-.pdf { padding: 14px 0; }
+.card:hover { --c: #e2e2e2; background: transparent; }
+.pdf:hover { --c: #e2e2e2; background: #151515; }
+.card-body { padding: 16px 10px 10px; }
+.pdf { padding: 14px 10px; }
+.pin { z-index: 3; }
 .work .col-body, .words .col-body, .toolkit .col-body { gap: 32px; }
