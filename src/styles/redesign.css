@@ -492,3 +492,13 @@ a.ship:hover { color: var(--text); }
 .px-cursor-el.is-link .px-arrow { opacity: 0; }
 .px-cursor-el.is-link .px-hand { opacity: 1; }
 .px-cursor-el.is-down .px-hand { transform: translateY(2px); }
+
+/* Bottom fade on each column: content sinks into black at the bottom edge */
+@media (min-width: 761px) {
+  .cols > section.col::after {
+    content: ''; display: block; position: sticky; bottom: 0; z-index: 5;
+    height: 140px; margin-top: -140px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(14,14,14,0), rgba(14,14,14,.75) 55%, var(--bg));
+  }
+}
+@media (min-width: 761px) { .cols > section.col .col-body { padding-bottom: 150px; } }
