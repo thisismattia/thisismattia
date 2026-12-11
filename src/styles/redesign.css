@@ -76,9 +76,7 @@ a:hover { text-decoration-color: var(--text); }
 .card { display: block; position: relative; border-radius: 14px; overflow: hidden; background: var(--card); border: 1px solid var(--line-col); color: var(--text); text-decoration: none; transition: background 0.2s; }
 .card:hover { background: var(--card-hover); }
 .card-media { position: relative; }
-.card-media::after { content: ''; position: absolute; inset: 0; background: rgba(14, 14, 14, 0.74); transition: background 0.3s; }
-.card:hover .card-media::after { background: rgba(14, 14, 14, 0.4); }
-.card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0b0b0b; filter: saturate(0.85); }
+.card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0b0b0b; }
 .card-body { padding: 16px 18px 18px; }
 .card-title { font-weight: 500; }
 .card-desc { margin-top: 6px; color: var(--text-3); }
