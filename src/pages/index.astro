@@ -63,7 +63,8 @@ const quotes = [
   { text: 'What I really appreciate is that Mattia quickly gets to the heart of the matter and always keeps things as simple as possible.', who: 'Rutger Zuurbier', role: 'Founder, Sweep', img: 'rutger' },
   { text: 'Mattia quickly understood the vision and translated it into clear direction and strong design execution.', who: 'Annemarie de Graaff', role: 'Founder, Genki Greens', img: 'anne' },
   { text: 'Mattia guided us through a full rebrand with a new logo, packaging, and website.', who: 'Sarah Wheeler', role: 'Founder, Pure Melt', img: 'sarah' },
-  { text: "I couldn't imagine working with someone more creative and professional than Mattia for our website.", who: 'Joseph Klatt', role: 'Ex-CEO, Precious Plastic', img: 'joseph' },
+  { text: "I couldn't imagine working with someone more creative and professional than Mattia for our website.", who: 'Joseph Klatt', role: 'Ex-CEO, Precious Plastic', img: 'joseph', group: 'colleagues' },
+  // [PLACEHOLDER] add colleague quotes here with group: 'colleagues'
 ];
 
 const tools = [
@@ -170,18 +171,26 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       <div class="col-pin-wrap"><button class="col-pin" type="button" data-pin tabindex="-1" aria-label="Back to top of Testimonials"><span>Testimonials</span></button></div>
       <header class="col-head">
         <h2 id="words-h">Testimonials</h2>
-        <p>From founders I've partnered with.</p>
+        <p>From founders and teams I've worked with.</p>
       </header>
       <div class="col-body">
-        {quotes.map((q) => (
-          <figure class="quote">
-            <div class="stars" role="img" aria-label="5 out of 5 stars"><Fragment set:html={star.repeat(5)} /></div>
-            <blockquote>“{q.text}”</blockquote>
-            <figcaption>
-              <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="32" height="32" loading="lazy" />
-              <span class="who"><span>{q.who}</span><span>{q.role}</span></span>
-            </figcaption>
-          </figure>
+        <div class="tabs" role="tablist" aria-label="Testimonials from">
+          <button type="button" role="tab" id="tab-clients" aria-controls="tp-clients" aria-selected="true" data-tab="clients">Clients</button>
+          <button type="button" role="tab" id="tab-colleagues" aria-controls="tp-colleagues" aria-selected="false" tabindex="-1" data-tab="colleagues">Colleagues</button>
+        </div>
+        {['clients', 'colleagues'].map((g) => (
+          <div class="tab-panel" role="tabpanel" id={`tp-${g}`} aria-labelledby={`tab-${g}`} hidden={g !== 'clients'}>
+            {quotes.filter((q) => (q.group || 'clients') === g).map((q) => (
+              <figure class="quote">
+                <div class="stars" role="img" aria-label="5 out of 5 stars"><Fragment set:html={star.repeat(5)} /></div>
+                <blockquote>“{q.text}”</blockquote>
+                <figcaption>
+                  <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="32" height="32" loading="lazy" />
+                  <span class="who"><span>{q.who}</span><span>{q.role}</span></span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         ))}
         <div class="also-label">Also worked with</div>
         <p class="also">SPACE10, CHAOS, Karun, Parley, Fab Lab, Nouns</p>
@@ -319,5 +328,19 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       );
       document.querySelectorAll('section.col[id]').forEach((s) => io.observe(s));
     }
-  </script>
+  
+  // Testimonials tabs
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));
+  const pick = (t: HTMLButtonElement) => tabs.forEach((b) => {
+    const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus();
+    });
+  });
+</script>
 </Redesign>

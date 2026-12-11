@@ -399,3 +399,19 @@ a.ship:hover { color: var(--text); }
 }
 .cta--main:hover .cta-dash, .cta--main:focus-visible .cta-dash { width: 56px; }
 @media (prefers-reduced-motion: reduce) { .cta-dash { transition: none; } }
+
+/* Testimonials: brighten on hover */
+.quote blockquote, .who span { transition: color .35s ease; }
+.quote:hover blockquote { color: var(--text); }
+.quote:hover .who span:first-child { color: var(--text); }
+.quote:hover .who span:last-child { color: var(--muted); }
+
+/* Testimonials tabs: same language as the nav */
+.tabs { display: flex; gap: 4px; margin-bottom: 4px; }
+.tabs button { padding: 5px 10px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; transition: color .2s; }
+.tabs button:first-child { padding-left: 0; }
+.tabs button:hover { color: var(--text-2); }
+.tabs button[aria-selected='true'] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.tabs button:focus-visible { outline: 1px dashed rgba(255,255,255,.4); outline-offset: 2px; }
+.tab-panel { display: flex; flex-direction: column; gap: 16px; }
+.tab-panel[hidden] { display: none; }
