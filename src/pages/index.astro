@@ -224,7 +224,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     <div class="stack-end" id="chat" data-stack-end>
       <section class="chat" data-chat data-endpoint="" aria-labelledby="chat-q" aria-label="Contact Mattia">
         <header class="chat-top">
-          <span class="chat-who"><img src="/images/profile.webp" alt="" width="36" height="36" /><span><b>Mattia Bernini</b><small>I read every message myself and usually reply pretty fast, within 1–2 days.</small></span></span>
+          <span class="chat-who"><img src="/images/profile.webp" alt="" width="36" height="36" /><span><b>Mattia Bernini</b><small>I usually reply pretty fast, within 1–2 days.</small></span></span>
           <span class="chat-meta"><button type="button" class="chat-back" data-chat-back hidden>← Back</button><span class="chat-count" aria-live="polite"><b>01</b> / 10</span></span>
         </header>
         <div class="chat-log" aria-live="polite"></div>
@@ -346,6 +346,25 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         dash.style.setProperty('--px-l', rand(1)); dash.style.setProperty('--px-r', rand(-1));
       }, 55);
     });
+  }
+
+  // Scroll hint: the right-most visible column nudges left every few seconds until the user scrolls sideways.
+  {
+    const sc = document.querySelector<HTMLElement>('.cols');
+    const wide = matchMedia('(min-width: 761px)').matches;
+    if (sc && wide && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const edge = () => Array.from(sc.querySelectorAll<HTMLElement>(':scope > section.col'))
+        .filter((c) => c.getBoundingClientRect().left < innerWidth - 40).pop();
+      const nudge = () => {
+        if (sc.scrollLeft > 20) return stop();
+        const c = edge(); if (!c) return;
+        c.classList.remove('is-nudge'); void c.offsetWidth; c.classList.add('is-nudge');
+      };
+      const first = setTimeout(nudge, 2200);
+      const loop = setInterval(nudge, 4200);
+      const stop = () => { clearTimeout(first); clearInterval(loop); sc.querySelectorAll('.is-nudge').forEach((c) => c.classList.remove('is-nudge')); };
+      sc.addEventListener('scroll', () => { if (sc.scrollLeft > 20) stop(); }, { passive: true });
+    }
   }
 
   // Testimonials tabs

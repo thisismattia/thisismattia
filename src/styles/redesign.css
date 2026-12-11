@@ -415,3 +415,7 @@ a.ship:hover { color: var(--text); }
 .tabs button:focus-visible { outline: 1px dashed rgba(255,255,255,.4); outline-offset: 2px; }
 .tab-panel { display: flex; flex-direction: column; gap: 16px; }
 .tab-panel[hidden] { display: none; }
+
+/* Sideways-scroll hint */
+@keyframes col-nudge { 0%, 100% { transform: none; } 18% { transform: translateX(-26px); } 36% { transform: translateX(0); } 50% { transform: translateX(-10px); } 64% { transform: none; } }
+.col.is-nudge { animation: col-nudge .9s cubic-bezier(.3, .7, .4, 1); }
