@@ -104,6 +104,62 @@ export function initCursor() {
       lastBurst = performance.now();
       burst(e.clientX, e.clientY, 78, 760, 10);
       burst(e.clientX, e.clientY, 30, 420, 6, 90);
+      dissolve(el, e.clientX, e.clientY);
     });
   });
+
+  // The name itself dissolves: its letters break into square pixels that blow away from the cursor,
+  // turning orange as they go, then drift back and snap into place.
+  function dissolve(el: HTMLElement, mx: number, my: number) {
+    if (el.dataset.dissolving) return;
+    const rect = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    const PX = 3, pad = 4;
+    const off = document.createElement('canvas');
+    const w = Math.ceil(rect.width) + pad * 2, h = Math.ceil(rect.height) + pad * 2;
+    off.width = w; off.height = h;
+    const o = off.getContext('2d')!;
+    o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    o.textBaseline = 'middle'; o.fillStyle = '#fff';
+    o.fillText(el.textContent || '', pad, h / 2);
+    const data = o.getImageData(0, 0, w, h).data;
+    type Pt = { hx: number; hy: number; dx: number; dy: number; d: number; k: number };
+    const pts: Pt[] = [];
+    for (let y = 0; y < h - 1; y += PX) for (let x = 0; x < w - 1; x += PX) {
+      if ((data[((y + 1) * w + x + 1) * 4 + 3] ?? 0) < 110) continue;
+      const hx = rect.left - pad + x, hy = rect.top - pad + y;
+      let dx = hx - mx, dy = hy - my; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const a = (Math.random() - 0.5) * 1.1; const ca = Math.cos(a), sa = Math.sin(a);
+      pts.push({ hx, hy, dx: dx * ca - dy * sa, dy: dx * sa + dy * ca, d: 18 + Math.random() * 70 * (1 - Math.min(1, len / 260)) + Math.random() * 22, k: Math.random() });
+    }
+    if (!pts.length) return;
+    el.dataset.dissolving = '1';
+    const color = el.style.color; el.style.color = 'transparent';
+    const fx = document.createElement('canvas');
+    fx.className = 'px-ripple'; fx.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fx);
+    const c = fx.getContext('2d')!; fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const OUT = 420, HOLD = 120, BACK = 620, T = OUT + HOLD + BACK;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = now - t0;
+      c.clearRect(0, 0, innerWidth, innerHeight);
+      for (const q of pts) {
+        // stagger each pixel slightly so it doesn't move as one sheet
+        const tt = t - q.k * 90;
+        let m: number;
+        if (tt < OUT) { const p = Math.max(0, tt) / OUT; m = 1 - Math.pow(1 - p, 3); }
+        else if (tt < OUT + HOLD) m = 1;
+        else { const p = Math.min(1, (tt - OUT - HOLD) / BACK); m = 1 - (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2); }
+        const x = Math.round((q.hx + q.dx * q.d * m) / PX) * PX, y = Math.round((q.hy + q.dy * q.d * m) / PX) * PX;
+        // far out = orange and thinning (dithered drop-out); home = white
+        if (m > 0.55 && q.k > 1.25 - m) continue;
+        c.fillStyle = m > 0.15 + q.k * 0.25 ? accent : '#e2e2e2';
+        c.fillRect(x, y, PX - 1, PX - 1);
+      }
+      if (t < T + 90) requestAnimationFrame(step);
+      else { fx.remove(); el.style.color = color; delete el.dataset.dissolving; }
+    };
+    requestAnimationFrame(step);
+  }
 }
