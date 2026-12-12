@@ -96,70 +96,82 @@ export function initCursor() {
   };
   addEventListener('pointerdown', (e) => { if (e.button === 0) burst(e.clientX, e.clientY); });
 
-  // Name (logo): while hovered, the few letters right under the cursor break into pixels that jump a few px
-  // away and settle back, so the name stays readable. White only; the rest of the name is untouched.
-  document.querySelectorAll<HTMLElement>('[data-burst]').forEach(crumble);
+  // Name (logo): the text is drawn from its own pixels. Geist Pixel Square is built on a square grid, so we
+  // use that grid, take every inked square as a particle and render the name from them. Squares near the
+  // cursor get a kick and spring home (damped spring), so the letters burst from their own pixels and reunite.
+  document.querySelectorAll<HTMLElement>('[data-burst]').forEach((el) => { document.fonts.ready.then(() => crumble(el)); });
 
   function crumble(el: HTMLElement) {
-    const PX = 2, R = 13, DUR = 650, M = 16;
-    type Cell = { x: number; y: number; t: number; dx: number; dy: number };
-    let fx: HTMLCanvasElement | null = null, c: CanvasRenderingContext2D, raf2 = 0, hovered = false;
-    let cells: { x: number; y: number }[] = [], active = new Map<number, Cell>(), box = { l: 0, t: 0, w: 0, h: 0 };
-    let font = '', fill = '#e2e2e2', baseX = 0, baseY = 0, lastMove = 0;
+    const R = 16, KICK = 210, K = 140, DAMP = 11, M = 24;
+    type P = { hx: number; hy: number; ox: number; oy: number; vx: number; vy: number; live: boolean };
+    let fx: HTMLCanvasElement | null = null, c!: CanvasRenderingContext2D, raf2 = 0, hovered = false, last = 0;
+    let pts: P[] = [], box = { l: 0, t: 0, w: 0, h: 0 }, s = 2, fill = '#e2e2e2';
+    const txt = el.textContent || '';
+
+    // Geist Pixel Square draws every glyph on a 38-unit grid (1000 units per em), anchored at the pen origin
+    // and the baseline. So one font pixel = 0.038em, and the grid starts exactly at the text origin.
+    const grid = (_font: string, size: number) => ({ px: size * 0.038, offX: 0, offY: 0 });
 
     const setup = () => {
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      const font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, size = parseFloat(cs.fontSize); fill = cs.color;
       box = { l: r.left - M, t: r.top - M, w: Math.ceil(r.width) + M * 2, h: Math.ceil(r.height) + M * 2 };
-      font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; fill = cs.color;
+      const meas = document.createElement('canvas').getContext('2d')!; meas.font = font;
+      const mt = meas.measureText(txt), asc = mt.fontBoundingBoxAscent, desc = mt.fontBoundingBoxDescent;
+      const lh = parseFloat(cs.lineHeight) || r.height;
+      const bx = M, by = M + (lh - (asc + desc)) / 2 + asc; // where CSS puts the baseline
+      const g = grid(font, size); s = g.px;
+      // sample the real-size text at 4x on the font's grid: one particle per inked square
+      const Q = 4, off = document.createElement('canvas'); off.width = box.w * Q; off.height = box.h * Q;
+      const o = off.getContext('2d')!; o.scale(Q, Q); o.font = font; o.fillStyle = '#fff'; o.fillText(txt, bx, by);
+      const d = o.getImageData(0, 0, off.width, off.height).data;
+      const x0 = bx + g.offX - Math.ceil((bx + g.offX) / s) * s, y0 = by + g.offY - Math.ceil((by + g.offY) / s) * s;
+      pts = [];
+      for (let y = y0; y < box.h; y += s) for (let x = x0; x < box.w; x += s) {
+        const sx = Math.round((x + s / 2) * Q), sy = Math.round((y + s / 2) * Q);
+        if (sx < 0 || sy < 0 || sx >= off.width || sy >= off.height) continue;
+        if (d[(sy * off.width + sx) * 4 + 3] > 140) pts.push({ hx: x, hy: y, ox: 0, oy: 0, vx: 0, vy: 0, live: false });
+      }
       fx = document.createElement('canvas'); fx.className = 'px-crumble'; fx.setAttribute('aria-hidden', 'true');
       Object.assign(fx.style, { position: 'fixed', left: box.l + 'px', top: box.t + 'px', width: box.w + 'px', height: box.h + 'px', pointerEvents: 'none', zIndex: '60' });
       fx.width = box.w * dpr; fx.height = box.h * dpr; document.body.appendChild(fx);
-      c = fx.getContext('2d')!; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.font = font;
-      // place the glyphs exactly where CSS does: half-leading above the font box
-      const m = c.measureText(el.textContent || ''); const asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
-      const lh = parseFloat(cs.lineHeight) || r.height;
-      baseX = M; baseY = M + (lh - (asc + desc)) / 2 + asc;
-      // pixel cells that carry ink, sampled from an offscreen render at 1x
-      const off = document.createElement('canvas'); off.width = box.w; off.height = box.h; const o = off.getContext('2d')!;
-      o.font = font; o.fillStyle = '#fff'; o.fillText(el.textContent || '', baseX, baseY);
-      const d = o.getImageData(0, 0, box.w, box.h).data; cells = [];
-      for (let y = 0; y < box.h - 1; y += PX) for (let x = 0; x < box.w - 1; x += PX) if (d[((y + 1) * box.w + x + 1) * 4 + 3] > 100) cells.push({ x, y });
+      c = fx.getContext('2d')!; c.setTransform(dpr, 0, 0, dpr, 0, 0);
       el.style.color = 'transparent';
     };
-    const teardown = () => { fx?.remove(); fx = null; el.style.color = ''; active.clear(); };
+    const teardown = () => { fx?.remove(); fx = null; el.style.color = ''; };
+    let prev = 0;
     const draw = (now: number) => {
       raf2 = 0; if (!fx) return;
-      c.clearRect(0, 0, box.w, box.h);
-      c.fillStyle = fill; c.fillText(el.textContent || '', baseX, baseY);
-      for (const [k, q] of active) {
-        const p = Math.max(0, (now - q.t) / DUR);
-        if (p >= 1) { active.delete(k); continue; }
-        if (p === 0) continue;
-        const m = p < 0.3 ? 1 - Math.pow(1 - p / 0.3, 3) : 1 - (() => { const u = (p - 0.3) / 0.7; return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; })();
-        const cell = cells[k];
-        c.clearRect(cell.x, cell.y, PX, PX);
-        c.fillRect(Math.round((cell.x + q.dx * m) / PX) * PX, Math.round((cell.y + q.dy * m) / PX) * PX, PX, PX);
+      const dt = Math.min(0.033, (now - (prev || now)) / 1000); prev = now;
+      c.clearRect(0, 0, box.w, box.h); c.fillStyle = fill;
+      let moving = 0;
+      for (const p of pts) {
+        if (p.live) {
+          const ax = -K * p.ox - DAMP * p.vx, ay = -K * p.oy - DAMP * p.vy;
+          p.vx += ax * dt; p.vy += ay * dt; p.ox += p.vx * dt; p.oy += p.vy * dt;
+          if (Math.abs(p.ox) < 0.2 && Math.abs(p.oy) < 0.2 && Math.abs(p.vx) < 4 && Math.abs(p.vy) < 4) { p.ox = p.oy = p.vx = p.vy = 0; p.live = false; } else moving++;
+        }
+        // moving squares travel in whole font pixels, so they stay on the letter grid
+        const x = p.hx + Math.round(p.ox / s) * s, y = p.hy + Math.round(p.oy / s) * s;
+        c.fillRect(x, y, s + 0.04, s + 0.04);
       }
-      if (active.size || hovered) raf2 = requestAnimationFrame(draw);
-      else teardown();
+      if (moving || hovered) raf2 = requestAnimationFrame(draw); else { prev = 0; teardown(); }
     };
-    const kick = () => { if (!raf2) raf2 = requestAnimationFrame(draw); };
+    const kick = () => { if (!raf2) { prev = 0; raf2 = requestAnimationFrame(draw); } };
     el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; hovered = true; if (!fx) setup(); kick(); });
     el.addEventListener('pointerleave', () => { hovered = false; kick(); });
     el.addEventListener('pointermove', (e) => {
       if (!fx || e.pointerType !== 'mouse') return;
-      const now = performance.now(); if (now - lastMove < 50) return; lastMove = now;
+      const now = performance.now(); if (now - last < 40) return; last = now;
       const mx = e.clientX - box.l, my = e.clientY - box.t;
-      cells.forEach((cell, k) => {
-        if (active.has(k)) return;
-        const vx = cell.x - mx, vy = cell.y - my, d = Math.hypot(vx, vy);
-        if (d > R || Math.random() < 0.25) return;
-        const a = Math.atan2(vy, vx) + (Math.random() - 0.5) * 1.4, dist = 3 + Math.random() * 7 * (1 - d / R);
-        active.set(k, { x: cell.x, y: cell.y, t: now + Math.random() * 60, dx: Math.cos(a) * dist, dy: Math.sin(a) * dist });
-      });
+      for (const p of pts) {
+        const vx = p.hx + s / 2 - mx, vy = p.hy + s / 2 - my, d = Math.hypot(vx, vy);
+        if (d > R || (p.live && Math.hypot(p.ox, p.oy) > 2)) continue;
+        const f = (1 - d / R) * KICK * (0.6 + Math.random() * 0.8), a = Math.atan2(vy, vx) + (Math.random() - 0.5) * 1.2;
+        p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; p.live = true;
+      }
       kick();
     });
     addEventListener('resize', () => { if (fx) { teardown(); if (hovered) setup(); } });
-    addEventListener('scroll', () => { if (fx) { teardown(); hovered = false; } }, true);
   }
 }
