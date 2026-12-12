@@ -522,3 +522,6 @@ a.ship:hover { color: var(--text); }
 .impact > span { color: var(--muted); }
 .card:hover .impact > span { color: var(--text-3); }
 .impact b, .impact .arr { color: var(--text-2); }
+
+/* Text selection in the accent */
+::selection { background: var(--accent); color: #0e0e0e; }
