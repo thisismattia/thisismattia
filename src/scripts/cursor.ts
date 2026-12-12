@@ -96,70 +96,70 @@ export function initCursor() {
   };
   addEventListener('pointerdown', (e) => { if (e.button === 0) burst(e.clientX, e.clientY); });
 
-  // Hovering the name (logo) sets off a bigger explosion: a wide ring plus a quick inner pop, at the cursor.
-  let lastBurst = 0;
-  document.querySelectorAll<HTMLElement>('[data-burst]').forEach((el) => {
-    el.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse' || performance.now() - lastBurst < 900) return;
-      lastBurst = performance.now();
-      burst(e.clientX, e.clientY, 78, 760, 10);
-      burst(e.clientX, e.clientY, 30, 420, 6, 90);
-      dissolve(el, e.clientX, e.clientY);
-    });
-  });
+  // Name (logo): while hovered, the few letters right under the cursor break into pixels that jump a few px
+  // away and settle back, so the name stays readable. White only; the rest of the name is untouched.
+  document.querySelectorAll<HTMLElement>('[data-burst]').forEach(crumble);
 
-  // The name itself dissolves: its letters break into square pixels that blow away from the cursor,
-  // turning orange as they go, then drift back and snap into place.
-  function dissolve(el: HTMLElement, mx: number, my: number) {
-    if (el.dataset.dissolving) return;
-    const rect = el.getBoundingClientRect();
-    const cs = getComputedStyle(el);
-    const PX = 3, pad = 4;
-    const off = document.createElement('canvas');
-    const w = Math.ceil(rect.width) + pad * 2, h = Math.ceil(rect.height) + pad * 2;
-    off.width = w; off.height = h;
-    const o = off.getContext('2d')!;
-    o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    o.textBaseline = 'middle'; o.fillStyle = '#fff';
-    o.fillText(el.textContent || '', pad, h / 2);
-    const data = o.getImageData(0, 0, w, h).data;
-    type Pt = { hx: number; hy: number; dx: number; dy: number; d: number; k: number };
-    const pts: Pt[] = [];
-    for (let y = 0; y < h - 1; y += PX) for (let x = 0; x < w - 1; x += PX) {
-      if ((data[((y + 1) * w + x + 1) * 4 + 3] ?? 0) < 110) continue;
-      const hx = rect.left - pad + x, hy = rect.top - pad + y;
-      let dx = hx - mx, dy = hy - my; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
-      const a = (Math.random() - 0.5) * 1.1; const ca = Math.cos(a), sa = Math.sin(a);
-      pts.push({ hx, hy, dx: dx * ca - dy * sa, dy: dx * sa + dy * ca, d: 18 + Math.random() * 70 * (1 - Math.min(1, len / 260)) + Math.random() * 22, k: Math.random() });
-    }
-    if (!pts.length) return;
-    el.dataset.dissolving = '1';
-    const color = el.style.color; el.style.color = 'transparent';
-    const fx = document.createElement('canvas');
-    fx.className = 'px-ripple'; fx.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(fx);
-    const c = fx.getContext('2d')!; fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const OUT = 420, HOLD = 120, BACK = 620, T = OUT + HOLD + BACK;
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = now - t0;
-      c.clearRect(0, 0, innerWidth, innerHeight);
-      for (const q of pts) {
-        // stagger each pixel slightly so it doesn't move as one sheet
-        const tt = t - q.k * 90;
-        let m: number;
-        if (tt < OUT) { const p = Math.max(0, tt) / OUT; m = 1 - Math.pow(1 - p, 3); }
-        else if (tt < OUT + HOLD) m = 1;
-        else { const p = Math.min(1, (tt - OUT - HOLD) / BACK); m = 1 - (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2); }
-        const x = Math.round((q.hx + q.dx * q.d * m) / PX) * PX, y = Math.round((q.hy + q.dy * q.d * m) / PX) * PX;
-        // far out = orange and thinning (dithered drop-out); home = white
-        if (m > 0.55 && q.k > 1.25 - m) continue;
-        c.fillStyle = m > 0.15 + q.k * 0.25 ? accent : '#e2e2e2';
-        c.fillRect(x, y, PX - 1, PX - 1);
-      }
-      if (t < T + 90) requestAnimationFrame(step);
-      else { fx.remove(); el.style.color = color; delete el.dataset.dissolving; }
+  function crumble(el: HTMLElement) {
+    const PX = 2, R = 13, DUR = 650, M = 16;
+    type Cell = { x: number; y: number; t: number; dx: number; dy: number };
+    let fx: HTMLCanvasElement | null = null, c: CanvasRenderingContext2D, raf2 = 0, hovered = false;
+    let cells: { x: number; y: number }[] = [], active = new Map<number, Cell>(), box = { l: 0, t: 0, w: 0, h: 0 };
+    let font = '', fill = '#e2e2e2', baseX = 0, baseY = 0, lastMove = 0;
+
+    const setup = () => {
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      box = { l: r.left - M, t: r.top - M, w: Math.ceil(r.width) + M * 2, h: Math.ceil(r.height) + M * 2 };
+      font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; fill = cs.color;
+      fx = document.createElement('canvas'); fx.className = 'px-crumble'; fx.setAttribute('aria-hidden', 'true');
+      Object.assign(fx.style, { position: 'fixed', left: box.l + 'px', top: box.t + 'px', width: box.w + 'px', height: box.h + 'px', pointerEvents: 'none', zIndex: '60' });
+      fx.width = box.w * dpr; fx.height = box.h * dpr; document.body.appendChild(fx);
+      c = fx.getContext('2d')!; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.font = font;
+      // place the glyphs exactly where CSS does: half-leading above the font box
+      const m = c.measureText(el.textContent || ''); const asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+      const lh = parseFloat(cs.lineHeight) || r.height;
+      baseX = M; baseY = M + (lh - (asc + desc)) / 2 + asc;
+      // pixel cells that carry ink, sampled from an offscreen render at 1x
+      const off = document.createElement('canvas'); off.width = box.w; off.height = box.h; const o = off.getContext('2d')!;
+      o.font = font; o.fillStyle = '#fff'; o.fillText(el.textContent || '', baseX, baseY);
+      const d = o.getImageData(0, 0, box.w, box.h).data; cells = [];
+      for (let y = 0; y < box.h - 1; y += PX) for (let x = 0; x < box.w - 1; x += PX) if (d[((y + 1) * box.w + x + 1) * 4 + 3] > 100) cells.push({ x, y });
+      el.style.color = 'transparent';
     };
-    requestAnimationFrame(step);
+    const teardown = () => { fx?.remove(); fx = null; el.style.color = ''; active.clear(); };
+    const draw = (now: number) => {
+      raf2 = 0; if (!fx) return;
+      c.clearRect(0, 0, box.w, box.h);
+      c.fillStyle = fill; c.fillText(el.textContent || '', baseX, baseY);
+      for (const [k, q] of active) {
+        const p = Math.max(0, (now - q.t) / DUR);
+        if (p >= 1) { active.delete(k); continue; }
+        if (p === 0) continue;
+        const m = p < 0.3 ? 1 - Math.pow(1 - p / 0.3, 3) : 1 - (() => { const u = (p - 0.3) / 0.7; return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; })();
+        const cell = cells[k];
+        c.clearRect(cell.x, cell.y, PX, PX);
+        c.fillRect(Math.round((cell.x + q.dx * m) / PX) * PX, Math.round((cell.y + q.dy * m) / PX) * PX, PX, PX);
+      }
+      if (active.size || hovered) raf2 = requestAnimationFrame(draw);
+      else teardown();
+    };
+    const kick = () => { if (!raf2) raf2 = requestAnimationFrame(draw); };
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; hovered = true; if (!fx) setup(); kick(); });
+    el.addEventListener('pointerleave', () => { hovered = false; kick(); });
+    el.addEventListener('pointermove', (e) => {
+      if (!fx || e.pointerType !== 'mouse') return;
+      const now = performance.now(); if (now - lastMove < 50) return; lastMove = now;
+      const mx = e.clientX - box.l, my = e.clientY - box.t;
+      cells.forEach((cell, k) => {
+        if (active.has(k)) return;
+        const vx = cell.x - mx, vy = cell.y - my, d = Math.hypot(vx, vy);
+        if (d > R || Math.random() < 0.25) return;
+        const a = Math.atan2(vy, vx) + (Math.random() - 0.5) * 1.4, dist = 3 + Math.random() * 7 * (1 - d / R);
+        active.set(k, { x: cell.x, y: cell.y, t: now + Math.random() * 60, dx: Math.cos(a) * dist, dy: Math.sin(a) * dist });
+      });
+      kick();
+    });
+    addEventListener('resize', () => { if (fx) { teardown(); if (hovered) setup(); } });
+    addEventListener('scroll', () => { if (fx) { teardown(); hovered = false; } }, true);
   }
 }
