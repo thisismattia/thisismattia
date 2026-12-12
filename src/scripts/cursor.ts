@@ -57,8 +57,8 @@ export function initCursor() {
   size(); addEventListener('resize', size);
 
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-  const P = 3, DUR = 520, MAXR = 34, RING = 7;
-  type Ripple = { x: number; y: number; t: number; a: number[]; ph: number[]; seed: number };
+  const P = 3, DUR = 520, MAXR = 34, RING = 7; // defaults for a click
+  type Ripple = { x: number; y: number; t: number; a: number[]; ph: number[]; seed: number; dur: number; max: number; ring: number };
   const ripples: Ripple[] = [];
   const rnd = (i: number, s: number) => { const h = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return h - Math.floor(h); };
   let raf = 0;
@@ -66,10 +66,11 @@ export function initCursor() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     ctx.fillStyle = accent;
     for (let i = ripples.length - 1; i >= 0; i--) {
-      const r = ripples[i], p = (now - r.t) / DUR;
+      const r = ripples[i], p = (now - r.t) / r.dur;
+      if (p < 0) continue;
       if (p >= 1) { ripples.splice(i, 1); continue; }
       const e = 1 - Math.pow(1 - p, 2.4), fade = 1 - p;
-      const reach = 4 + MAXR * e;
+      const reach = 4 + r.max * e, RING = r.ring;
       const span = Math.ceil((reach * 1.5 + RING) / P);
       const gx0 = Math.floor(r.x / P), gy0 = Math.floor(r.y / P);
       for (let gy = gy0 - span; gy <= gy0 + span; gy++) {
@@ -88,10 +89,21 @@ export function initCursor() {
     }
     raf = ripples.length ? requestAnimationFrame(frame) : 0;
   };
-  addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+  const burst = (x: number, y: number, max = MAXR, dur = DUR, ring = RING, delay = 0) => {
     const R = Math.random;
-    ripples.push({ x: e.clientX, y: e.clientY, t: performance.now(), a: [0.12 + R() * 0.16, 0.08 + R() * 0.12, 0.04 + R() * 0.08], ph: [R() * 6.28, R() * 6.28, R() * 6.28], seed: R() * 1000 });
+    ripples.push({ x, y, t: performance.now() + delay, a: [0.12 + R() * 0.16, 0.08 + R() * 0.12, 0.04 + R() * 0.08], ph: [R() * 6.28, R() * 6.28, R() * 6.28], seed: R() * 1000, dur, max, ring });
     if (!raf) raf = requestAnimationFrame(frame);
+  };
+  addEventListener('pointerdown', (e) => { if (e.button === 0) burst(e.clientX, e.clientY); });
+
+  // Hovering the name (logo) sets off a bigger explosion: a wide ring plus a quick inner pop, at the cursor.
+  let lastBurst = 0;
+  document.querySelectorAll<HTMLElement>('[data-burst]').forEach((el) => {
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || performance.now() - lastBurst < 900) return;
+      lastBurst = performance.now();
+      burst(e.clientX, e.clientY, 78, 760, 10);
+      burst(e.clientX, e.clientY, 30, 420, 6, 90);
+    });
   });
 }
