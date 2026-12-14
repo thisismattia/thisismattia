@@ -553,3 +553,9 @@ a.ship:hover { color: var(--text); }
 .card-media { display: block; line-height: 0; background: var(--card-bg, #161616); }
 .card-img { display: block; }
 .card-media + .card-body, .card-body { border-top: 0; margin-top: -1px; }
+
+/* Tooltip thumbnail on the right */
+.ship-tip { display: flex; gap: 12px; align-items: center; }
+.ship-tip.has-img { max-width: 330px; }
+.ship-tip img { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.ship-tip__t { min-width: 0; }

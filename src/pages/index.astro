@@ -54,6 +54,12 @@ const shipped: [string, [string, string?][]][] = [
 ];
 
 // Tooltip copy for Shipped rows: [disciplines, one-liner]. Rows without an entry show a placeholder.
+const shipImg: Record<string, string> = {
+  'Ristorante Maggese': '/images/maggese_design-2.jpg',
+  'Genki Greens': '/images/client_2.webp',
+  'Pure Melt': '/images/pm_design_2.webp',
+  'Precious Plastic': '/images/client_4.webp',
+};
 const shipInfo: Record<string, [string, string]> = {
   'Ristorante Maggese': ['Strategy · Brand · Website', 'Vegetarian fine dining in San Miniato. A site that leads with the food and fills slow nights.'],
   'Genki Greens': ['Go-to-market · Website', 'Subscription launch for a microgreens start-up, built in Webflow.'],
@@ -155,8 +161,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
               const info = shipInfo[name] || ['[Services]', '[One-line description]'];
               const tip = `${info[0]}|${info[1]}`;
               return url
-                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" data-tip={tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
-                : <div class={`ship${last}`} data-tip={tip}><span>{name}</span><Fragment set:html={linkIcon} /></div>;
+                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" data-tip={tip} data-tip-img={shipImg[name]}><span>{name}</span><Fragment set:html={linkIcon} /></a>
+                : <div class={`ship${last}`} data-tip={tip} data-tip-img={shipImg[name]}><span>{name}</span><Fragment set:html={linkIcon} /></div>;
             })}
           </>
         ))}
@@ -402,7 +408,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     document.querySelectorAll<HTMLElement>('[data-tip]').forEach((row) => {
       row.addEventListener('mouseenter', () => {
         const [h, d] = row.dataset.tip!.split('|');
-        tip.innerHTML = `<b>${h}</b>${d}`; tip.classList.add('is-on');
+        const im = row.dataset.tipImg;
+        tip.innerHTML = `<span class="ship-tip__t"><b>${h}</b>${d}</span>` + (im ? `<img src="${im}" alt="" />` : '');
+        tip.classList.toggle('has-img', !!im); tip.classList.add('is-on');
       });
       row.addEventListener('mouseleave', () => tip.classList.remove('is-on'));
       row.addEventListener('mousemove', (e) => {
