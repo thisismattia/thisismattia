@@ -20,6 +20,7 @@ const work = [
     desc: "Positioning and digital strategy for Chef Marino's vegetarian fine-dining restaurant in San Miniato: a calm, avant-garde website that leads with the food.",
     href: 'https://www.ristorantemaggese.it/',
     img: '/images/maggese-cover-poster.jpg',
+    tone: '#0c2416',
     video: '/videos/maggese-cover.mp4',
     alt: 'Ristorante Maggese website, dining room',
     impact: [['Conversion', '↑', '26%'], ['Bookings', '↑', '21%'], ['Cancellations', '↓', '27%']],
@@ -121,7 +122,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       </header>
       <div class="col-body">
         {work.map((w) => (
-          <a class="card is-work" href={w.href} target="_blank" rel="noopener">
+          <a class="card is-work" href={w.href} target="_blank" rel="noopener" style={w.tone ? `--card-bg:${w.tone}` : undefined}>
             <div class="card-media">{w.video
               ? <video class="card-img" src={w.video} poster={w.img} muted loop playsinline preload="auto" data-autoplay aria-label={w.alt}></video>
               : <img class="card-img" src={w.img} alt={w.alt} loading="lazy" />}</div>

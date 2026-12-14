@@ -544,7 +544,7 @@ a.ship:hover { color: var(--text); }
 .card-img { filter: none; }
 .card-media::after, .card:hover .card-media::after { background: transparent; }
 .card, .card:hover { outline-color: transparent; }
-.card-body, .card:hover .card-body { background: #161616; }
+.card-body, .card:hover .card-body { background: var(--card-bg, #161616); }
 .card-title, .card:hover .card-title { color: var(--text); }
 .card-desc, .card:hover .card-desc { color: var(--text-3); }
 .impact > span, .card:hover .impact > span { color: var(--muted); }
