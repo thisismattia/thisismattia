@@ -9,7 +9,8 @@ const work = [
     title: 'Precious Plastic — Website & fundraising',
     desc: 'Website and Open Source Fund for the global plastic-recycling community, turning donations into funded open-source projects.',
     href: 'https://www.preciousplastic.com',
-    img: '/images/client_4.webp',
+    img: '/images/pp-cover-poster.jpg',
+    video: '/videos/pp-cover.mp4',
     alt: 'Precious Plastic Open Source Fund page',
     pinned: true,
     impact: [['Raised', '', '€470K'], ['Led for', '', '9 yrs']],
@@ -118,7 +119,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       <div class="col-body">
         {work.map((w) => (
           <a class="card is-work" href={w.href} target="_blank" rel="noopener">
-            <div class="card-media"><img class="card-img" src={w.img} alt={w.alt} loading="lazy" /></div>
+            <div class="card-media">{w.video
+              ? <video class="card-img" src={w.video} poster={w.img} autoplay muted loop playsinline preload="metadata" aria-label={w.alt}></video>
+              : <img class="card-img" src={w.img} alt={w.alt} loading="lazy" />}</div>
             <div class="card-body">
               <div class="card-title">{w.title.split(' — ')[0]}</div>
               <p class="card-desc">{w.desc}</p>
