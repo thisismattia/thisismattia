@@ -68,12 +68,13 @@ const shipInfo: Record<string, [string, string]> = {
 };
 
 const quotes = [
+  { text: 'From the day we relaunched we all felt a wave of new customers walking in the restaurant.', who: 'Fabrizio Marino', role: 'Chef & Founder, Maggese' },
   { text: 'Having Mattia roast my assumptions was uncomfortable at times, but the best ideas are never born from comfort.', who: 'Alf Wheeler', role: 'Founder, Zeoform', img: 'alf' },
   { text: 'What I really appreciate is that Mattia quickly gets to the heart of the matter and always keeps things as simple as possible.', who: 'Rutger Zuurbier', role: 'Founder, Sweep', img: 'rutger' },
   { text: 'Mattia quickly understood the vision and translated it into clear direction and strong design execution.', who: 'Annemarie de Graaff', role: 'Founder, Genki Greens', img: 'anne' },
   { text: 'Mattia guided us through a full rebrand with a new logo, packaging, and website.', who: 'Sarah Wheeler', role: 'Founder, Pure Melt', img: 'sarah' },
   { text: "I couldn't imagine working with someone more creative and professional than Mattia for our website.", who: 'Joseph Klatt', role: 'Ex-CEO, Precious Plastic', img: 'joseph', group: 'colleagues' },
-  // [PLACEHOLDER] add colleague quotes here with group: 'colleagues'
+  { text: 'Mattia is a genuinely talented creative, but what sets him apart is how process-driven he is. His work never feels chaotic or last-minute.', who: 'Bogdan Dumitrache', role: 'Design Engineer, Brodie Sports Group', group: 'colleagues' },
 ];
 
 const tools = [
@@ -188,7 +189,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
                 <div class="stars" role="img" aria-label="5 out of 5 stars"><Fragment set:html={star.repeat(5)} /></div>
                 <blockquote>“{q.text}”</blockquote>
                 <figcaption>
-                  <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="32" height="32" loading="lazy" />
+                  {q.img
+                    ? <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="32" height="32" loading="lazy" />
+                    : <span class="avatar-initials" aria-hidden="true">{q.who.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
                   <span class="who"><span>{q.who}</span><span>{q.role}</span></span>
                 </figcaption>
               </figure>
@@ -206,8 +209,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         <p>The short version. Full PDF below.</p>
       </header>
       <div class="col-body">
-        <a class="pdf" href="#resume-pdf">
-          <span><span style="font-weight:500">Mattia-Bernini-Resume.pdf</span><small>Last updated [DATE]</small></span>
+        <a class="pdf" href="/Mattia-Bernini-Resume.pdf" download="Mattia-Bernini-Resume.pdf" target="_blank" rel="noopener">
+          <span><span style="font-weight:500">Mattia-Bernini-Resume.pdf</span><small>Last updated December 2026</small></span>
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke="#ff5b1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <div>
