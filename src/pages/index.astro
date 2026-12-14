@@ -115,7 +115,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       </nav>
       <div class="spacer"></div>
       <p>You can find me on <a href={L.linkedin}>LinkedIn</a>, <a href={L.booking}>book a call</a> or send me an <a href={L.email}>email</a>.</p>
-      <a class="cta cta--main" href={L.booking} aria-label="Let's talk">Let's<span class="cta-dash" aria-hidden="true"></span>talk</a>
+      <a class="cta cta--main" href="#chat" aria-label="Let's talk">Let's<span class="cta-dash" aria-hidden="true"></span>talk</a>
       <p class="clock">It's <time data-clock>—</time> in Barichara, Colombia.</p>
     </aside>
 
@@ -309,6 +309,15 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const cols = [...stackScroller.querySelectorAll<HTMLElement>('section.col')];
         const idx = cols.indexOf(target);
         stackScroller.scrollTo({ left: idx * target.offsetWidth, behavior: 'smooth' });
+      });
+    });
+
+    // Contact (nav) and the main CTA: slide all the way to the end, where the form opens.
+    document.querySelectorAll<HTMLAnchorElement>('a[href="#chat"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (!stackScroller || matchMedia('(max-width: 760px)').matches) return;
+        e.preventDefault();
+        stackScroller.scrollTo({ left: stackScroller.scrollWidth, behavior: 'smooth' });
       });
     });
 
