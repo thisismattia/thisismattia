@@ -19,8 +19,7 @@ const work = [
     title: 'Ristorante Maggese — Strategy, brand & site',
     desc: "Positioning and digital strategy for Chef Marino's vegetarian fine-dining restaurant in San Miniato: a calm, avant-garde website that leads with the food.",
     href: 'https://www.ristorantemaggese.it/',
-    img: '/images/maggese-cover-poster.jpg',
-    video: '/videos/maggese-cover.mp4',
+    img: '/images/maggese_design-2.jpg',
     alt: 'Ristorante Maggese website, dining room',
     impact: [['Conversion', '↑', '26%'], ['Bookings', '↑', '21%'], ['Cancellations', '↓', '27%']],
   },
@@ -123,7 +122,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         {work.map((w) => (
           <a class="card is-work" href={w.href} target="_blank" rel="noopener">
             <div class="card-media">{w.video
-              ? <video class="card-img" src={w.video} poster={w.img} autoplay muted loop playsinline preload="metadata" aria-label={w.alt}></video>
+              ? <video class="card-img" src={w.video} poster={w.img} muted loop playsinline preload="auto" data-autoplay aria-label={w.alt}></video>
               : <img class="card-img" src={w.img} alt={w.alt} loading="lazy" />}</div>
             <div class="card-body">
               <div class="card-title">{w.title.split(' — ')[0]}</div>
@@ -418,6 +417,13 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         });
       });
     });
+  }
+
+  // Work covers: start the videos only once the opening accordion has slid the columns away.
+  {
+    const vids = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) setTimeout(() => vids.forEach((v) => v.play().catch(() => {})), 2000);
   }
 
   // Testimonials tabs

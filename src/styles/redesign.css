@@ -539,3 +539,12 @@ a.ship:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .blob, .blob img { animation: none; } }
 
 .blob-wrap--end { margin-top: 24px; }
+
+/* Work cards: full colour at rest; hover only turns the impact figures orange */
+.card-img { filter: none; }
+.card-media::after, .card:hover .card-media::after { background: transparent; }
+.card, .card:hover { outline-color: transparent; }
+.card-body, .card:hover .card-body { background: #161616; }
+.card-title, .card:hover .card-title { color: var(--text); }
+.card-desc, .card:hover .card-desc { color: var(--text-3); }
+.impact > span, .card:hover .impact > span { color: var(--muted); }
