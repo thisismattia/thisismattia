@@ -199,7 +199,6 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         <p>The short version. Full PDF below.</p>
       </header>
       <div class="col-body">
-        <div class="blob-wrap"><span class="blob blob--lg" aria-hidden="true"><img src="/images/profile.webp" alt="" loading="lazy" /></span></div>
         <a class="pdf" href="#resume-pdf">
           <span><span style="font-weight:500">Mattia-Bernini-Resume.pdf</span><small>Last updated [DATE]</small></span>
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" stroke="#ff5b1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -214,6 +213,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
           <div class="cv-label">Education</div>
           {education.map(([degree, school]) => <div class="cv-row">{degree}<span> — {school}</span></div>)}
         </div>
+
+        <div class="blob-wrap blob-wrap--end"><span class="blob blob--lg" aria-hidden="true"><img src="/images/profile.webp" alt="" loading="lazy" /></span></div>
       </div>
     </section>
     <div class="stack-end" id="chat" data-stack-end>

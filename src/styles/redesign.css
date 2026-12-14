@@ -537,3 +537,5 @@ a.ship:hover { color: var(--text); }
 .blob-wrap { display: flex; }
 @keyframes blob-turn { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .blob, .blob img { animation: none; } }
+
+.blob-wrap--end { margin-top: 24px; }
