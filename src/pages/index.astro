@@ -242,6 +242,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     import { initCursor } from '../scripts/cursor';
     import { initDither } from '../scripts/dither';
     import { initChat } from '../scripts/chat';
+    import { initTakeover } from '../scripts/takeover';
     import { gsap } from 'gsap';
     initCursor();
 
@@ -444,6 +445,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) setTimeout(() => vids.forEach((v) => v.play().catch(() => {})), 2000);
   }
+
+  initTakeover();
 
   // Testimonials tabs
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));

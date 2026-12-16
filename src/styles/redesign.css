@@ -561,3 +561,15 @@ a.ship:hover { color: var(--text); }
 .ship-tip__t { min-width: 0; }
 
 .avatar-initials { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: #262626; color: var(--text-3); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+
+/* Lab: column takeover case panel (?takeover) */
+.take { position: fixed; z-index: 30; background: var(--bg); overflow: hidden auto; border-left: 1px solid var(--line-col); }
+.take-hero { position: relative; overflow: hidden; }
+.take-media { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 0; }
+.take-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.take-body { padding: 40px 40px 160px; max-width: 760px; display: grid; gap: 16px; }
+.take-title { font-size: 28px; line-height: 32px; font-weight: 500; }
+.take-desc { color: var(--text-3); max-width: 560px; }
+.take-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.take-grid div { aspect-ratio: 4 / 3; background: #161616; }
+.take-pill { position: fixed; top: 27px; margin-left: 27px; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
