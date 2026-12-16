@@ -13,7 +13,7 @@ const TONES: Record<string, string> = {
 // Project recap shown in the right column. [PLACEHOLDER] fields marked with brackets.
 const RECAP: Record<string, [string, string][]> = {
   'Precious Plastic': [['Client', 'Precious Plastic'], ['Location', 'Eindhoven, Netherlands'], ['Field', 'Circular economy / Open source'], ['Role', 'Design Director'], ['Services', 'Brand, website, community platform, fundraising'], ['Years', '2015 – 2024'], ['Link', 'preciousplastic.com']],
-  'Pure Melt': [['Client', 'Pure Melt'], ['Location', 'Australia'], ['Field', 'Food & Bev / Chocolate'], ['Role', 'Design lead'], ['Services', 'Rebrand, packaging, subscriptions, Shopify e-commerce'], ['Year', '2025'], ['Link', 'puremeltchocolate.com']],
+  'Pure Melt': [['Client', 'Pure Melt'], ['Location', 'Byron Bay, Australia'], ['Field', 'Food & Bev / Chocolate'], ['Role', 'Design lead'], ['Services', 'Rebrand, packaging, subscriptions, Shopify e-commerce'], ['Year', '2025'], ['Link', 'puremeltchocolate.com']],
   'Genki Greens': [['Client', 'Genki Greens'], ['Location', 'Alkmaar, Netherlands'], ['Field', 'Food & Bev / Microgreens'], ['Role', 'Design partner'], ['Services', 'Go-to-market, subscription model, Webflow build'], ['Year', '2025'], ['Link', 'getyourdailygreens.com']],
   Maggese: [['Client', 'Ristorante Maggese'], ['Location', 'San Miniato, Italy'], ['Field', 'Hospitality / Fine dining'], ['Role', 'Design partner'], ['Services', 'Positioning, digital strategy, brand, website'], ['Year', '2026'], ['Link', 'ristorantemaggese.it']],
 };
