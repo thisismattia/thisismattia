@@ -10,6 +10,14 @@ const TONES: Record<string, string> = {
   Maggese: '#0c2416',
 };
 
+// Project recap shown in the right column. [PLACEHOLDER] fields marked with brackets.
+const RECAP: Record<string, [string, string][]> = {
+  'Precious Plastic': [['Client', 'Precious Plastic'], ['Field', 'Circular economy / Open source'], ['Role', 'Design Director'], ['Services', 'Brand, website, community platform, fundraising'], ['Years', '2015 – 2024'], ['Link', 'preciousplastic.com']],
+  'Pure Melt': [['Client', 'Pure Melt'], ['Field', 'Food & Bev / Chocolate, Australia'], ['Role', 'Design lead'], ['Services', 'Rebrand, packaging, subscriptions, Shopify e-commerce'], ['Year', '2025'], ['Link', 'puremeltchocolate.com']],
+  'Genki Greens': [['Client', 'Genki Greens'], ['Field', 'Food & Bev / Microgreens, Netherlands'], ['Role', 'Design partner'], ['Services', 'Go-to-market, subscription model, Webflow build'], ['Year', '2025'], ['Link', 'getyourdailygreens.com']],
+  Maggese: [['Client', 'Ristorante Maggese'], ['Field', 'Hospitality / Fine dining, San Miniato'], ['Role', 'Design partner'], ['Services', 'Positioning, digital strategy, brand, website'], ['Year', '2026'], ['Link', 'ristorantemaggese.it']],
+};
+
 export function initTakeover() {
   if (!/[?&]takeover/.test(location.search) || matchMedia('(max-width: 760px)').matches) return;
   const side = document.querySelector<HTMLElement>('.side');
@@ -43,12 +51,10 @@ export function initTakeover() {
       <div class="take-body">
         <h2 class="take-title">${title}</h2>
         <p class="take-desc"></p>
-        <div class="take-impact impact"></div>
         <div class="take-grid"><div></div><div></div><div></div><div></div></div>
       </div>
       <button type="button" class="take-pill" aria-label="Back to Work">← Work</button>`;
     panel.querySelector('.take-desc')!.textContent = card.querySelector('.card-desc')?.textContent || '';
-    panel.querySelector('.take-impact')!.innerHTML = card.querySelector('.impact')?.innerHTML || '';
     const src = card.querySelector<HTMLVideoElement | HTMLImageElement>('.card-img')!;
     const clone = src.cloneNode(true) as HTMLVideoElement | HTMLImageElement;
     clone.className = 'take-img';
@@ -56,7 +62,10 @@ export function initTakeover() {
     if (clone instanceof HTMLVideoElement) { clone.muted = true; clone.currentTime = (src as HTMLVideoElement).currentTime; clone.play().catch(() => {}); }
     document.body.appendChild(panel);
     // the empty black column that sits to the right of the case
-    const rest = document.createElement('div'); rest.className = 'take-rest'; rest.setAttribute('aria-hidden', 'true');
+    const rest = document.createElement('aside'); rest.className = 'take-rest'; rest.setAttribute('aria-label', 'Project recap');
+    const rows = (RECAP[title] || []).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    const results = Array.from(card.querySelectorAll('.impact > span')).map((sp) => { const b = sp.querySelector('b'); const k = sp.firstChild?.textContent || ''; return `<dt>${k}</dt><dd>${b?.textContent || ''}</dd>`; }).join('');
+    rest.innerHTML = `<div class="take-rest__in"><p class="take-k">Recap</p><dl>${rows}</dl>${results ? `<p class="take-k">Results</p><dl>${results}</dl>` : ''}</div>`;
     document.body.appendChild(rest);
 
     const hero = panel.querySelector<HTMLElement>('.take-hero')!;
@@ -69,7 +78,9 @@ export function initTakeover() {
     const mW = Math.min(W * 0.62, heroH * 1.2), mH = mW * (mr.height / mr.width);
 
     gsap.set(panel, { left: r.left, top: r.top, width: r.width, height: r.height });
-    gsap.set(rest, { left: left + W, width: innerWidth - left - W, x: innerWidth - left - W + 40 });
+    const RW = innerWidth - left - W;
+    gsap.set(rest, { left: left + W, width: RW, x: -RW });
+    gsap.set(rest.firstElementChild, { autoAlpha: 0 });
     gsap.set(hero, { height: mr.height, backgroundColor: 'rgba(0,0,0,0)' });
     gsap.set(mediaBox, { width: mr.width, height: mr.height, x: 0, y: 0 });
     gsap.set(body.children, { autoAlpha: 0, y: 14 });
@@ -79,7 +90,8 @@ export function initTakeover() {
     const tl = gsap.timeline({ defaults: { duration: D, ease: E } });
     tl.to(cols, { x: innerWidth, stagger: { each: 0.05, from: 'end' } }, 0)
       .to(panel, { left, top: 0, width: W, height: H }, 0)
-      .to(rest, { x: 0 }, 0.05)
+      .to(rest, { x: 0, duration: 0.7, ease: 'expo.out' }, D - 0.1)
+      .to(rest.firstElementChild, { autoAlpha: 1, duration: 0.3, ease: 'steps(4)' }, D + 0.25)
       .to(hero, { height: heroH, backgroundColor: tone }, 0)
       .to(mediaBox, { width: mW, height: mH, x: (W - mW) / 2, y: (heroH - mH) / 2 }, 0)
       .to(body.children, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, D - 0.15)

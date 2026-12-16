@@ -573,4 +573,10 @@ a.ship:hover { color: var(--text); }
 .take-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 .take-grid div { aspect-ratio: 4 / 3; background: #161616; }
 .take-pill { position: fixed; top: 27px; margin-left: 27px; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
-.take-rest { position: fixed; top: 0; bottom: 0; z-index: 29; background: transparent; border-left: 1px solid var(--line-col); }
+.take-rest { position: fixed; top: 0; bottom: 0; z-index: 29; background: var(--bg); border-left: 1px solid var(--line-col); overflow: auto; }
+.take-rest__in { padding: 32px 28px 40px; font-family: var(--pixel); font-size: 13px; line-height: 20px; text-transform: uppercase; letter-spacing: .02em; }
+.take-rest .take-k { color: var(--text); margin: 0 0 14px; }
+.take-rest .take-k:not(:first-child) { margin-top: 40px; }
+.take-rest dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 16px; margin: 0; }
+.take-rest dt { color: var(--faint); }
+.take-rest dd { margin: 0; color: var(--text-3); }
