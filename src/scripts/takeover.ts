@@ -25,13 +25,16 @@ export function initTakeover() {
 
   function open(card: HTMLAnchorElement) {
     if (document.querySelector('.take')) return;
+    const cols0 = Array.from(scroller.querySelectorAll<HTMLElement>(':scope > section.col'));
     const r = card.getBoundingClientRect();
     const media = card.querySelector<HTMLElement>('.card-media')!;
     const mr = media.getBoundingClientRect();
     const title = card.querySelector('.card-title')?.textContent?.trim() || '';
     const tone = TONES[title] || '#161616';
     const left = side.getBoundingClientRect().right;
-    const W = innerWidth - left, H = innerHeight;
+    // leave one empty black column on the right, so the case reads as a wide column, not a full page
+    const colW = (cols0[0]?.offsetWidth) || 497;
+    const W = Math.max(720, innerWidth - left - colW), H = innerHeight;
 
     const panel = document.createElement('section');
     panel.className = 'take';
@@ -53,6 +56,9 @@ export function initTakeover() {
     panel.querySelector('.take-media')!.appendChild(clone);
     if (clone instanceof HTMLVideoElement) { clone.muted = true; clone.currentTime = (src as HTMLVideoElement).currentTime; clone.play().catch(() => {}); }
     document.body.appendChild(panel);
+    // the empty black column that sits to the right of the case
+    const rest = document.createElement('div'); rest.className = 'take-rest'; rest.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(rest);
 
     const hero = panel.querySelector<HTMLElement>('.take-hero')!;
     const mediaBox = panel.querySelector<HTMLElement>('.take-media')!;
@@ -64,6 +70,7 @@ export function initTakeover() {
     const mW = Math.min(W * 0.62, heroH * 1.2), mH = mW * (mr.height / mr.width);
 
     gsap.set(panel, { left: r.left, top: r.top, width: r.width, height: r.height });
+    gsap.set(rest, { left: left + W, width: innerWidth - left - W, x: innerWidth - left - W + 40 });
     gsap.set(hero, { height: mr.height, backgroundColor: 'rgba(0,0,0,0)' });
     gsap.set(mediaBox, { width: mr.width, height: mr.height, x: 0, y: 0 });
     gsap.set(body.children, { autoAlpha: 0, y: 14 });
@@ -73,6 +80,7 @@ export function initTakeover() {
     const tl = gsap.timeline({ defaults: { duration: D, ease: E } });
     tl.to(cols, { x: innerWidth, stagger: { each: 0.05, from: 'end' } }, 0)
       .to(panel, { left, top: 0, width: W, height: H }, 0)
+      .to(rest, { x: 0 }, 0.05)
       .to(hero, { height: heroH, backgroundColor: tone }, 0)
       .to(mediaBox, { width: mW, height: mH, x: (W - mW) / 2, y: (heroH - mH) / 2 }, 0)
       .to(body.children, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, D - 0.15)
@@ -81,7 +89,7 @@ export function initTakeover() {
     const close = () => {
       removeEventListener('keydown', onKey);
       tl.timeScale(1.4).reverse();
-      tl.eventCallback('onReverseComplete', () => { panel.remove(); gsap.set(cols, { clearProps: 'transform' }); });
+      tl.eventCallback('onReverseComplete', () => { panel.remove(); rest.remove(); gsap.set(cols, { clearProps: 'transform' }); });
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     pill.addEventListener('click', close);
