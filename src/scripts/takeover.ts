@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 
-// Lab: "column takeover" case transition. Enabled with ?takeover in the URL.
+// "Column takeover" case transition (on by default; desktop only). Cases with a STORY page load it
+// inside the expanded column once the opening animation has finished.
 // Motion follows the rest of the site: expo.inOut for column moves (like the opening accordion),
 // short stepped beats for UI chrome (like the form opening).
 const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic' };
@@ -20,7 +21,7 @@ const RECAP: Record<string, [string, string][]> = {
 };
 
 export function initTakeover() {
-  if (!/[?&]takeover/.test(location.search) || matchMedia('(max-width: 760px)').matches) return;
+  if (/[?&]notakeover/.test(location.search) || matchMedia('(max-width: 760px)').matches) return;
   const side = document.querySelector<HTMLElement>('.side');
   const scroller = document.querySelector<HTMLElement>('.cols');
   if (!side || !scroller) return;
@@ -52,7 +53,6 @@ export function initTakeover() {
       <div class="take-body">
         <h2 class="take-title">${title}</h2>
         <p class="take-desc"></p>
-        ${STORY[title] ? `<p class="take-story"><a href="${STORY[title]}">Read the full story →</a></p>` : ''}
         <div class="take-grid"><div></div><div></div><div></div><div></div></div>
       </div>
       <button type="button" class="take-pill" aria-label="Back to Work">← Work</button>`;
@@ -102,13 +102,30 @@ export function initTakeover() {
       .to(body.children, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, D - 0.15)
       .to(pill, { autoAlpha: 1, duration: 0.24, ease: 'steps(4)' }, D - 0.1);
 
+    // the story page, embedded: its own top mirrors this hero, so the swap is invisible
+    let frame: HTMLIFrameElement | null = null;
+    if (STORY[title]) {
+      tl.call(() => {
+        frame = document.createElement('iframe');
+        frame.className = 'take-frame'; frame.title = title + ' case study';
+        const t = clone instanceof HTMLVideoElement ? clone.currentTime.toFixed(2) : '0';
+        frame.src = `${STORY[title]}?embed&r=${(mr.height / mr.width).toFixed(4)}&t=${t}`;
+        frame.addEventListener('load', () => { gsap.to(frame, { autoAlpha: 1, duration: 0.2, ease: 'steps(2)' }); frame!.contentWindow?.focus(); }, { once: true });
+        gsap.set(frame, { autoAlpha: 0 });
+        panel.insertBefore(frame, pill);
+      }, undefined, D + 0.1);
+    }
+
     const close = () => {
-      removeEventListener('keydown', onKey);
+      removeEventListener('keydown', onKey); removeEventListener('message', onMsg);
+      if (frame) { frame.remove(); frame = null; }
       tl.timeScale(1.4).reverse();
       tl.eventCallback('onReverseComplete', () => { panel.remove(); rest.remove(); gsap.set(cols, { clearProps: 'transform' }); });
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    const onMsg = (e: MessageEvent) => { if (e.origin === location.origin && e.data === 'take:close') close(); };
     pill.addEventListener('click', close);
     addEventListener('keydown', onKey);
+    addEventListener('message', onMsg);
   }
 }

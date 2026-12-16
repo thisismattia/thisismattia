@@ -8,7 +8,7 @@ const work = [
   {
     title: 'Precious Plastic — Website & fundraising',
     desc: 'Design Director at Precious Plastic for 9 yrs having a go at plastic pollution, the open source way.',
-    href: 'https://www.preciousplastic.com',
+    href: '/work/precious-plastic',
     img: '/images/pp-cover-poster.jpg',
     video: '/videos/pp-cover.mp4',
     alt: 'Precious Plastic Open Source Fund page',
@@ -128,7 +128,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       </header>
       <div class="col-body">
         {work.map((w) => (
-          <a class="card is-work" href={w.href} target="_blank" rel="noopener" style={w.tone ? `--card-bg:${w.tone}` : undefined}>
+          <a class="card is-work" href={w.href} target={w.href.startsWith('/') ? undefined : '_blank'} rel={w.href.startsWith('/') ? undefined : 'noopener'} style={w.tone ? `--card-bg:${w.tone}` : undefined}>
             <div class="card-media">{w.video
               ? <video class="card-img" src={w.video} poster={w.img} muted loop playsinline preload="auto" data-autoplay aria-label={w.alt}></video>
               : <img class="card-img" src={w.img} alt={w.alt} loading="lazy" />}</div>

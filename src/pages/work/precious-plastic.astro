@@ -52,6 +52,11 @@ const resp = {
 const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
 ---
 <Redesign title="The Plastic Army · Precious Plastic — Mattia Bernini" description="Nine years at Precious Plastic: from designing the logo in the open to Director, and the open-source recycling movement around it." noindex>
+  <script is:inline>
+    (function () { var q = new URLSearchParams(location.search); if (!q.has('embed')) return; var d = document.documentElement; d.classList.add('embed');
+      var W = innerWidth, H = innerHeight, hh = Math.round(H * 0.68), r = +(q.get('r') || 0.75), mw = Math.min(W * 0.62, hh * 1.2);
+      d.style.setProperty('--hh', hh + 'px'); d.style.setProperty('--mw', mw + 'px'); d.style.setProperty('--mh', mw * r + 'px'); })();
+  </script>
   <div class="st">
     <header class="st-top">
       <a class="st-back" href="/" aria-label="Back to work">← Work</a>
@@ -265,6 +270,13 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
 </Redesign>
 
 <style is:global>
+  html.embed .st-top { display: none; }
+  html.embed .st-hero { padding-top: 0; display: flex; flex-direction: column; align-items: center; }
+  html.embed .st-cover { order: -1; width: 100vw; height: var(--hh); margin: 0 0 72px; transform: none; border-radius: 0; padding: 0; display: grid; place-items: center; }
+  html.embed .st-cover video { width: var(--mw); height: var(--mh); object-fit: cover; border-radius: 0; box-shadow: none; }
+  html.embed .st-scroll { display: none; }
+  html.embed .st-hero, html.embed .ch, html.embed .w { width: min(var(--w), calc(100vw - 80px)); }
+  html.embed .wide, html.embed .note.left, html.embed .video.wide { width: min(var(--W), calc(100vw - 80px)); }
   .st { --y: #faec7f; --w: 680px; --W: 880px; padding-bottom: 140px; }
   .st-top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: linear-gradient(var(--bg) 60%, rgba(14,14,14,0)); }
   .st-back { text-decoration: none; padding: 4px 12px; border: 1px dashed rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; }
@@ -417,6 +429,12 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
 </style>
 
 <script>
+  if (document.documentElement.classList.contains('embed')) {
+    const q = new URLSearchParams(location.search); const v = document.querySelector('.st-cover video') as HTMLVideoElement | null;
+    if (v && q.get('t')) { v.currentTime = +q.get('t')!; }
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage('take:close', location.origin); });
+    document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute('target', '_top'));
+  }
   const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
   const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
   const onView = (el: Element, fn: () => void, threshold = 0.35) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
