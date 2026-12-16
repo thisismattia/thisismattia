@@ -65,11 +65,18 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
     </header>
 
     <section class="st-hero">
-      <p class="kick">Precious Plastic · 2015 – 2024</p>
-      <h1 class="st-title">The Plastic Army</h1>
-      <p class="st-sub">Nine years building an open-source global recycling movement. I joined as the first designer and left as Director: running strategy, design and the team.</p>
-      <p class="st-scroll">Scroll, it starts with a logo ↓</p>
-      <figure class="st-cover"><video src="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" muted loop playsinline autoplay></video></figure>
+      <div class="st-head">
+        <p class="st-yrs">2015 – 2024</p>
+        <h1 class="st-ttl">Precious Plastic</h1>
+        <p class="st-intro">Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team.</p>
+      </div>
+      <figure class="st-cover" id="cover"><video src="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" muted loop playsinline autoplay></video></figure>
+      <button type="button" class="e-pill" id="ePill" aria-label="Back to Work">← Work</button>
+      <script is:inline>
+        (function () { var q = new URLSearchParams(location.search), d = document.documentElement, W = d.clientWidth, H = innerHeight;
+          var r = +(q.get('r') || 0.75), padX = 48, boxW = W - padX * 2, boxH = Math.round(H * 0.56), mW = Math.round(Math.min(boxW * 0.4, boxH * 0.62 / r));
+          d.style.setProperty('--bh', boxH + 'px'); d.style.setProperty('--mw', mW + 'px'); d.style.setProperty('--mh', Math.round(mW * r) + 'px'); })();
+      </script>
     </section>
 
     <section class="w">
@@ -81,7 +88,7 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
             <dl class="kv">
               <div><dt>Role</dt><dd>Strategy, design, web, team</dd></div>
               <div><dt>Where</dt><dd>Berlin, Eindhoven, remote</dd></div>
-              <div><dt>Team</dt><dd>12 people → 100+ volunteers</dd></div>
+              <div><dt>Team</dt><dd>12 → 100+ people</dd></div>
               <div><dt>Organisations</dt><dd class="big">1,200+</dd></div>
               <div><dt>Countries</dt><dd class="big">120</dd></div>
               <div><dt>Recycled in 2023</dt><dd class="big">1.4M kg</dd></div>
@@ -93,7 +100,7 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
             <dl class="kv kv--rows">
               <div><dt>Versions</dt><dd>V2, V3, V4</dd></div>
               <div><dt>Website, first month</dt><dd>100M impressions</dd></div>
-              <div><dt>Volunteers on V4</dt><dd>100+</dd></div>
+              <div><dt>Team on V4</dt><dd>100+</dd></div>
               <div><dt>Famae award, Paris 2018</dt><dd>€300,000</dd></div>
               <div><dt>Raised in 2023</dt><dd>€470,000</dd></div>
               <div><dt>To the community</dt><dd>€100,000+</dd></div>
@@ -184,7 +191,7 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
     <section class="ch" data-v="Version 4">
       <div class="vp"><span class="pill">Version 4</span><span class="yrs">2018 – 20</span></div>
       <h2 class="h">We rethought the entire ecosystem, from the ground up.</h2>
-      <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We invited 100+ volunteers and spent 18 months on new machines, strategy, business model design and web.</p>
+      <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We brought together a team of 100+ and spent 18 months on new machines, strategy, business model design and web.</p>
       <div class="wide moment"><img src={img.famae} alt="Dave in Paris after winning the Famae award" loading="lazy" /><div><p class="kick">May 2018 · Paris</p><b class="num">€300,000</b><p>The Famae award that made Version 4 possible, plus a free workspace from the city of Eindhoven.</p></div></div>
       <div class="box wide team" id="team">
         <div class="team__img">{img.v4.map(([src], i) => <img src={src as string} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
@@ -270,12 +277,11 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
 </Redesign>
 
 <style is:global>
+  html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: none; }
   html.embed .st-top { display: none; }
-  html.embed .st-hero { padding-top: 0; display: flex; flex-direction: column; align-items: center; }
-  html.embed .st-cover { order: -1; width: 100vw; height: var(--hh); margin: 0 0 72px; transform: none; border-radius: 0; padding: 0; display: grid; place-items: center; }
-  html.embed .st-cover video { width: var(--mw); height: var(--mh); object-fit: cover; border-radius: 0; box-shadow: none; }
-  html.embed .st-scroll { display: none; }
-  html.embed .st-hero, html.embed .ch, html.embed .w { width: min(var(--w), calc(100vw - 80px)); }
+  .e-pill { display: none; }
+  html.embed .e-pill { display: block; position: fixed; left: 81px; z-index: 30; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
+  html.embed .ch, html.embed .w { width: min(var(--w), calc(100vw - 80px)); }
   html.embed .wide, html.embed .note.left, html.embed .video.wide { width: min(var(--W), calc(100vw - 80px)); }
   .st { --y: #faec7f; --w: 680px; --W: 880px; padding-bottom: 140px; }
   .st-top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: linear-gradient(var(--bg) 60%, rgba(14,14,14,0)); }
@@ -286,14 +292,14 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
 
   .st-hero, .ch, .w { width: min(var(--w), calc(100vw - 48px)); margin: 0 auto; }
   .wide { width: min(var(--W), calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
-  .st-hero { padding: 90px 0 0; text-align: center; }
-  .kick, .cap { font-size: 13px; color: var(--muted); }
+  .st-hero { width: 100%; padding: 104px 0 0; text-align: center; position: relative; }
+  .st-yrs { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .st-ttl { font-size: 32px; line-height: 38px; font-weight: 500; margin: 6px 0 0; color: var(--text); }
+  .st-intro { font-size: 16px; line-height: 26px; color: var(--text-2); max-width: 560px; margin: 18px auto 0; }
+  .st-cover { margin: 72px 48px 0; height: var(--bh, 56vh); background: var(--y); display: grid; place-items: center; }
+  .st-cover video { width: var(--mw, 40%); height: var(--mh, auto); object-fit: cover; display: block; border-radius: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
   .st-title { font-weight: 500; font-size: clamp(48px, 7.5vw, 88px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 22px; }
   .st-title--sm { font-size: clamp(36px, 5vw, 56px); }
-  .st-sub { color: var(--text-2); max-width: 520px; margin: 0 auto; }
-  .st-scroll { margin-top: 32px; font-size: 13px; color: var(--dim); }
-  .st-cover { width: min(1040px, calc(100vw - 48px)); margin: 40px 0 0 50%; transform: translateX(-50%); background: var(--y); border-radius: 6px; padding: 6% 11%; }
-  .st-cover video { width: 100%; display: block; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
 
   .ch { padding-top: 160px; }
   .ch > p, .ch > .note { margin-top: 14px; }
@@ -321,7 +327,7 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
   .flip__h { font-weight: 500; font-size: 22px; margin: 6px 0 20px; }
   .kv { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px 24px; margin: 0; } .kv div { margin: 0; } .kv dt { font-size: 13px; color: var(--muted); } .kv dd { margin: 2px 0 0; font-size: 15px; }
   .kv dd.big { font-weight: 500; font-size: 30px; line-height: 1.3; color: var(--y); }
-  .kv--rows { grid-template-columns: 1fr; gap: 0; margin-top: 14px; } .kv--rows div { display: flex; justify-content: space-between; border-top: 1px solid rgba(0,0,0,.12); padding: 8px 0; } .kv--rows dd { margin: 0; }
+  .kv--rows { grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 14px; } .kv--rows div { display: flex; justify-content: space-between; border-top: 1px solid rgba(0,0,0,.12); padding: 8px 0; } .kv--rows dd { margin: 0; }
   .flip__hint { margin-top: auto; padding-top: 22px; font-size: 12px; color: var(--dim); text-align: right; }
 
   .clip__frame { position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #111; }
@@ -433,6 +439,10 @@ const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
     const q = new URLSearchParams(location.search); const v = document.querySelector('.st-cover video') as HTMLVideoElement | null;
     if (v && q.get('t')) { v.currentTime = +q.get('t')!; }
     addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage('take:close', location.origin); });
+    const pill = document.getElementById('ePill')!, cover = document.getElementById('cover')!;
+    const place = () => { pill.style.top = Math.max(24, cover.offsetTop + 33 - scrollY) + 'px'; };
+    place(); addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+    pill.addEventListener('click', () => parent.postMessage('take:close', location.origin));
     document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute('target', '_top'));
   }
   const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
