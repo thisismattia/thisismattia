@@ -1,0 +1,109 @@
+// Behaviours shared by every case study page (see components/case and styles/case.css).
+const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
+const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
+const onView = (el: Element, fn: () => void, threshold = 0.35) =>
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
+
+function count(b: HTMLElement, dur = 1400) {
+  const to = +b.dataset.to!, dec = +(b.dataset.dec || 0), pre = b.dataset.pre || '', suf = b.dataset.suf || '', t0 = performance.now();
+  const f = (n: number) => { const k = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - k, 4); b.textContent = pre + (to * e).toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+let ytReady: Promise<void> | null = null;
+const ytApi = () => ytReady ??= new Promise<void>((res) => {
+  // @ts-ignore
+  if (window.YT?.Player) return res();
+  // @ts-ignore
+  window.onYouTubeIframeAPIReady = () => res();
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+});
+
+export function initCase() {
+  const html = document.documentElement;
+  // embedded in the homepage column takeover
+  if (html.classList.contains('embed')) {
+    const q = new URLSearchParams(location.search);
+    const v = $('.cs-hero video') as HTMLVideoElement | null;
+    if (v && q.get('t')) v.currentTime = +q.get('t')!;
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage('take:close', location.origin); });
+    $$('a[href^="/"]').forEach((a) => a.setAttribute('target', '_top'));
+  }
+
+  // reveal
+  $$('.cs-ch > *, .cs-close > *, .cs-end > *').forEach((el) => el.classList.add('cs-rv'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.cs-rv').forEach((el) => io.observe(el));
+
+  // chapter chip + progress (standalone page)
+  const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');
+  const onScroll = () => {
+    const y = scrollY + innerHeight * 0.4; let v = '';
+    chs.forEach((c) => { if (c.offsetTop <= y) v = c.dataset.v || ''; });
+    if (chip) { chip.hidden = !v; if (v && chip.textContent !== v) chip.textContent = v; }
+    if (prog) prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // looping muted clips: no captions, no YouTube chrome
+  $$('[data-clip]').forEach((el) => onView(el.closest('.cs-clip') || el, async () => {
+    await ytApi(); const s0 = +el.dataset.s!, e0 = +el.dataset.e!; const box = el.closest('.cs-clip');
+    // @ts-ignore
+    new YT.Player(el, { videoId: el.dataset.clip, host: 'https://www.youtube-nocookie.com',
+      playerVars: { autoplay: 1, mute: 1, controls: 0, start: Math.floor(s0), end: Math.ceil(e0), playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0 },
+      events: {
+        onReady: (e: any) => { const p = e.target; p.mute(); try { p.unloadModule('captions'); p.unloadModule('cc'); } catch {} p.seekTo(s0, true); p.playVideo();
+          setInterval(() => { try { if (p.getCurrentTime() >= e0) p.seekTo(s0, true); } catch {} }, 100); },
+        onStateChange: (e: any) => { if (e.data === 1) { box?.classList.add('ready'); try { e.target.unloadModule('captions'); } catch {} } if (e.data === 0) { e.target.seekTo(s0, true); e.target.playVideo(); } },
+      } });
+  }, 0.15));
+
+  // click-to-play YouTube
+  $$('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="YouTube video"></iframe>`;
+    b.style.cursor = 'default';
+  }, { once: true }));
+
+  // steppers: buttons[data-i] swap .cs-step__media children; auto-advance once in view
+  $$('[data-stepper]').forEach((st) => {
+    const btns = $$('ol button', st); const media = Array.from($('.cs-step__media', st).children) as HTMLElement[]; let cur = 0, touched = false;
+    const go = (i: number) => { cur = i; btns.forEach((x, k) => { x.setAttribute('aria-selected', String(k === i)); x.classList.toggle('done', k < i); }); media.forEach((m, k) => m.classList.toggle('on', k === i)); };
+    btns.forEach((x) => x.addEventListener('click', () => { touched = true; go(+x.dataset.i!); }));
+    const wait = +(st.dataset.stepper || 2600);
+    onView(st, () => { const tick = () => { if (touched) return; if (cur >= btns.length - 1) { btns[cur].classList.add('done'); return; } go(cur + 1); setTimeout(tick, wait); }; setTimeout(tick, wait + 800); }, 0.5);
+  });
+
+  // scrubbers: range input over slides; optional dots (data-dots="4,40,100")
+  $$('[data-scrub]').forEach((b) => {
+    const imgs = $$('.cs-scrub__img img', b); const r = $('input', b) as HTMLInputElement;
+    const labels = JSON.parse(b.dataset.scrub!) as [string, string][]; const dots = $$('.cs-dots i', b);
+    const counts = (b.dataset.dots || '').split(',').filter(Boolean).map(Number); let prev = 0;
+    const set = (i: number) => {
+      imgs.forEach((m, k) => m.classList.toggle('on', k === i)); $('.cs-scrub__row b', b).textContent = labels[i][0]; $('.cs-scrub__cap', b).textContent = labels[i][1];
+      if (counts.length) { const n = counts[i]; dots.forEach((d, k) => setTimeout(() => d.classList.toggle('on', k < n), Math.abs(k - prev) * 8)); prev = n; }
+    };
+    r.addEventListener('input', () => set(+r.value)); set(0);
+  });
+
+  // numbers count up
+  $$('[data-to]').forEach((b) => onView(b, () => count(b), 0.8));
+
+  // upload button
+  $$('.cs-up').forEach((up) => {
+    const btn = $('button', up) as HTMLButtonElement, bar = $('i', btn);
+    btn.addEventListener('click', () => { if (btn.disabled) return; btn.disabled = true; let p = 0; $('span', btn).textContent = 'Uploading…';
+      const tick = () => { p = Math.min(100, p + 6 + Math.random() * 10); bar.style.width = Math.round(p / 10) * 10 + '%';
+        if (p < 100) setTimeout(tick, 120); else { $('span', btn).textContent = btn.dataset.done || 'Done'; up.classList.add('done'); $$('li', up).forEach((li, i) => (li.style.animationDelay = i * 90 + 'ms')); } };
+      tick(); });
+  });
+
+  // block bars
+  $$('.cs-bar').forEach((bar) => onView(bar, () => { const is = $$('i', bar); is.forEach((i, k) => (i.style.transitionDelay = k * 18 + 'ms')); bar.classList.add('in'); setTimeout(() => bar.classList.add('in2'), is.length * 18 + 500); }, 0.5));
+
+  // waffles
+  $$('.cs-tile[data-n]').forEach((t) => onView(t, () => {
+    const n = +t.dataset.n!, cells = $$('.cs-waf i', t), dur = 1400, t0 = performance.now(); let done = 0;
+    const f = (now: number) => { const k = Math.min(1, (now - t0) / dur), upto = Math.round(n * (1 - Math.pow(1 - k, 3))); for (; done < upto; done++) cells[done].classList.add('on'); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }, 0.4));
+}

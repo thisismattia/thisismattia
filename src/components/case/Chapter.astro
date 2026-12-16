@@ -1,0 +1,15 @@
+---
+// One chapter of a case study. Meta (pill, years, my role) sits left of the title;
+// text runs in the main column, anything with class "full" spans the whole width.
+interface Props { label: string; years?: string; title: string; kind?: 'solid' | 'outline'; role?: string[]; chip?: string; }
+const { label, years, title, kind = 'solid', role, chip } = Astro.props;
+---
+<section class="cs-ch" data-v={chip ?? label}>
+  <aside class="cs-meta">
+    <span class:list={['cs-pill', kind === 'outline' && 'cs-pill--o']}>{label}</span>
+    {years && <span class="cs-yrs">{years}</span>}
+    {role && <div class="cs-role"><b>My role</b><ul>{role.map((r) => <li>{r}</li>)}</ul></div>}
+  </aside>
+  <h2 class="cs-h">{title}</h2>
+  <slot />
+</section>

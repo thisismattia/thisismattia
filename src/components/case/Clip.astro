@@ -1,0 +1,9 @@
+---
+// Muted looping clip of a YouTube video segment, with a local poster until it plays.
+interface Props { id: string; start: number; end: number; poster: string; alt: string; caption?: string; class?: string }
+const { id, start, end, poster, alt, caption, class: cls } = Astro.props;
+---
+<figure class:list={['cs-clip', cls]}>
+  <div class="cs-clip__frame"><div data-clip={id} data-s={start} data-e={end}></div><img src={poster} alt={alt} class="cs-clip__poster" /></div>
+  {caption && <figcaption class="cs-cap">{caption}</figcaption>}
+</figure>

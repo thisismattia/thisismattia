@@ -1,0 +1,9 @@
+---
+// Click-to-play YouTube (nothing loads until clicked).
+interface Props { id: string; title: string; poster?: string }
+const { id, title, poster = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` } = Astro.props;
+---
+<figure class="cs-yt full">
+  <button class="cs-yt__btn" data-yt={id} style={`background-image:url(${poster})`} aria-label={`Play ${title}`}><span>▶ Play</span></button>
+  <figcaption class="cs-cap">{title}</figcaption>
+</figure>

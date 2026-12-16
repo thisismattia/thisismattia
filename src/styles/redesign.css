@@ -563,21 +563,17 @@ a.ship:hover { color: var(--text); }
 .avatar-initials { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: #262626; color: var(--text-3); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
 
 /* Lab: column takeover case panel (?takeover) */
-.take { position: fixed; z-index: 30; background: var(--bg); overflow: hidden auto; border-left: 1px solid var(--line-col); border-right: 1px solid var(--line-col); }
-.take-hero { position: absolute; overflow: hidden; }
+.take { position: fixed; z-index: 30; background: var(--bg); overflow: hidden auto; scrollbar-width: none; border-left: 1px solid var(--line-col); border-right: 1px solid var(--line-col); }
+.take-hero { position: relative; overflow: hidden; }
 .take-media { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 0; }
-.take-head { position: absolute; left: 0; top: 0; padding-top: 104px; text-align: center; }
-.take-yrs, .st-yrs { font-size: 13px; line-height: 20px; color: var(--muted); margin: 0; }
-.take-head .take-title, .st-ttl { font-size: 32px; line-height: 38px; font-weight: 500; margin: 6px 0 0; color: var(--text); }
-.take-head .take-desc, .st-intro { font-size: 16px; line-height: 26px; color: var(--text-2); max-width: 560px; margin: 18px auto 0; }
 .take-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .take-body { padding: 40px 40px 160px; max-width: 760px; display: grid; gap: 16px; }
 .take-title { font-size: 28px; line-height: 32px; font-weight: 500; }
 .take-desc { color: var(--text-3); max-width: 560px; }
-.take-grid { position: absolute; left: 48px; right: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.take-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 .take-grid div { aspect-ratio: 4 / 3; background: #161616; }
 .take-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); z-index: 1; }
-.take-pill { z-index: 2; position: absolute; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
+.take-pill { z-index: 2; position: fixed; top: 27px; margin-left: 27px; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
 .take-rest { position: fixed; top: 0; bottom: 0; z-index: 29; background: var(--bg); border-left: 1px solid var(--line-col); overflow: auto; }
 .take-rest__in { padding: 32px 28px 40px; font-size: 14px; line-height: 22px; }
 .take-rest .take-k { color: var(--text); margin: 0 0 14px; }

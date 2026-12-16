@@ -1,40 +1,31 @@
 ---
-import Redesign from '../../layouts/Redesign.astro';
-// Story case: Precious Plastic. Built from Figma "Story · Precious Plastic" (8816:657). Lab page (noindex).
-// Images are hotlinked from One Army / Precious Plastic's CDN for now: self-host before going live.
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import Chapter from '../../components/case/Chapter.astro';
+import Clip from '../../components/case/Clip.astro';
+import YouTube from '../../components/case/YouTube.astro';
+// Precious Plastic case study, built on the shared case template (components/case).
+// Most photos are hotlinked from One Army / Precious Plastic's CDN: self-host before going live.
 const A = 'https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/';
 const P = 'https://cdn.prod.website-files.com/5e004b03e5da773c54823bfb/';
-const yt = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-const img = {
-  logo: [
-    [A + '5f8e9d54e0a2d9c15fedf959_precious_plastic_logo_small.jpeg', 'The old logo', 'Sep 2015'],
-    [A + '5f8e9d54ad6d753637716da2_overview-all-logos-1500x829.jpeg', 'Community concepts', 'Oct 2015'],
-    [A + '5f8e9d559a0f000f245a2e95_logo_sketch-1500x1483.jpeg', 'Sketches', 'Oct 2015'],
-    [A + '5f8e9d5585639ecf99cb5578_last-vote-1500x785.jpeg', 'Final vote', 'Nov 2015'],
-    [A + '5f8e9d55ccd4f6abe0fdab33_logo-1500x995.png', 'The new logo', 'Feb 2016'],
-  ],
-  v2machines: '/images/pp/v2-machines.jpg',
-  v3: [
-    ['Feb 2017', P + '5e0fedfe6a42a465fc500c66_banan-campaign.jpg', 'The “go bananas” campaign: 200 people applied, €20k raised to fund V3.'],
-    ['Spring 2017', P + '5e13257cc5e98c3259fe8fe1_helmond.jpg', 'A team of 12 moves into the workspace in Helmond.'],
-    ['Summer 2017', A + '5f99380e402dd31cf3158cf3_shipping%20container%20in%20eindhoven%20ready%20to%20go%20to%20kenia.jpg', 'A whole recycling workspace inside a shipping container.'],
-    ['Oct 2017', P + '5e0ffd1f946b12015cabff71_products.jpg', 'Launch: online, then a full exhibition at Dutch Design Week.'],
-  ],
-  v3team: P + '5e0febcd946b12b174aba65f_v3-team.jpg',
-  v3products: P + '5e0ffd1f946b12015cabff71_products.jpg',
-  famae: A + '5f96af4cec14e5ca5f9a2ec2_Won300000%20eiffel%20tower-p-1600.jpeg',
-  v4: [
-    [A + '5f927f5d634641062c37e476_IMG_20180906_110531.jpeg', 'Week 0', 4, '4 people. An empty warehouse.'],
-    [A + '5f927f5e995f54ce7e619a39_Image-from-iOS-2.jpeg', 'Week 4', 40, '40 people. Warm-ups before work.'],
-    [A + '5f9279d0f7e2842992bbdd68_version%204%20early%20team.jpg', 'Month 15', 100, '100+ people came through Eindhoven.'],
-  ],
-  v4machines: A + '5f8f173384b84178f1afbe2b_image2.jpeg',
-  network: A + '5f8f173387926d4f16c20be6_image6.jpeg',
-  bigbang: A + '5f8f159a4e6c11c8c8d718b5_display%20of%20colorful%20plastic%20objects%20resembling%20a%20big%20bang.jpg',
-  starter: A + '5f8f173365b66b6cc6866b73_image10.jpeg',
-  bazar: A + '5f8eb2f90dba56509ed48382_bazar%20interface.jpg',
-  platform: A + '611a5c7d6a1adb67cbbc1b2c_Community-Platform-cover.jpg',
-};
+const PROMO = '8J7JZcsoHyA';
+const logo = [
+  [A + '5f8e9d54e0a2d9c15fedf959_precious_plastic_logo_small.jpeg', 'The old logo', 'Sep 2015'],
+  [A + '5f8e9d54ad6d753637716da2_overview-all-logos-1500x829.jpeg', 'Community concepts', 'Oct 2015'],
+  [A + '5f8e9d559a0f000f245a2e95_logo_sketch-1500x1483.jpeg', 'Sketches', 'Oct 2015'],
+  [A + '5f8e9d5585639ecf99cb5578_last-vote-1500x785.jpeg', 'Final vote', 'Nov 2015'],
+  [A + '5f8e9d55ccd4f6abe0fdab33_logo-1500x995.png', 'The new logo', 'Feb 2016'],
+];
+const v3: [string, string, string][] = [
+  ['Feb 2017', P + '5e0fedfe6a42a465fc500c66_banan-campaign.jpg', 'The “go bananas” campaign: 200 people applied, €20k raised to fund V3.'],
+  ['Spring 2017', P + '5e13257cc5e98c3259fe8fe1_helmond.jpg', 'A team of 12 moves into the workspace in Helmond.'],
+  ['Summer 2017', A + '5f99380e402dd31cf3158cf3_shipping%20container%20in%20eindhoven%20ready%20to%20go%20to%20kenia.jpg', 'A whole recycling workspace inside a shipping container.'],
+  ['Oct 2017', P + '5e0ffd1f946b12015cabff71_products.jpg', 'Launch: online, then a full exhibition at Dutch Design Week.'],
+];
+const v4: [string, string, string][] = [
+  ['Week 0', A + '5f927f5d634641062c37e476_IMG_20180906_110531.jpeg', '4 people. An empty warehouse.'],
+  ['Week 4', A + '5f927f5e995f54ce7e619a39_Image-from-iOS-2.jpeg', '40 people. Warm-ups before work.'],
+  ['Month 15', A + '5f9279d0f7e2842992bbdd68_version%204%20early%20team.jpg', '100+ people came through Eindhoven.'],
+];
 const collabs = [
   ['Parley for the Oceans', 'Recycling workspace in a shipping container', 'Malé, Maldives · 2019', A + '5f99380e402dd31cf3158cf3_shipping%20container%20in%20eindhoven%20ready%20to%20go%20to%20kenia.jpg', false],
   ['Jaden Smith', 'A conference table from recycled plastic', '2019', A + '5f900772069d7c82e973c652_Plastic%20recycled%20long%20table%20for%20Jaden%20Smith.jpg', false],
@@ -44,489 +35,157 @@ const collabs = [
   ['Princess Lara Faisal · Rise for Good', 'An all-women recycling workspace', 'Amman, Jordan · 2021', '', false],
 ] as const;
 const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b441909_grameen.jpg', '620a72c05361da15f76835ca_un.jpg', '620a72bf599b6bc8d34418fa_moet.jpg', '620a72c0376a1eb53ded46a3_parley.jpg'].map((f) => P + f);
-const resp = {
-  v2: ['Logo, designed in the open with the community', 'Design and build of the first proper website'],
-  v3: ['Vision and strategy', 'Project manager', 'Launch Patreon', 'Launch marketplace', 'Web design and dev'],
-  v4: ['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev'],
-};
-const lit9 = [12, 27, 33, 48, 51, 66, 74, 85, 97];
 ---
-<Redesign title="The Plastic Army · Precious Plastic — Mattia Bernini" description="Nine years at Precious Plastic: from designing the logo in the open to Director, and the open-source recycling movement around it." noindex>
-  <script is:inline>
-    (function () { var q = new URLSearchParams(location.search); if (!q.has('embed')) return; var d = document.documentElement; d.classList.add('embed');
-      var W = innerWidth, H = innerHeight, hh = Math.round(H * 0.68), r = +(q.get('r') || 0.75), mw = Math.min(W * 0.62, hh * 1.2);
-      d.style.setProperty('--hh', hh + 'px'); d.style.setProperty('--mw', mw + 'px'); d.style.setProperty('--mh', mw * r + 'px'); })();
-  </script>
-  <div class="st">
-    <header class="st-top">
-      <a class="st-back" href="/" aria-label="Back to work">← Work</a>
-      <div class="st-chip"><span>Precious Plastic</span><b id="chipV" hidden></b></div>
-      <div class="st-prog"><i id="prog"></i></div>
-    </header>
+<CaseLayout
+  title="Precious Plastic"
+  metaTitle="Precious Plastic — Mattia Bernini"
+  description="Nine years at Precious Plastic: from designing the logo in the open to Director of an open-source recycling movement."
+  intro="Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team."
+  tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={['Pure Melt', '/']}>
 
-    <section class="st-hero">
-      <div class="st-head">
-        <p class="st-yrs">2015 – 2024</p>
-        <h1 class="st-ttl">Precious Plastic</h1>
-        <p class="st-intro">Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team.</p>
-      </div>
-      <figure class="st-cover" id="cover"><video src="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" muted loop playsinline autoplay></video></figure>
-      <button type="button" class="e-pill" id="ePill" aria-label="Back to Work">← Work</button>
-      <script is:inline>
-        (function () { var q = new URLSearchParams(location.search), d = document.documentElement, W = d.clientWidth, H = innerHeight;
-          var r = +(q.get('r') || 0.75), padX = 48, boxW = W - padX * 2, boxH = Math.round(H * 0.56), mW = Math.round(Math.min(boxW * 0.4, boxH * 0.62 / r));
-          d.style.setProperty('--bh', boxH + 'px'); d.style.setProperty('--mw', mW + 'px'); d.style.setProperty('--mh', Math.round(mW * r) + 'px'); })();
-      </script>
-    </section>
+  <Chapter label="At a glance" kind="outline" title="From the first logo to a movement in 120 countries." chip="">
+    <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to the Open Source Fund, 2015 – 2024.</p>
+    <div class="cs-stats full">
+      <div class="y"><b>9 yrs</b><span>first designer → Director</span></div>
+      <div><b>1,200+</b><span>organisations on the map</span></div>
+      <div><b>120</b><span>countries</span></div>
+      <div><b>1.4M kg</b><span>plastic recycled in 2023</span></div>
+    </div>
+  </Chapter>
 
-    <section class="w">
-      <button class="flip" id="flip" aria-pressed="false" aria-label="Flip the project card">
-        <div class="flip__in">
-          <div class="flip__f">
-            <p class="cap">Precious Plastic · 2015 – 2024</p>
-            <h2 class="flip__h">First designer → Director</h2>
-            <dl class="kv">
-              <div><dt>Role</dt><dd>Strategy, design, web, team</dd></div>
-              <div><dt>Where</dt><dd>Berlin, Eindhoven, remote</dd></div>
-              <div><dt>Team</dt><dd>12 → 100+ people</dd></div>
-              <div><dt>Organisations</dt><dd class="big">1,200+</dd></div>
-              <div><dt>Countries</dt><dd class="big">120</dd></div>
-              <div><dt>Recycled in 2023</dt><dd class="big">1.4M kg</dd></div>
-            </dl>
-            <p class="flip__hint">Tap to flip ↻</p>
-          </div>
-          <div class="flip__b">
-            <p class="cap">Everything that went into it</p>
-            <dl class="kv kv--rows">
-              <div><dt>Versions</dt><dd>V2, V3, V4</dd></div>
-              <div><dt>Website, first month</dt><dd>100M impressions</dd></div>
-              <div><dt>Team on V4</dt><dd>100+</dd></div>
-              <div><dt>Famae award, Paris 2018</dt><dd>€300,000</dd></div>
-              <div><dt>Raised in 2023</dt><dd>€470,000</dd></div>
-              <div><dt>To the community</dt><dd>€100,000+</dd></div>
-              <div><dt>Status</dt><dd>All open source</dd></div>
-            </dl>
-            <p class="flip__hint">Tap to flip back ↻</p>
-          </div>
-        </div>
-      </button>
-      <p class="note">That card flips. Go on, tap it.</p>
-    </section>
+  <Chapter label="The problem" kind="outline" title="Less than 10 in every 100." chip="The problem">
+    <p>Less than 10% of plastic gets recycled. Large, centralised recycling plants are slow to change, expensive to build and often out of reach in the places hit hardest by plastic waste.</p>
+    <Clip class="full" id={PROMO} start={10} end={20} poster="/images/pp/v2-beach-problem.jpg" alt="A beach covered in plastic bottles" caption="From the Precious Plastic V2 promo, 2016." />
+  </Chapter>
 
-    <section class="ch" data-v="">
-      <p class="kick">The problem</p>
-      <h2 class="h">Less than 10 in every 100.</h2>
-      <p>Less than 10% of plastic gets recycled. Large, centralised recycling plants are slow to change, expensive to build and often out of reach in the places hit hardest by plastic waste.</p>
-      <figure class="wide clip" id="beach">
-        <div class="clip__frame"><div data-clip="8J7JZcsoHyA" data-s="10" data-e="20"></div><img src="/images/pp/v2-beach-problem.jpg" alt="A beach covered in plastic: this is quite a problem" class="clip__poster" /></div>
-        <figcaption>From the Precious Plastic V2 promo, 2016. What if all that plastic was worth something?</figcaption>
-      </figure>
-      <div class="grid100" id="g100" aria-label="100 squares, 9 light up">
-        {Array.from({ length: 100 }, (_, i) => <i data-lit={lit9.includes(i) ? '1' : undefined}></i>)}
+  <Chapter label="The solution" kind="outline" title="Give anyone the machines and the knowledge, for free." chip="The solution">
+    <p>Precious Plastic’s bet: let people recycle plastic locally with machines they can build themselves, and make plastic a material people value. The plan fit on one homepage:</p>
+    <div class="cs-box cs-step full" data-stepper="3200">
+      <ol>
+        <li><button aria-selected="true" data-i="0"><i></i>Develop machines to recycle plastic</button></li>
+        <li><button aria-selected="false" data-i="1"><i></i>Share the blueprints online, for free</button></li>
+        <li><button aria-selected="false" data-i="2"><i></i>Provide people the knowledge to start</button></li>
+        <li><button aria-selected="false" data-i="3"><i></i>Spread it to every corner of the world</button></li>
+      </ol>
+      <div class="cs-step__media">
+        <Clip class="on" id={PROMO} start={99} end={103.6} poster="/images/pp/v2-machines-exploded.jpg" alt="The four V2 machines, exploded into parts" />
+        <img src="/images/pp/v2-tips.jpg" alt="Blueprints, melting temperatures and video tutorials" loading="lazy" />
+        <img src="/images/pp/v2-local-workspace.jpg" alt="A local recycling workspace" loading="lazy" />
+        <img src="/images/pp/v2-globe.jpg" alt="A globe with recycling pins" loading="lazy" />
       </div>
-      <p class="note" id="g100n">100 pieces of plastic. Watch how many make it.</p>
-      <p>Precious Plastic’s bet: give anyone the machines and knowledge to recycle plastic locally, for free, and make plastic a material people value.</p>
-    </section>
+    </div>
+  </Chapter>
 
-    <section class="ch" data-v="Version 2">
-      <div class="vp"><span class="pill">Version 2</span><span class="yrs">2015 – 16</span></div>
-      <h2 class="h">My first job: a logo, designed in the open.</h2>
-      <p>I joined to help create Version 2. My first assignment was the logo, and we made it in the open with the community on the davehakkens.nl forum: inspiration first, then concepts, sketches and votes.</p>
-      <div class="box wide film" id="film">
-        <div class="film__main">{img.logo.map(([src, l], i) => <img src={src} alt={l} class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-        <div class="film__strip" role="tablist">
-          {img.logo.map(([src, l, d], i) => (
-            <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><img src={src} alt="" loading="lazy" /><b>{i + 1} · {l}</b><span>{d}</span></button>
-          ))}
-        </div>
+  <Chapter label="Version 2" years="2015 – 16" title="My first job: a logo, designed in the open." chip="Version 2"
+    role={['Logo, designed with the community', 'Design and build of the first website']}>
+    <p>I joined to help create Version 2. My first assignment was the logo, and we made it in the open with the community on the davehakkens.nl forum: inspiration first, then concepts, sketches and votes.</p>
+    <div class="cs-box cs-step full" data-stepper="2200">
+      <ol>{logo.map(([, l, d], i) => <li><button aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><i></i><span>{l}<small>{d}</small></span></button></li>)}</ol>
+      <div class="cs-step__media">{logo.map(([src, l], i) => <img src={src} alt={l} class:list={['contain', i === 0 && 'on']} loading="lazy" />)}</div>
+    </div>
+    <p>Then we built the first proper website, with the promo front and centre. It got 100M impressions in its first month.</p>
+    <div class="cs-browser full">
+      <div class="cs-browser__bar"><i></i><i></i><i></i><span>preciousplastic.com/en</span></div>
+      <div class="v2site">
+        <div class="v2site__nav"><b>PRECIOUS PLASTIC</b><span>Home</span><span>The plan</span><span>Machines</span><span>Creations</span><span>News</span><em>Start</em></div>
+        <div class="v2site__hero"><Clip id={PROMO} start={30} end={58} poster="/images/pp/v2-machines.jpg" alt="Precious Plastic V2 promo" /></div>
+        <div class="v2site__bar">Want to help us? <u>SPREAD</u> the project and let the magic happen.</div>
       </div>
-      <p>The plan behind V2 was simple, and it was right there on the homepage. Tap through it:</p>
-      <div class="box wide plan" id="plan">
-        <ol class="plan__steps">
-          <li><button aria-selected="true" data-i="0"><i></i>Develop machines to recycle plastic</button></li>
-          <li><button aria-selected="false" data-i="1"><i></i>Share the blueprints online, for free</button></li>
-          <li><button aria-selected="false" data-i="2"><i></i>Provide people the knowledge to start</button></li>
-          <li><button aria-selected="false" data-i="3"><i></i>Spread it to every corner of the world</button></li>
-        </ol>
-        <div class="plan__media">
-          <div class="on clip"><div class="clip__frame"><div data-clip="8J7JZcsoHyA" data-s="99" data-e="103.6"></div><img src="/images/pp/v2-machines-exploded.jpg" alt="The four V2 machines, exploded into parts" class="clip__poster" /></div></div>
-          <img src="/images/pp/v2-tips.jpg" alt="Blueprints, melting temperatures and video tutorials" loading="lazy" />
-          <img src="/images/pp/v2-local-workspace.jpg" alt="A local recycling workspace" loading="lazy" />
-          <img src="/images/pp/v2-globe.jpg" alt="A globe with recycling pins" loading="lazy" />
-        </div>
-      </div>
-      <p>Then we built the first proper website. It got 100M impressions in its first month.</p>
-      <div class="wide site">
-        <div class="site__bar"><i></i><i></i><i></i><span>preciousplastic.com/en</span></div>
-        <div class="site__nav"><b>PRECIOUS PLASTIC</b><span>Home</span><span>The plan</span><span>Machines</span><span>Creations</span><span>News</span><em>Start</em></div>
-        <div class="site__hero"><h3>We developed machines to recycle plastic</h3><p>… let’s make sure people know they exist!</p></div>
-        <img src={img.v2machines} alt="The four Version 2 machines" loading="lazy" />
-      </div>
-      <p class="note left">The V2 homepage, rebuilt from its April 2016 archive.org capture.</p>
-      <div class="counter"><b data-to="100" data-suf="M">0</b><span>impressions in the first month</span></div>
-      <button class="wide video" data-yt="8J7JZcsoHyA" style={`background-image:url(${yt('8J7JZcsoHyA')})`}><span class="play">▶ Play</span></button>
-      <p class="note left">Precious Plastic V2 promo</p>
-      <div class="resp"><b>My responsibilities</b><ul>{resp.v2.map((r) => <li>{r}</li>)}</ul></div>
-    </section>
+    </div>
+    <p class="cs-cap">The V2 homepage, rebuilt from its 2016 archive.org capture with the promo playing in the hero.</p>
+    <div class="cs-stats full"><div class="y"><b data-to="100" data-suf="M">0</b><span>impressions in the first month</span></div><div><b>Mar 2016</b><span>Version 2 launch</span></div></div>
+  </Chapter>
 
-    <section class="ch" data-v="Version 3">
-      <div class="vp"><span class="pill">Version 3</span><span class="yrs">2017</span></div>
-      <h2 class="h">V2 proved the demand. V3 helped people create cool products.</h2>
-      <p>V2 proved the demand for open-source recycling machines. V3 helped people create cool products with them. We assembled a team of 12 and ran for 10 months.</p>
-      <div class="box wide scrub" id="v3">
-        <div class="scrub__img">{img.v3.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-        <div class="scrub__row">
-          <input type="range" min="0" max="3" step="1" value="0" aria-label="Months of Version 3" />
-          <b class="scrub__m">{img.v3[0][0]}</b>
-        </div>
-        <p class="scrub__cap">{img.v3[0][2]}</p>
-      </div>
-      <p>After the launch the container shipped to the Maldives with Parley, to recycle ocean plastic locally.</p>
-      <button class="wide video" data-yt="2KlW_WmV3Bw" style={`background-image:url(${yt('2KlW_WmV3Bw')})`}><span class="play">▶ Play</span></button>
-      <p class="note left">Precious Plastic V3 promo</p>
-      <div class="resp"><b>My responsibilities</b><ul>{resp.v3.map((r) => <li>{r}</li>)}</ul></div>
-      <div class="wide pair"><img src={img.v3team} alt="Version 3 team" loading="lazy" /><img src={img.v3products} alt="Version 3 products" loading="lazy" /></div>
-    </section>
+  <Chapter label="Version 3" years="2017" title="V2 proved the demand. V3 helped people create cool products." chip="Version 3"
+    role={['Vision and strategy', 'Project manager', 'Launch Patreon', 'Launch marketplace', 'Web design and dev']}>
+    <p>V2 proved the demand for open-source recycling machines. V3 helped people create cool products with them. We assembled a team of 12 and ran for 10 months.</p>
+    <div class="cs-box full" data-scrub={JSON.stringify(v3.map(([m, , c]) => [m, c]))}>
+      <div class="cs-scrub__img">{v3.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
+      <div class="cs-scrub__row"><input type="range" min="0" max={v3.length - 1} step="1" value="0" aria-label="Months of Version 3" /><b></b></div>
+      <p class="cs-scrub__cap"></p>
+    </div>
+    <p>After the launch the container shipped to the Maldives with Parley, to recycle ocean plastic locally.</p>
+    <YouTube id="2KlW_WmV3Bw" title="Precious Plastic V3 promo" />
+    <div class="cs-pair full"><img src={P + '5e0febcd946b12b174aba65f_v3-team.jpg'} alt="Version 3 team" loading="lazy" /><img src={P + '5e0ffd1f946b12015cabff71_products.jpg'} alt="Version 3 products" loading="lazy" /></div>
+  </Chapter>
 
-    <section class="ch" data-v="Version 4">
-      <div class="vp"><span class="pill">Version 4</span><span class="yrs">2018 – 20</span></div>
-      <h2 class="h">We rethought the entire ecosystem, from the ground up.</h2>
-      <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We brought together a team of 100+ and spent 18 months on new machines, strategy, business model design and web.</p>
-      <div class="wide moment"><img src={img.famae} alt="Dave in Paris after winning the Famae award" loading="lazy" /><div><p class="kick">May 2018 · Paris</p><b class="num">€300,000</b><p>The Famae award that made Version 4 possible, plus a free workspace from the city of Eindhoven.</p></div></div>
-      <div class="box wide team" id="team">
-        <div class="team__img">{img.v4.map(([src], i) => <img src={src as string} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-        <div class="team__dots">{Array.from({ length: 100 }, () => <i></i>)}</div>
-        <div class="team__row">
-          <input type="range" min="0" max="2" step="1" value="0" aria-label="Recruiting" />
-          <b class="num sm" id="teamN">4</b><span id="teamT">4 people. An empty warehouse.</span>
-        </div>
-      </div>
-      <button class="wide video" data-yt="Os7dREQ00l4" style={`background-image:url(${yt('Os7dREQ00l4')})`}><span class="play">▶ Play</span></button>
-      <p class="note left">Precious Plastic V4 promo</p>
-      <div class="resp"><b>My responsibilities</b><ul>{resp.v4.map((r) => <li>{r}</li>)}</ul></div>
-      <div class="wide pair"><img src={img.v4machines} alt="Version 4 machines" loading="lazy" /><img src={img.network} alt="Drawing of the Precious Plastic network" loading="lazy" /></div>
-    </section>
+  <Chapter label="Version 4" years="2018 – 20" title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
+    role={['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev']}>
+    <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We brought together a team of 100+ and spent 18 months on new machines, strategy, business model design and web.</p>
+    <div class="cs-pair full">
+      <img src={A + '5f96af4cec14e5ca5f9a2ec2_Won300000%20eiffel%20tower-p-1600.jpeg'} alt="Dave in Paris after winning the Famae award" loading="lazy" />
+      <div class="cs-stats"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>18 months</b><span>from Portugal to the upload button</span></div><div><b>4 → 40</b><span>people in four weeks</span></div></div>
+    </div>
+    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="4,40,100">
+      <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
+      <div class="cs-dots">{Array.from({ length: 100 }, () => <i></i>)}</div>
+      <div class="cs-scrub__row"><input type="range" min="0" max="2" step="1" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
+      <p class="cs-scrub__cap"></p>
+    </div>
+    <YouTube id="Os7dREQ00l4" title="Precious Plastic V4 promo" />
+  </Chapter>
 
-    <section class="ch" data-v="Version 4">
-      <div class="vp"><span class="pill">Version 4</span><span class="yrs">January 2020 · Release</span></div>
-      <h2 class="h">“A Big Bang for plastic recycling.”</h2>
-      <p>The Precious Plastic Universe: Pro machines, sheetpress, starter kits, business calculators and moulds. All open source. Your turn:</p>
-      <div class="box wide up" id="up">
-        <button class="up__btn" id="upBtn"><i id="upBar"></i><span>Upload Version 4</span></button>
-        <ul class="up__list"><li>Pro machines</li><li>Sheetpress</li><li>Starter kits</li><li>Business calculators</li><li>Moulds</li></ul>
-      </div>
-      <div class="wide pair"><img src={img.bigbang} alt="A Big Bang for plastic recycling poster" loading="lazy" /><img src={img.starter} alt="Starter kit boxes" loading="lazy" /></div>
-    </section>
+  <Chapter label="Version 4" years="January 2020" title="Release: “A Big Bang for plastic recycling.”" chip="Version 4">
+    <p>The Precious Plastic Universe: Pro machines, sheetpress, starter kits, business calculators and moulds. All open source. Your turn:</p>
+    <div class="cs-box cs-up full">
+      <button data-done="Version 4 is live"><i></i><span>Upload Version 4</span></button>
+      <ul><li>Pro machines</li><li>Sheetpress</li><li>Starter kits</li><li>Business calculators</li><li>Moulds</li></ul>
+    </div>
+    <div class="cs-pair full"><img src={A + '5f8f159a4e6c11c8c8d718b5_display%20of%20colorful%20plastic%20objects%20resembling%20a%20big%20bang.jpg'} alt="A Big Bang for plastic recycling" loading="lazy" /><img src={A + '5f8f173365b66b6cc6866b73_image10.jpeg'} alt="Starter kit boxes" loading="lazy" /></div>
+  </Chapter>
 
-    <section class="ch" data-v="Ecosystem">
-      <div class="vp"><span class="pill pill--o">Ecosystem</span><span class="yrs">2020 – 23</span></div>
-      <h2 class="h">V4 out in the wild.</h2>
-      <p>With V4 out in the wild we improved the marketplace, the Community Platform, and started Precious Plastic Collabs with global partners and brands.</p>
-      <div class="wide pair pair--cap">
-        <figure><img src={img.bazar} alt="Bazar interface" loading="lazy" /><figcaption><b>Marketplace</b>The Bazar, where recyclers sell machines, moulds and products worldwide.</figcaption></figure>
-        <figure><img src={img.platform} alt="Community Platform" loading="lazy" /><figcaption><b>Community Platform</b>Open-source software for how-tos, the map and research.</figcaption></figure>
-      </div>
-      <h3 class="h3 wide">Collabs &amp; partners</h3>
-      <div class="wide collabs">
-        {collabs.map(([n, p, where, src, logo]) => (
-          <article class="collab">
-            {src ? <div class={logo ? 'collab__img logo' : 'collab__img'}><img src={src} alt="" loading="lazy" /></div> : <div class="collab__img empty"><span>Amman workspace</span></div>}
-            <div class="collab__t"><b>{n}</b><p>{p}</p><span>{where}</span></div>
-          </article>
-        ))}
-      </div>
-      <div class="wide marquee" aria-label="Partners"><div class="marquee__in">{[...partners, ...partners].map((s) => <img src={s} alt="" loading="lazy" />)}</div></div>
-    </section>
+  <Chapter label="Ecosystem" kind="outline" years="2020 – 23" title="V4 out in the wild." chip="Ecosystem">
+    <p>With V4 out in the wild we improved the marketplace, the Community Platform, and started Precious Plastic Collabs with global partners and brands.</p>
+    <div class="cs-pair full">
+      <figure><img src={A + '5f8eb2f90dba56509ed48382_bazar%20interface.jpg'} alt="Bazar interface" loading="lazy" /><figcaption><b>Marketplace</b>Where recyclers sell machines, moulds and products worldwide.</figcaption></figure>
+      <figure><img src={A + '611a5c7d6a1adb67cbbc1b2c_Community-Platform-cover.jpg'} alt="Community Platform" loading="lazy" /><figcaption><b>Community Platform</b>Open-source software for how-tos, the map and research.</figcaption></figure>
+    </div>
+    <p class="cs-k">Collabs & partners</p>
+    <div class="cs-cards full">
+      {collabs.map(([n, p, where, src, isLogo]) => (
+        <article class="cs-card">
+          {src ? <div class:list={['cs-card__img', isLogo && 'logo']}><img src={src} alt="" loading="lazy" /></div> : <div class="cs-card__img empty">Amman workspace</div>}
+          <div class="cs-card__t"><b>{n}</b><p>{p}</p><span>{where}</span></div>
+        </article>
+      ))}
+    </div>
+    <div class="cs-marquee full" aria-label="Partners"><div>{[...partners, ...partners].map((s) => <img src={s} alt="" loading="lazy" />)}</div></div>
+  </Chapter>
 
-    <section class="ch" data-v="2023">
-      <div class="vp"><span class="pill pill--o">2023</span><span class="yrs">Open Source Fund</span></div>
-      <h2 class="h">Fundraising became our priority.</h2>
-      <p>Starting in 2023 we made fundraising our priority. In one shot we raised €470k and launched the Precious Plastic Open Source Fund, directing €100k+ to the community to build machines and techniques, open source.</p>
-      <div class="box wide fund" id="fund">
-        <div class="fund__n"><div><b class="num">€470k</b><span>raised in one shot</span></div><div><b class="num y">€100k+</b><span>to the community, open source</span></div></div>
-        <div class="fund__bar">{Array.from({ length: 47 }, (_, i) => <i class={i < 10 ? 'c' : ''}></i>)}</div>
-        <span class="legend">1 block = €10k</span>
-      </div>
-    </section>
+  <Chapter label="2023" kind="outline" years="Open Source Fund" title="Fundraising became our priority." chip="2023">
+    <p>Starting in 2023 we made fundraising our priority. In one shot we raised €470k and launched the Precious Plastic Open Source Fund, directing €100k+ to the community to build machines and techniques, open source.</p>
+    <div class="cs-box full">
+      <div class="cs-stats"><div><b>€470k</b><span>raised in one shot</span></div><div class="y"><b>€100k+</b><span>to the community, open source</span></div></div>
+      <div class="cs-bar">{Array.from({ length: 47 }, (_, i) => <i class={i < 10 ? 'c' : ''}></i>)}</div>
+      <span class="cs-legend">1 block = €10k</span>
+    </div>
+  </Chapter>
 
-    <section class="ch" data-v="Impact">
-      <p class="kick">Impact</p>
-      <h2 class="h">Remember the logo? Here’s what grew around it.</h2>
-      <p>Where the community is today, from the Precious Plastic map, and what it reported in 2023. Every square is real.</p>
-      <div class="wide bento">
-        <div class="tile tile--w" data-n="120"><b class="num" data-to="1200" data-suf="+ organisations">0</b><span>in 120 of the world’s 195 countries, on the community map</span><div class="waf waf--c">{Array.from({ length: 195 }, () => <i></i>)}</div><em>1 square = 1 country · workspaces, machine builders, community and collection points</em></div>
-        <div class="tile" data-n="14"><b class="num" data-to="1.4" data-dec="1" data-suf="M kg">0</b><span>plastic recycled</span><div class="waf waf--l">{Array.from({ length: 14 }, () => <i></i>)}</div><em>1 square = 100,000 kg</em></div>
-        <div class="tile" data-n="37"><b class="num" data-to="3.7" data-dec="1" data-pre="$" data-suf="M">0</b><span>revenue for local recyclers</span><div class="waf waf--m">{Array.from({ length: 37 }, () => <i></i>)}</div><em>1 square = $100k</em></div>
-        <div class="tile" data-n="530"><b class="num" data-to="530">0</b><span>people employed</span><div class="waf waf--d">{Array.from({ length: 530 }, () => <i></i>)}</div><em>1 dot = 1 job</em></div>
-        <div class="tile" data-n="1175"><b class="num" data-to="1175">0</b><span>machines built</span><div class="waf waf--s">{Array.from({ length: 1175 }, () => <i></i>)}</div><em>1 square = 1 machine</em></div>
-      </div>
-    </section>
+  <Chapter label="Impact" kind="outline" title="What grew around it." chip="Impact">
+    <p>Where the community is today, from the Precious Plastic map, and what it reported in 2023. Every square is real.</p>
+    <div class="cs-bento full">
+      <div class="cs-tile cs-tile--w" data-n="120"><b data-to="1200" data-suf="+ organisations">0</b><span>in 120 of the world’s 195 countries, on the community map</span><div class="cs-waf" style="grid-template-columns:repeat(29,1fr);gap:6px">{Array.from({ length: 195 }, () => <i></i>)}</div><em>1 square = 1 country</em></div>
+      <div class="cs-tile" data-n="14"><b data-to="1.4" data-dec="1" data-suf="M kg">0</b><span>plastic recycled</span><div class="cs-waf" style="grid-template-columns:repeat(7,1fr);gap:6px">{Array.from({ length: 14 }, () => <i></i>)}</div><em>1 square = 100,000 kg</em></div>
+      <div class="cs-tile" data-n="37"><b data-to="3.7" data-dec="1" data-pre="$" data-suf="M">0</b><span>revenue for local recyclers</span><div class="cs-waf" style="grid-template-columns:repeat(14,1fr);gap:5px">{Array.from({ length: 37 }, () => <i></i>)}</div><em>1 square = $100k</em></div>
+      <div class="cs-tile" data-n="530"><b data-to="530">0</b><span>people employed</span><div class="cs-waf dots" style="grid-template-columns:repeat(32,1fr);gap:3px">{Array.from({ length: 530 }, () => <i></i>)}</div><em>1 dot = 1 job</em></div>
+      <div class="cs-tile" data-n="1175"><b data-to="1175">0</b><span>machines built</span><div class="cs-waf" style="grid-template-columns:repeat(50,1fr);gap:2px">{Array.from({ length: 1175 }, () => <i></i>)}</div><em>1 square = 1 machine</em></div>
+    </div>
+  </Chapter>
 
-    <section class="ch end">
-      <p class="last">The €100K Open Source Fund was my last gift to the community.</p>
-      <p class="moved">In March 2024, I moved on.</p>
-    </section>
-    <footer class="ch end bye">
-      <p class="kick">That’s the story</p>
-      <h2 class="st-title st-title--sm">Thanks for reading!</h2>
-      <p>Building something that should outlive you? I’d love to hear about it.</p>
-      <a class="cta cta--main" href="/#chat">Let's<span class="cta-dash"></span>talk</a>
-      <a class="next" href="/">Next story · Pure Melt →</a>
-    </footer>
-  </div>
-</Redesign>
+  <section class="cs-close">
+    <p>The €100K Open Source Fund was my last gift to the community.</p>
+    <p>In March 2024, I moved on.</p>
+  </section>
+</CaseLayout>
 
 <style is:global>
-  html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: none; }
-  html.embed .st-top { display: none; }
-  .e-pill { display: none; }
-  html.embed .e-pill { display: block; position: fixed; left: 81px; z-index: 30; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
-  html.embed .ch, html.embed .w { width: min(var(--w), calc(100vw - 80px)); }
-  html.embed .wide, html.embed .note.left, html.embed .video.wide { width: min(var(--W), calc(100vw - 80px)); }
-  .st { --y: #faec7f; --w: 680px; --W: 880px; padding-bottom: 140px; }
-  .st-top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: linear-gradient(var(--bg) 60%, rgba(14,14,14,0)); }
-  .st-back { text-decoration: none; padding: 4px 12px; border: 1px dashed rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; }
-  .st-chip { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--text-3); padding: 4px 6px 4px 12px; border: 1px solid var(--line); border-radius: 999px; }
-  .st-chip b { font-weight: 500; color: #111; background: var(--y); border-radius: 999px; padding: 1px 10px; }
-  .st-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); } .st-prog i { display: block; height: 100%; width: 0; background: var(--accent); }
-
-  .st-hero, .ch, .w { width: min(var(--w), calc(100vw - 48px)); margin: 0 auto; }
-  .wide { width: min(var(--W), calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
-  .st-hero { width: 100%; padding: 104px 0 0; text-align: center; position: relative; }
-  .st-yrs { font-size: 13px; line-height: 20px; color: var(--muted); }
-  .st-ttl { font-size: 32px; line-height: 38px; font-weight: 500; margin: 6px 0 0; color: var(--text); }
-  .st-intro { font-size: 16px; line-height: 26px; color: var(--text-2); max-width: 560px; margin: 18px auto 0; }
-  .st-cover { margin: 72px 48px 0; height: var(--bh, 56vh); background: var(--y); display: grid; place-items: center; }
-  .st-cover video { width: var(--mw, 40%); height: var(--mh, auto); object-fit: cover; display: block; border-radius: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
-  .st-title { font-weight: 500; font-size: clamp(48px, 7.5vw, 88px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 22px; }
-  .st-title--sm { font-size: clamp(36px, 5vw, 56px); }
-
-  .ch { padding-top: 160px; }
-  .ch > p, .ch > .note { margin-top: 14px; }
-  .ch > p:not(.kick):not(.note):not(.last):not(.moved) { color: var(--text-2); }
-  .ch > * + .wide, .ch > .wide + *, .ch > .resp { margin-top: 28px; }
-  .h { font-weight: 500; font-size: 30px; line-height: 1.2; margin: 12px 0 0; color: var(--text); text-wrap: balance; }
-  .h3 { font-weight: 500; font-size: 20px; color: var(--text); }
-  .note { text-align: center; font-size: 13px; color: var(--dim); } .note.left { text-align: left; width: min(var(--W), calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
-  .num { font-weight: 500; font-size: 48px; line-height: 1.1; letter-spacing: -.02em; color: var(--text); } .num.y { color: var(--y); } .num.sm { font-size: 28px; color: var(--y); }
-  .box { background: #121212; border: 1px solid #242424; border-radius: 6px; padding: 24px; }
-  .reveal { opacity: 0; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); translate: 0 18px; } .reveal.in { opacity: 1; translate: 0 0; }
-
-  .vp { display: flex; align-items: center; gap: 14px; }
-  .pill { font-weight: 500; font-size: 22px; line-height: 28px; color: #111; background: var(--y); border-radius: 999px; padding: 8px 20px; }
-  .pill--o { background: none; color: var(--y); box-shadow: inset 0 0 0 1px var(--y); }
-  .yrs { font-size: 18px; color: var(--muted); }
-
-  .w { padding-top: 80px; }
-  .flip { all: unset; display: block; width: 100%; perspective: 1600px; cursor: pointer; }
-  .flip__in { position: relative; display: grid; transition: transform .9s cubic-bezier(.7,0,.2,1); transform-style: preserve-3d; }
-  .flip[aria-pressed='true'] .flip__in { transform: rotateY(180deg); }
-  .flip__f, .flip__b { grid-area: 1/1; display: flex; flex-direction: column; padding: 32px 36px 26px; border-radius: 6px; backface-visibility: hidden; background: var(--card); border: 1px solid var(--line); }
-  .flip__b { transform: rotateY(180deg); background: var(--y); color: #111; border-color: var(--y); }
-  .flip__b .cap, .flip__b dt, .flip__b .flip__hint { color: rgba(0,0,0,.55); }
-  .flip__h { font-weight: 500; font-size: 22px; margin: 6px 0 20px; }
-  .kv { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px 24px; margin: 0; } .kv div { margin: 0; } .kv dt { font-size: 13px; color: var(--muted); } .kv dd { margin: 2px 0 0; font-size: 15px; }
-  .kv dd.big { font-weight: 500; font-size: 30px; line-height: 1.3; color: var(--y); }
-  .kv--rows { grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 14px; } .kv--rows div { display: flex; justify-content: space-between; border-top: 1px solid rgba(0,0,0,.12); padding: 8px 0; } .kv--rows dd { margin: 0; }
-  .flip__hint { margin-top: auto; padding-top: 22px; font-size: 12px; color: var(--dim); text-align: right; }
-
-  .clip__frame { position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #111; }
-  .clip__frame iframe, .clip__poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; pointer-events: none; }
-  .clip__frame iframe { transform: scale(1.02); }
-  .clip.ready .clip__poster { opacity: 0; transition: opacity .6s; }
-  .clip figcaption { font-size: 13px; color: var(--dim); margin-top: 10px; }
-
-  .grid100 { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; margin-top: 32px; }
-  .grid100 i { aspect-ratio: 1; background: #232323; border-radius: 1px; transition: background .4s, transform .4s; } .grid100 i.on { background: var(--y); transform: scale(1.15); }
-
-  .film__main { position: relative; aspect-ratio: 16/9; background: #f4f4f4; border-radius: 4px; overflow: hidden; }
-  .film__main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s steps(4); } .film__main img.on { opacity: 1; }
-  .film__strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
-  .film__strip button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
-  .film__strip img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #f4f4f4; border-radius: 4px; outline: 1px solid #2a2a2a; transition: outline-color .2s; }
-  .film__strip b { font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 4px; } .film__strip span { font-size: 12px; color: var(--dim); }
-  .film__strip [aria-selected='true'] img { outline: 2px solid var(--y); } .film__strip [aria-selected='true'] b { color: var(--text); font-weight: 500; }
-
-  .plan { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
-  .plan__steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-  .plan__steps button { all: unset; cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 6px; font-size: 15px; line-height: 1.35; color: var(--text-3); transition: background .2s, color .2s; }
-  .plan__steps button:hover { color: var(--text); }
-  .plan__steps i { flex: none; width: 22px; height: 22px; border: 1.5px solid #4a5a62; border-radius: 3px; position: relative; transition: border-color .2s, background .2s; }
-  .plan__steps [aria-selected='true'] { background: #1a1a1a; color: var(--text); } .plan__steps [aria-selected='true'] i { border-color: var(--y); }
-  .plan__steps .done i { background: var(--y); border-color: var(--y); } .plan__steps .done i::after { content: ''; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #111; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  .plan__media { position: relative; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: #c0d8e0; }
-  .plan__media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s steps(4); } .plan__media > .on { opacity: 1; }
-  .plan__media .clip__frame { border-radius: 0; height: 100%; aspect-ratio: auto; }
-  @media (max-width: 700px) { .plan { grid-template-columns: 1fr; } }
-  .site { background: #f2f6f8; border: 1px solid #2a2a2a; border-radius: 8px; overflow: hidden; color: #4a5a62; }
-  .site__bar { display: flex; align-items: center; gap: 8px; background: #e4e8ea; padding: 10px 14px; } .site__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c4c9cc; } .site__bar span { background: #fff; border-radius: 4px; padding: 1px 10px; font-size: 12px; color: #6f6f6f; }
-  .site__nav { display: flex; gap: 22px; align-items: center; padding: 20px 40px; font-size: 13px; } .site__nav b { font-weight: 500; font-size: 12px; letter-spacing: .1em; margin-right: auto; } .site__nav em { font-style: normal; border: 1px solid #4a5a62; border-radius: 3px; padding: 2px 12px; }
-  .site__hero { text-align: center; padding: 28px 0 8px; } .site__hero h3 { font-weight: 400; font-size: 34px; line-height: 1.2; color: #8fd8be; max-width: 600px; margin: 0 auto 10px; } .site__hero p { font-size: 15px; color: #6f7a80; }
-  .site img { width: 100%; }
-
-  .counter { display: flex; align-items: center; gap: 24px; } .counter b { font-weight: 500; font-size: 72px; line-height: 1; color: var(--y); letter-spacing: -.03em; } .counter span { color: var(--text); }
-
-  .video { all: unset; box-sizing: border-box; display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 6px; background: #111 center/cover; cursor: pointer; overflow: hidden; }
-  .video.wide { width: min(var(--W), calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
-  .video .play { font-weight: 500; font-size: 16px; color: #111; background: var(--y); border-radius: 999px; padding: 14px 22px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
-  .video:hover .play { transform: scale(1.08); }
-  .video iframe { width: 100%; height: 100%; border: 0; grid-area: 1/1; }
-
-  .resp { background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; padding: 20px 24px 22px; }
-  .resp b { font-weight: 500; font-size: 14px; color: var(--text); } .resp ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
-  .resp li { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-size: 15px; } .resp li::before { content: ''; width: 6px; height: 6px; background: var(--y); flex: none; }
-
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pair img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; }
-  .pair figure { margin: 0; } .pair figcaption { font-size: 14px; color: var(--text-3); margin-top: 10px; } .pair figcaption b { display: block; font-weight: 500; font-size: 16px; color: var(--text); }
-  .moment { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; } .moment img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; } .moment p:last-child { color: var(--text-3); font-size: 14px; margin-top: 6px; }
-
-  .scrub__img, .team__img { position: relative; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: #1a1a1a; }
-  .scrub__img img, .team__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s steps(4); } .scrub__img img.on, .team__img img.on { opacity: 1; }
-  .scrub__row, .team__row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
-  .scrub__row input, .team__row input { flex: 1; accent-color: var(--accent); }
-  .scrub__m { font-weight: 500; color: var(--y); min-width: 110px; text-align: right; } .scrub__cap { margin-top: 8px; color: var(--text-2); font-size: 14px; }
-  .team__dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 6px; margin-top: 16px; }
-  .team__dots i { aspect-ratio: 1; border-radius: 50%; background: #262626; transition: background .3s; } .team__dots i.on { background: var(--y); }
-  .team__row span { font-size: 14px; color: var(--text-3); min-width: 220px; }
-
-  .up { text-align: center; padding: 40px 24px; }
-  .up__btn { position: relative; overflow: hidden; width: 260px; height: 52px; border: 0; border-radius: 4px; background: var(--y); font: 500 16px 'Geist Sans', sans-serif; color: #111; cursor: pointer; }
-  .up__btn i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); } .up__btn span { position: relative; }
-  .up__list { list-style: none; padding: 0; margin: 24px auto 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .up__list li { font-size: 14px; padding: 4px 12px; border: 1px solid #3a3a3a; border-radius: 999px; color: var(--text-2); opacity: 0; transform: translateY(8px) scale(.9); }
-  .up.done .up__list li { animation: chip .5s steps(4) forwards; } @keyframes chip { to { opacity: 1; transform: none; } }
-
-  .h3.wide { margin-top: 48px; }
-  .collabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
-  .collab { background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; overflow: hidden; transition: border-color .25s; }
-  .collab__img { aspect-ratio: 282/180; overflow: hidden; } .collab__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .collab__img.logo { background: #fff; } .collab__img.logo img { object-fit: contain; padding: 18px 28px; }
-  .collab__img.empty { display: grid; place-items: center; background: #1b1b1b; } .collab__img.empty span { font-size: 13px; color: var(--dim); }
-  .collab:hover { border-color: #3a3a3a; } .collab:hover .collab__img img { transform: scale(1.05); } .collab:hover p { color: var(--text); }
-  .collab__t { padding: 14px 16px 16px; } .collab__t b { font-weight: 500; font-size: 15px; color: var(--text); } .collab__t p { font-size: 13px; line-height: 19px; color: var(--text-3); margin: 4px 0; transition: color .25s; } .collab__t span { font-size: 12px; color: var(--dim); }
-  .marquee { overflow: hidden; margin-top: 16px; mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .marquee__in { display: flex; gap: 12px; width: max-content; animation: mq 30s linear infinite; } .marquee img { width: 166px; height: 80px; object-fit: contain; background: #fff; border-radius: 4px; padding: 12px 20px; }
-  @keyframes mq { to { transform: translateX(calc(-50% - 6px)); } }
-
-  .fund__n { display: flex; gap: 40px; } .fund__n span { display: block; font-size: 13px; color: var(--muted); }
-  .fund__bar { display: flex; gap: 3px; height: 44px; margin-top: 20px; } .fund__bar i { flex: 1; border-radius: 1px; background: #3a3a3a; transform: scaleY(0); transform-origin: bottom; transition: transform .4s steps(3), background .3s; }
-  .fund.in2 .fund__bar i { transform: none; } .fund.in3 .fund__bar i.c { background: var(--y); }
-  .legend { display: block; font-size: 12px; color: var(--dim); margin-top: 12px; }
-
-  .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .tile { background: #121212; border: 1px solid #242424; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 4px; } .tile--w { grid-column: 1 / -1; }
-  .tile .num { font-size: 40px; } .tile > span { font-size: 13px; color: var(--muted); } .tile em { font-style: normal; font-size: 12px; color: var(--dim); margin-top: 12px; }
-  .waf { display: grid; margin-top: 14px; } .waf i { aspect-ratio: 1; background: #262626; transition: background .2s; } .waf i.on { background: var(--y); }
-  .waf--c { grid-template-columns: repeat(29, 1fr); gap: 6px; } .waf--c i { border-radius: 1px; }
-  .waf--l { grid-template-columns: repeat(7, 1fr); gap: 6px; } .waf--m { grid-template-columns: repeat(14, 1fr); gap: 5px; }
-  .waf--d { grid-template-columns: repeat(32, 1fr); gap: 3px; } .waf--d i { border-radius: 50%; }
-  .waf--s { grid-template-columns: repeat(50, 1fr); gap: 2px; }
-
-  .end { text-align: center; } .last { font-weight: 500; font-size: 34px; line-height: 1.25; color: var(--text); text-wrap: balance; } .moved { font-size: 20px; color: var(--y); margin-top: 18px; }
-  .bye { padding-top: 160px; } .bye p:not(.kick) { color: var(--text-2); } .bye .cta { margin: 32px auto 0; display: inline-flex; }
-  .next { display: block; margin-top: 36px; font-size: 14px; color: var(--text-3); text-decoration: none; } .next:hover { color: var(--text); }
-
-  @media (max-width: 700px) {
-    .kv { grid-template-columns: 1fr 1fr; } .grid100 { grid-template-columns: repeat(10, 1fr); }
-    .pair, .moment, .bento { grid-template-columns: 1fr; } .collabs { grid-template-columns: 1fr 1fr; } .film__strip { gap: 4px; } .film__strip b, .film__strip span { display: none; }
-    .site__nav span { display: none; } .pill { font-size: 18px; } .counter b { font-size: 52px; } .team__dots { grid-template-columns: repeat(20, 1fr); }
-  }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; transition: none; } .marquee__in { animation: none; } }
+  .cs-waf.dots i { border-radius: 50%; }
+  .v2site { background: #b9d7e0; color: #4a5a62; }
+  .v2site__nav { display: flex; gap: 22px; align-items: center; padding: 18px 32px; font-size: 13px; }
+  .v2site__nav b { font-weight: 500; font-size: 12px; letter-spacing: .1em; margin-right: auto; }
+  .v2site__nav em { font-style: normal; border: 1px solid #4a5a62; border-radius: 3px; padding: 2px 12px; }
+  .v2site__hero { padding: 12px 12% 36px; }
+  .v2site__hero .cs-clip__frame { border-radius: 2px; box-shadow: 0 20px 40px rgba(0,0,0,.15); }
+  .v2site__bar { background: #ffd77d; color: #222; text-align: center; font-size: 13px; padding: 10px; }
+  @media (max-width: 760px) { .v2site__nav span { display: none; } }
 </style>
-
-<script>
-  if (document.documentElement.classList.contains('embed')) {
-    const q = new URLSearchParams(location.search); const v = document.querySelector('.st-cover video') as HTMLVideoElement | null;
-    if (v && q.get('t')) { v.currentTime = +q.get('t')!; }
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage('take:close', location.origin); });
-    const pill = document.getElementById('ePill')!, cover = document.getElementById('cover')!;
-    const place = () => { pill.style.top = Math.max(24, cover.offsetTop + 33 - scrollY) + 'px'; };
-    place(); addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
-    pill.addEventListener('click', () => parent.postMessage('take:close', location.origin));
-    document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute('target', '_top'));
-  }
-  const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
-  const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
-  const onView = (el: Element, fn: () => void, threshold = 0.35) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
-
-  $$('.ch > *, .w').forEach((el) => el.classList.add('reveal'));
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal').forEach((el) => io.observe(el));
-
-  const chs = $$('.ch'); const chipV = $('#chipV'); const prog = $('#prog');
-  const onScroll = () => {
-    const y = scrollY + innerHeight * 0.4; let v = '';
-    chs.forEach((c) => { if (c.offsetTop <= y && c.dataset.v !== undefined) v = c.dataset.v || ''; });
-    chipV.hidden = !v; if (v && chipV.textContent !== v) chipV.textContent = v;
-    prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%';
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  const flip = $('#flip'); flip.addEventListener('click', () => flip.setAttribute('aria-pressed', String(flip.getAttribute('aria-pressed') !== 'true')));
-
-  // looping muted YouTube clips (data-clip / data-s / data-e)
-  {
-    const clips = $$('[data-clip]'); let apiReady: Promise<void> | null = null;
-    const api = () => apiReady ??= new Promise<void>((res) => {
-      // @ts-ignore
-      if (window.YT?.Player) return res();
-      // @ts-ignore
-      window.onYouTubeIframeAPIReady = () => res();
-      const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
-    });
-    clips.forEach((el) => onView(el.closest('.clip') || el, async () => {
-      await api(); const s0 = +el.dataset.s!, e0 = +el.dataset.e!; const box = el.closest('.clip');
-      // @ts-ignore
-      new YT.Player(el, { videoId: el.dataset.clip, host: 'https://www.youtube-nocookie.com',
-        playerVars: { autoplay: 1, mute: 1, controls: 0, start: Math.floor(s0), end: Math.ceil(e0), playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3 },
-        events: { onReady: (e: any) => { e.target.mute(); e.target.seekTo(s0, true); e.target.playVideo(); setInterval(() => { try { if (e.target.getCurrentTime() >= e0) e.target.seekTo(s0, true); } catch {} }, 100); },
-          onStateChange: (e: any) => { if (e.data === 1) box?.classList.add('ready'); if (e.data === 0) { e.target.seekTo(s0, true); e.target.playVideo(); } } } });
-    }, 0.15));
-  }
-
-  // V2 plan stepper
-  { const b = $('#plan'); const btns = $$('.plan__steps button', b); const media = Array.from($('.plan__media', b).children) as HTMLElement[]; let cur = 0, touched = false;
-    const go = (i: number) => { cur = i; btns.forEach((x, k) => { x.setAttribute('aria-selected', String(k === i)); x.classList.toggle('done', k < i); }); media.forEach((m, k) => m.classList.toggle('on', k === i)); };
-    btns.forEach((x) => x.addEventListener('click', () => { touched = true; go(+x.dataset.i!); }));
-    onView(b, () => { const tick = () => { if (touched || cur >= 3) { if (!touched) btns[3].classList.add('done'); return; } go(cur + 1); setTimeout(tick, 3200); }; setTimeout(tick, 4200); }, 0.5); }
-
-  { const g = $('#g100'); const lit = $$('i[data-lit]', g);
-    onView(g, () => { lit.forEach((q, k) => setTimeout(() => q.classList.add('on'), 400 + k * 260)); setTimeout(() => ($('#g100n').textContent = '9 of 100. The other 91 never come back.'), 400 + lit.length * 260); }, 0.6); }
-
-  { const f = $('#film'); const main = $$('.film__main img', f); const tabs = $$('.film__strip button', f); let cur = 0, touched = false;
-    const go = (i: number) => { cur = i; main.forEach((m, k) => m.classList.toggle('on', k === i)); tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i))); };
-    tabs.forEach((t) => t.addEventListener('click', () => { touched = true; go(+t.dataset.i!); }));
-    onView(f, () => { const tick = () => { if (touched || cur >= 4) return; go(cur + 1); setTimeout(tick, 1800); }; setTimeout(tick, 1400); }, 0.5); }
-
-  const count = (b: HTMLElement, dur = 1600) => { const to = +b.dataset.to!, dec = +(b.dataset.dec || 0), pre = b.dataset.pre || '', suf = b.dataset.suf || '', t0 = performance.now();
-    const f = (n: number) => { const k = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - k, 4); b.textContent = pre + (to * e).toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-  $$('.counter b').forEach((b) => onView(b, () => count(b), 0.8));
-
-  $$('.video[data-yt]').forEach((v) => v.addEventListener('click', () => {
-    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="YouTube video"></iframe>`; v.style.cursor = 'default';
-  }, { once: true }));
-
-  { const b = $('#v3'); const imgs = $$('.scrub__img img', b); const r = $('input', b) as HTMLInputElement;
-    const data = [['Feb 2017', 'The “go bananas” campaign: 200 people applied, €20k raised to fund V3.'], ['Spring 2017', 'A team of 12 moves into the workspace in Helmond.'], ['Summer 2017', 'A whole recycling workspace inside a shipping container.'], ['Oct 2017', 'Launch: online, then a full exhibition at Dutch Design Week.']];
-    r.addEventListener('input', () => { const i = +r.value; imgs.forEach((m, k) => m.classList.toggle('on', k === i)); $('.scrub__m', b).textContent = data[i][0]; $('.scrub__cap', b).textContent = data[i][1]; }); }
-
-  { const b = $('#team'); const imgs = $$('.team__img img', b); const dots = $$('.team__dots i', b); const r = $('input', b) as HTMLInputElement;
-    const data: [number, string][] = [[4, '4 people. An empty warehouse.'], [40, '40 people. Warm-ups before work.'], [100, '100+ people came through Eindhoven.']];
-    let prev = 0;
-    const set = (i: number) => { const [n, t] = data[i]; imgs.forEach((m, k) => m.classList.toggle('on', k === i)); dots.forEach((d, k) => setTimeout(() => d.classList.toggle('on', k < n), Math.abs(k - prev) * 8)); prev = n; $('#teamN').textContent = n + (n === 100 ? '+' : ''); $('#teamT').textContent = t; };
-    r.addEventListener('input', () => set(+r.value)); set(0); }
-
-  { const btn = $('#upBtn') as HTMLButtonElement, bar = $('#upBar'), up = $('#up');
-    btn.addEventListener('click', () => { if (btn.disabled) return; btn.disabled = true; let p = 0; $('span', btn).textContent = 'Uploading…';
-      const tick = () => { p = Math.min(100, p + 6 + Math.random() * 10); bar.style.width = Math.round(p / 10) * 10 + '%';
-        if (p < 100) setTimeout(tick, 120); else { $('span', btn).textContent = 'Version 4 is live'; up.classList.add('done'); $$('.up__list li').forEach((li, i) => (li.style.animationDelay = i * 90 + 'ms')); } };
-      tick(); }); }
-
-  { const f = $('#fund'); onView(f, () => { $$('.fund__bar i', f).forEach((i, k) => (i.style.transitionDelay = k * 18 + 'ms')); f.classList.add('in2'); setTimeout(() => f.classList.add('in3'), 47 * 18 + 500); }, 0.5); }
-
-  $$('.tile').forEach((t) => onView(t, () => {
-    const n = +t.dataset.n!, cells = $$('.waf i', t), dur = 1400, t0 = performance.now(); let done = 0;
-    const f = (now: number) => { const k = Math.min(1, (now - t0) / dur), upto = Math.round(n * (1 - Math.pow(1 - k, 3))); for (; done < upto; done++) cells[done].classList.add('on'); if (k < 1) requestAnimationFrame(f); };
-    requestAnimationFrame(f); const b = $('.num', t); if (b) count(b, dur);
-  }, 0.4));
-</script>
