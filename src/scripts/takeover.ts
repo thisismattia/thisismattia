@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 // Lab: "column takeover" case transition. Enabled with ?takeover in the URL.
 // Motion follows the rest of the site: expo.inOut for column moves (like the opening accordion),
 // short stepped beats for UI chrome (like the form opening).
+const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic' };
 const TONES: Record<string, string> = {
   'Precious Plastic': '#faec7f',
   'Pure Melt': '#583522',
@@ -51,6 +52,7 @@ export function initTakeover() {
       <div class="take-body">
         <h2 class="take-title">${title}</h2>
         <p class="take-desc"></p>
+        ${STORY[title] ? `<p class="take-story"><a href="${STORY[title]}">Read the full story →</a></p>` : ''}
         <div class="take-grid"><div></div><div></div><div></div><div></div></div>
       </div>
       <button type="button" class="take-pill" aria-label="Back to Work">← Work</button>`;

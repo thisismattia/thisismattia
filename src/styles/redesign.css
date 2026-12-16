@@ -587,3 +587,4 @@ a.ship:hover { color: var(--text); }
 .take-link svg { color: var(--faint); transition: color .2s; }
 .take-link:hover { color: var(--text); }
 .take-link:hover svg { color: var(--text-3); }
+.take-story { margin-top: 14px; font-size: 14px; } .take-story a { color: var(--text); }
