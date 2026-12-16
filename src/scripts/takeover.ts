@@ -32,9 +32,8 @@ export function initTakeover() {
     const title = card.querySelector('.card-title')?.textContent?.trim() || '';
     const tone = TONES[title] || '#161616';
     const left = side.getBoundingClientRect().right;
-    // leave one empty black column on the right, so the case reads as a wide column, not a full page
-    const colW = (cols0[0]?.offsetWidth) || 497;
-    const W = Math.max(720, innerWidth - left - colW), H = innerHeight;
+    // symmetric: the column on the right matches the sidebar, so the case sits centred in the window
+    const W = Math.max(560, innerWidth - left * 2), H = innerHeight;
 
     const panel = document.createElement('section');
     panel.className = 'take';
