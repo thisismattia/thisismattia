@@ -574,9 +574,16 @@ a.ship:hover { color: var(--text); }
 .take-grid div { aspect-ratio: 4 / 3; background: #161616; }
 .take-pill { position: fixed; top: 27px; margin-left: 27px; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35); background: rgba(28,28,28,.72); backdrop-filter: blur(12px); color: var(--text); font: inherit; font-size: 20px; line-height: 28px; cursor: pointer; }
 .take-rest { position: fixed; top: 0; bottom: 0; z-index: 29; background: var(--bg); border-left: 1px solid var(--line-col); overflow: auto; }
-.take-rest__in { padding: 32px 28px 40px; font-family: var(--pixel); font-size: 13px; line-height: 20px; text-transform: uppercase; letter-spacing: .02em; }
+.take-rest__in { padding: 32px 28px 40px; font-size: 14px; line-height: 22px; }
 .take-rest .take-k { color: var(--text); margin: 0 0 14px; }
 .take-rest .take-k:not(:first-child) { margin-top: 40px; }
 .take-rest dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 16px; margin: 0; }
 .take-rest dt { color: var(--faint); }
 .take-rest dd { margin: 0; color: var(--text-3); }
+
+.take-rest .take-k { font-size: 16px; line-height: 26px; font-weight: 500; }
+.take-rest dl { grid-template-columns: 88px 1fr; gap: 8px 16px; }
+.take-link { display: inline-flex; align-items: center; gap: 8px; color: #7c7c7c; text-decoration: none; transition: color .2s; }
+.take-link svg { color: var(--faint); transition: color .2s; }
+.take-link:hover { color: var(--text); }
+.take-link:hover svg { color: var(--text-3); }

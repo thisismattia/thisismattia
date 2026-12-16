@@ -63,9 +63,12 @@ export function initTakeover() {
     document.body.appendChild(panel);
     // the empty black column that sits to the right of the case
     const rest = document.createElement('aside'); rest.className = 'take-rest'; rest.setAttribute('aria-label', 'Project recap');
-    const rows = (RECAP[title] || []).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 5H4.5a3 3 0 000 6h2M9.5 5h2a3 3 0 010 6h-2M5.5 8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const rows = (RECAP[title] || []).map(([k, v]) => k === 'Link'
+      ? `<dt>${k}</dt><dd><a class="take-link" href="https://${v}" target="_blank" rel="noopener"><span>${v}</span>${linkIcon}</a></dd>`
+      : `<dt>${k}</dt><dd>${v}</dd>`).join('');
     const results = Array.from(card.querySelectorAll('.impact > span')).map((sp) => { const b = sp.querySelector('b'); const k = sp.firstChild?.textContent || ''; return `<dt>${k}</dt><dd>${b?.textContent || ''}</dd>`; }).join('');
-    rest.innerHTML = `<div class="take-rest__in"><p class="take-k">Recap</p><dl>${rows}</dl>${results ? `<p class="take-k">Results</p><dl>${results}</dl>` : ''}</div>`;
+    rest.innerHTML = `<div class="take-rest__in"><p class="take-k">Project</p><dl>${rows}</dl>${results ? `<p class="take-k">Results</p><dl>${results}</dl>` : ''}</div>`;
     document.body.appendChild(rest);
 
     const hero = panel.querySelector<HTMLElement>('.take-hero')!;
