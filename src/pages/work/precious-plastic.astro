@@ -147,11 +147,13 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <img class="cs-img full" src="/images/pp/v4-portugal.jpg" alt="Planning Version 4 on a cliff in Portugal, the vans flying the Precious Plastic flag" loading="lazy" />
     <div class="cs-stats cs-stats--diag"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>to develop V4</span></div><div><b>3 → 40</b><span>people in a few weeks</span></div></div>
     <img class="cs-img full" src="/images/pp/v4-flag.jpg" alt="Fight plastic waste: the call to join Version 4" loading="lazy" />
-    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="3,40,112">
+    <div class="cs-pin full">
+    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="3,40,112" data-pin>
       <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
       <div class="cs-dots">{Array.from({ length: 112 }, () => <i></i>)}</div>
-      <div class="cs-scrub__row"><input type="range" min="0" max="2" step="1" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
+      <div class="cs-scrub__row"><input type="range" min="0" max="2" step="any" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
       <p class="cs-scrub__cap"></p>
+    </div>
     </div>
     <YouTube id="Os7dREQ00l4" title="Precious Plastic V4 promo" />
     <h3 class="cs-h3">January 2020: “A Big Bang for plastic recycling.”</h3>

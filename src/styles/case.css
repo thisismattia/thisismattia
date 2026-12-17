@@ -352,3 +352,9 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-stats--diag > div:nth-child(2) { margin-top: 56px; } .cs-stats--diag > div:nth-child(3) { margin-top: 112px; }
 .cs-main a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--y); }
 @media (max-width: 760px) { .cs-stats--diag > div:nth-child(n) { margin-top: 0; } }
+
+/* sticky scroll-painted dots */
+.cs-pin { height: 260vh; position: relative; }
+.cs-pin > .cs-box { position: sticky; top: max(84px, calc(50vh - 330px)); }
+.cs-pin .cs-scrub__img img { transition: opacity .35s ease; }
+@media (max-width: 760px) { .cs-pin { height: 220vh; } }
