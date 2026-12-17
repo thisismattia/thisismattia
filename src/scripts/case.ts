@@ -55,10 +55,10 @@ export function initCase() {
 
   // galleries: main image + clickable step thumbnails
   $$('[data-gal]').forEach((g) => {
-    const imgs = [...g.querySelectorAll<HTMLImageElement>('.cs-gal__main img')]; const btns = [...g.querySelectorAll<HTMLButtonElement>('.cs-gal__row button')];
+    const imgs = [...g.querySelectorAll<HTMLElement>('.cs-gal__main > *')]; const btns = [...g.querySelectorAll<HTMLButtonElement>('.cs-gal__row button')];
     const cap = g.querySelector<HTMLElement>('[data-gal-cap]');
     btns.forEach((b, i) => b.addEventListener('click', () => {
-      imgs.forEach((m, j) => m.classList.toggle('on', j === i)); btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+      imgs.forEach((m, j) => { m.classList.toggle('on', j === i); if (m instanceof HTMLVideoElement) { if (j === i) { m.currentTime = 0; m.play().catch(() => {}); } else m.pause(); } }); btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
       if (cap) cap.textContent = b.dataset.cap || '';
     }));
   });
