@@ -358,3 +358,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-pin > .cs-box { position: sticky; top: max(84px, calc(50vh - 330px)); }
 .cs-pin .cs-scrub__img img { transition: opacity .35s ease; }
 @media (max-width: 760px) { .cs-pin { height: 220vh; } }
+.cs-prod .p-c img { object-fit: contain; background: #fff; }
