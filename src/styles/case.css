@@ -185,7 +185,7 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-grid figure { display: flex; flex-direction: column; overflow: visible; background: none; border: 0; border-radius: 0; }
 .cs-grid figure > img, .cs-grid figure > .cs-clip { flex: 1; min-height: 0; border-radius: 6px; overflow: hidden; border: 1px solid #2a2a2a; }
 .cs-grid figcaption { flex: none; margin-top: 8px; font-size: 13px; line-height: 16px; color: var(--dim); }
-.cs-grid figcaption i { font-style: normal; color: var(--y); margin-right: 6px; }
+.cs-grid figcaption i { font-style: normal; margin-right: 6px; }
 .cs-grid { grid-auto-rows: clamp(140px, 15vw, 200px); row-gap: 16px; }
 .cs-grid figure:hover img { transform: none; }
 
