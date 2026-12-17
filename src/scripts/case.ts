@@ -53,6 +53,16 @@ export function initCase() {
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // then / now flip card: click the card or a tab; a small peek on first view invites the click
+  $$('[data-flip]').forEach((f) => {
+    const tabs = [...f.querySelectorAll<HTMLButtonElement>('[data-side]')];
+    const set = (back: boolean) => { f.classList.toggle('is-back', back); tabs.forEach((t) => t.setAttribute('aria-selected', String((t.dataset.side === '1') === back))); };
+    f.querySelector('.cs-flip__card')!.addEventListener('click', () => set(!f.classList.contains('is-back')));
+    tabs.forEach((t) => t.addEventListener('click', () => set(t.dataset.side === '1')));
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { f.classList.add('hint'); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(f);
+  });
+
   // galleries: main image + clickable step thumbnails
   $$('[data-gal]').forEach((g) => {
     const imgs = [...g.querySelectorAll<HTMLElement>('.cs-gal__main > *')]; const btns = [...g.querySelectorAll<HTMLButtonElement>('.cs-gal__row button')];
