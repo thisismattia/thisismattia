@@ -115,6 +115,7 @@ export function initTakeover() {
         frame.src = `${STORY[title]}?embed&r=${(mr.height / mr.width).toFixed(4)}&t=${t}`;
         frame.addEventListener('load', () => { gsap.to(frame, { autoAlpha: 1, duration: 0.2, ease: 'steps(2)' }); frame!.contentWindow?.focus(); }, { once: true });
         gsap.set(frame, { autoAlpha: 0 });
+        frame.addEventListener('pointerenter', () => document.querySelector('.px-cursor-el')?.classList.remove('is-on'));
         panel.insertBefore(frame, pill);
       }, undefined, D + 0.1);
     }

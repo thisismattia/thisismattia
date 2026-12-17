@@ -41,24 +41,29 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
   metaTitle="Precious Plastic — Mattia Bernini"
   description="Nine years at Precious Plastic: from designing the logo in the open to Director of an open-source recycling movement."
   intro="Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team."
+  years={[2015, 2024]}
   tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={['Pure Melt', '/']}>
 
-  <Chapter label="At a glance" kind="outline" title="From the first logo to a movement in 120 countries." chip="">
-    <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to the Open Source Fund, 2015 – 2024.</p>
-    <div class="cs-stats full">
+  <Chapter label="Impact" kind="outline" title="From the first logo to a movement in 120 countries." chip="Impact">
+    <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to the Open Source Fund, 2015 – 2024. Where the community is today, from the Precious Plastic map, and what it reported in 2023:</p>
+    <div class="cs-stats cs-stats--4 full">
       <div class="y"><b>9 yrs</b><span>first designer → Director</span></div>
-      <div><b>1,200+</b><span>organisations on the map</span></div>
-      <div><b>120</b><span>countries</span></div>
-      <div><b>1.4M kg</b><span>plastic recycled in 2023</span></div>
+      <div><b data-to="1200" data-suf="+">0</b><span>organisations on the map</span></div>
+      <div><b data-to="120">0</b><span>countries</span></div>
+      <div><b data-to="4300" data-suf="+">0</b><span>people on the map</span></div>
+      <div><b data-to="1.4" data-dec="1" data-suf="M kg">0</b><span>plastic recycled in 2023</span></div>
+      <div><b data-to="3.7" data-dec="1" data-pre="$" data-suf="M">0</b><span>revenue for local recyclers, 2023</span></div>
+      <div><b data-to="530">0</b><span>jobs created, 2023</span></div>
+      <div><b data-to="1175">0</b><span>machines built</span></div>
     </div>
   </Chapter>
 
-  <Chapter label="The problem" kind="outline" title="Less than 10 in every 100." chip="The problem">
+  <Chapter label="The problem" kind="outline" from={2015} title="Less than 10 in every 100." chip="The problem">
     <p>Less than 10% of plastic gets recycled. Large, centralised recycling plants are slow to change, expensive to build and often out of reach in the places hit hardest by plastic waste.</p>
     <Clip class="full" id={PROMO} start={10} end={20} poster="/images/pp/v2-beach-problem.jpg" alt="A beach covered in plastic bottles" caption="From the Precious Plastic V2 promo, 2016." />
   </Chapter>
 
-  <Chapter label="The solution" kind="outline" title="Give anyone the machines and the knowledge, for free." chip="The solution">
+  <Chapter label="The solution" kind="outline" from={2015} title="Give anyone the machines and the knowledge, for free." chip="The solution">
     <p>Precious Plastic’s bet: let people recycle plastic locally with machines they can build themselves, and make plastic a material people value. The plan fit on one homepage:</p>
     <div class="cs-box cs-step full" data-stepper="3200">
       <ol>
@@ -76,7 +81,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     </div>
   </Chapter>
 
-  <Chapter label="Version 2" years="2015 – 16" title="My first job: a logo, designed in the open." chip="Version 2"
+  <Chapter label="Version 2" years="2015 – 16" from={2015} to={2016} title="My first job: a logo, designed in the open." chip="Version 2"
     role={['Logo, designed with the community', 'Design and build of the first website']}>
     <p>I joined to help create Version 2. My first assignment was the logo, and we made it in the open with the community on the davehakkens.nl forum: inspiration first, then concepts, sketches and votes.</p>
     <div class="cs-box cs-step full" data-stepper="2200">
@@ -96,7 +101,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-stats full"><div class="y"><b data-to="100" data-suf="M">0</b><span>impressions in the first month</span></div><div><b>Mar 2016</b><span>Version 2 launch</span></div></div>
   </Chapter>
 
-  <Chapter label="Version 3" years="2017" title="V2 proved the demand. V3 helped people create cool products." chip="Version 3"
+  <Chapter label="Version 3" years="2017" from={2017} title="V2 proved the demand. V3 helped people create cool products." chip="Version 3"
     role={['Vision and strategy', 'Project manager', 'Launch Patreon', 'Launch marketplace', 'Web design and dev']}>
     <p>V2 proved the demand for open-source recycling machines. V3 helped people create cool products with them. We assembled a team of 12 and ran for 10 months.</p>
     <div class="cs-box full" data-scrub={JSON.stringify(v3.map(([m, , c]) => [m, c]))}>
@@ -109,7 +114,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-pair full"><img src={P + '5e0febcd946b12b174aba65f_v3-team.jpg'} alt="Version 3 team" loading="lazy" /><img src={P + '5e0ffd1f946b12015cabff71_products.jpg'} alt="Version 3 products" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="Version 4" years="2018 – 20" title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
+  <Chapter label="Version 4" years="2018 – 20" from={2018} to={2019} title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
     role={['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev']}>
     <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We brought together a team of 100+ and spent 18 months on new machines, strategy, business model design and web.</p>
     <div class="cs-pair full">
@@ -125,7 +130,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <YouTube id="Os7dREQ00l4" title="Precious Plastic V4 promo" />
   </Chapter>
 
-  <Chapter label="Version 4" years="January 2020" title="Release: “A Big Bang for plastic recycling.”" chip="Version 4">
+  <Chapter label="Version 4" years="January 2020" from={2020} title="Release: “A Big Bang for plastic recycling.”" chip="Version 4">
     <p>The Precious Plastic Universe: Pro machines, sheetpress, starter kits, business calculators and moulds. All open source. Your turn:</p>
     <div class="cs-box cs-up full">
       <button data-done="Version 4 is live"><i></i><span>Upload Version 4</span></button>
@@ -134,7 +139,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-pair full"><img src={A + '5f8f159a4e6c11c8c8d718b5_display%20of%20colorful%20plastic%20objects%20resembling%20a%20big%20bang.jpg'} alt="A Big Bang for plastic recycling" loading="lazy" /><img src={A + '5f8f173365b66b6cc6866b73_image10.jpeg'} alt="Starter kit boxes" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="Ecosystem" kind="outline" years="2020 – 23" title="V4 out in the wild." chip="Ecosystem">
+  <Chapter label="Ecosystem" kind="outline" years="2020 – 23" from={2020} to={2022} title="V4 out in the wild." chip="Ecosystem">
     <p>With V4 out in the wild we improved the marketplace, the Community Platform, and started Precious Plastic Collabs with global partners and brands.</p>
     <div class="cs-pair full">
       <figure><img src={A + '5f8eb2f90dba56509ed48382_bazar%20interface.jpg'} alt="Bazar interface" loading="lazy" /><figcaption><b>Marketplace</b>Where recyclers sell machines, moulds and products worldwide.</figcaption></figure>
@@ -152,23 +157,12 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-marquee full" aria-label="Partners"><div>{[...partners, ...partners].map((s) => <img src={s} alt="" loading="lazy" />)}</div></div>
   </Chapter>
 
-  <Chapter label="2023" kind="outline" years="Open Source Fund" title="Fundraising became our priority." chip="2023">
+  <Chapter label="2023" kind="outline" years="Open Source Fund" from={2023} to={2024} title="Fundraising became our priority." chip="2023">
     <p>Starting in 2023 we made fundraising our priority. In one shot we raised €470k and launched the Precious Plastic Open Source Fund, directing €100k+ to the community to build machines and techniques, open source.</p>
     <div class="cs-box full">
       <div class="cs-stats"><div><b>€470k</b><span>raised in one shot</span></div><div class="y"><b>€100k+</b><span>to the community, open source</span></div></div>
       <div class="cs-bar">{Array.from({ length: 47 }, (_, i) => <i class={i < 10 ? 'c' : ''}></i>)}</div>
       <span class="cs-legend">1 block = €10k</span>
-    </div>
-  </Chapter>
-
-  <Chapter label="Impact" kind="outline" title="What grew around it." chip="Impact">
-    <p>Where the community is today, from the Precious Plastic map, and what it reported in 2023. Every square is real.</p>
-    <div class="cs-bento full">
-      <div class="cs-tile cs-tile--w" data-n="120"><b data-to="1200" data-suf="+ organisations">0</b><span>in 120 of the world’s 195 countries, on the community map</span><div class="cs-waf" style="grid-template-columns:repeat(29,1fr);gap:6px">{Array.from({ length: 195 }, () => <i></i>)}</div><em>1 square = 1 country</em></div>
-      <div class="cs-tile" data-n="14"><b data-to="1.4" data-dec="1" data-suf="M kg">0</b><span>plastic recycled</span><div class="cs-waf" style="grid-template-columns:repeat(7,1fr);gap:6px">{Array.from({ length: 14 }, () => <i></i>)}</div><em>1 square = 100,000 kg</em></div>
-      <div class="cs-tile" data-n="37"><b data-to="3.7" data-dec="1" data-pre="$" data-suf="M">0</b><span>revenue for local recyclers</span><div class="cs-waf" style="grid-template-columns:repeat(14,1fr);gap:5px">{Array.from({ length: 37 }, () => <i></i>)}</div><em>1 square = $100k</em></div>
-      <div class="cs-tile" data-n="530"><b data-to="530">0</b><span>people employed</span><div class="cs-waf dots" style="grid-template-columns:repeat(32,1fr);gap:3px">{Array.from({ length: 530 }, () => <i></i>)}</div><em>1 dot = 1 job</em></div>
-      <div class="cs-tile" data-n="1175"><b data-to="1175">0</b><span>machines built</span><div class="cs-waf" style="grid-template-columns:repeat(50,1fr);gap:2px">{Array.from({ length: 1175 }, () => <i></i>)}</div><em>1 square = 1 machine</em></div>
     </div>
   </Chapter>
 

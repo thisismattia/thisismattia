@@ -1,15 +1,15 @@
 ---
-// One chapter of a case study. Meta (pill, years, my role) sits left of the title;
-// text runs in the main column, anything with class "full" spans the whole width.
-interface Props { label: string; years?: string; title: string; kind?: 'solid' | 'outline'; role?: string[]; chip?: string; }
-const { label, years, title, kind = 'solid', role, chip } = Astro.props;
+// One chapter of a case study: left = pill, years, title, my-role box; right = text.
+// Children with class "full" span the whole width (images, clips, interactive blocks).
+// from/to drive the year rail on the left (see CaseLayout).
+interface Props { label: string; years?: string; title: string; kind?: 'solid' | 'outline'; role?: string[]; chip?: string; from?: number; to?: number }
+const { label, years, title, kind = 'solid', role, chip, from, to } = Astro.props;
 ---
-<section class="cs-ch" data-v={chip ?? label}>
-  <aside class="cs-meta">
-    <span class:list={['cs-pill', kind === 'outline' && 'cs-pill--o']}>{label}</span>
-    {years && <span class="cs-yrs">{years}</span>}
+<section class="cs-ch" data-v={chip ?? label} data-from={from} data-to={to ?? from}>
+  <div class="cs-left">
+    <div class="cs-meta"><span class:list={['cs-pill', kind === 'outline' && 'cs-pill--o']}>{label}</span>{years && <span class="cs-yrs">{years}</span>}</div>
+    <h2 class="cs-h">{title}</h2>
     {role && <div class="cs-role"><b>My role</b><ul>{role.map((r) => <li>{r}</li>)}</ul></div>}
-  </aside>
-  <h2 class="cs-h">{title}</h2>
+  </div>
   <slot />
 </section>

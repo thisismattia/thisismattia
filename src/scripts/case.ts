@@ -37,24 +37,32 @@ export function initCase() {
 
   // chapter chip + progress (standalone page)
   const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');
+  const rail = $('.cs-rail'); const years = rail ? $$('span', rail) : []; const dated = chs.filter((c) => c.dataset.from);
   const onScroll = () => {
     const y = scrollY + innerHeight * 0.4; let v = '';
     chs.forEach((c) => { if (c.offsetTop <= y) v = c.dataset.v || ''; });
     if (chip) { chip.hidden = !v; if (v && chip.textContent !== v) chip.textContent = v; }
     if (prog) prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%';
+    if (rail) {
+      const mid = scrollY + innerHeight * 0.5; let yr = 0;
+      dated.forEach((c) => { const top = c.offsetTop, h = c.offsetHeight, f = +c.dataset.from!, t = +c.dataset.to!;
+        if (mid >= top) yr = f + Math.min(t - f, Math.floor(((mid - top) / Math.max(1, h)) * (t - f + 1))); });
+      rail.classList.toggle('on', yr > 0 && scrollY > innerHeight * 0.4);
+      years.forEach((s) => { const y = +s.dataset.y!; s.classList.toggle('now', y === yr); s.classList.toggle('past', y < yr); });
+    }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // looping muted clips: no captions, no YouTube chrome
   $$('[data-clip]').forEach((el) => onView(el.closest('.cs-clip') || el, async () => {
-    await ytApi(); const s0 = +el.dataset.s!, e0 = +el.dataset.e!; const box = el.closest('.cs-clip');
+    await ytApi(); const s0 = +el.dataset.s!, e0 = +el.dataset.e!; const box = el.closest('.cs-clip'); let rt = 0 as any;
     // @ts-ignore
     new YT.Player(el, { videoId: el.dataset.clip, host: 'https://www.youtube-nocookie.com',
-      playerVars: { autoplay: 1, mute: 1, controls: 0, start: Math.floor(s0), end: Math.ceil(e0), playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0 },
+      playerVars: { autoplay: 1, mute: 1, controls: 0, start: Math.floor(s0), playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0 },
       events: {
         onReady: (e: any) => { const p = e.target; p.mute(); try { p.unloadModule('captions'); p.unloadModule('cc'); } catch {} p.seekTo(s0, true); p.playVideo();
-          setInterval(() => { try { if (p.getCurrentTime() >= e0) p.seekTo(s0, true); } catch {} }, 100); },
-        onStateChange: (e: any) => { if (e.data === 1) { box?.classList.add('ready'); try { e.target.unloadModule('captions'); } catch {} } if (e.data === 0) { e.target.seekTo(s0, true); e.target.playVideo(); } },
+          setInterval(() => { try { if (p.getCurrentTime() >= e0 - 0.15) p.seekTo(s0, true); } catch {} }, 80); },
+        onStateChange: (e: any) => { clearTimeout(rt); if (e.data === 1) { rt = setTimeout(() => box?.classList.add('ready'), 1800); try { e.target.unloadModule('captions'); } catch {} } else if (e.data !== 3) box?.classList.remove('ready'); if (e.data === 0 || e.data === 2) { e.target.seekTo(s0, true); e.target.playVideo(); } },
       } });
   }, 0.15));
 
