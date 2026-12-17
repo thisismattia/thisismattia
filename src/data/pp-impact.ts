@@ -25,5 +25,5 @@ export const PP_3: Row3[] = [
   { label: 'Organisations recycling', v: [3, 350, 1200], t: ['3', '350', '1,200+'], src: ['V1 replicated by 3 people (2014)', '350 registered workspaces (MIT Solve entry, early 2020)', 'registered on the community map'] },
   { label: 'Countries', v: [3, 102, 120], t: ['3', '102', '120+'], src: ['Mattia', '2020 Global Impact Survey', 'community map'] },
   { label: 'People employed', v: [0, 500, 3150], t: ['0', '500', '~3,150'], src: ['no workspaces yet', 'about one paid person per workspace', 'estimate, whole community (2023)'] },
-  { label: 'Machines built a year', v: [3, 275, 7000], t: ['3', '~275', '~7,000'], src: ['3 V1 replicas', 'est.: 42% of 350 workspaces were under a year old (2020 survey) × 1.87 machines each', 'estimate, whole community (2023)'] },
+  { label: 'Machines built', v: [3, 650, 7000], t: ['3', '650+', '~7,000'], src: ['3 V1 replicas', 'in workspaces by 2019 (floor, from the 2020 survey)', 'estimate, built in 2023 (whole community)'] },
 ];
