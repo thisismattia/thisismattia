@@ -47,16 +47,15 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
   tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={next('precious-plastic')}>
 
   <Chapter label="Impact" kind="outline" title="From the first logo to a movement in 120 countries." chip="Impact">
-    <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to the Open Source Fund, 2015 – 2024. Where the community is today, from the Precious Plastic map, and what it reported in 2023:</p>
+    <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to 4, 2015 – 2024. Some impact data from 2023 I helped achieve:</p>
     <div class="cs-stats cs-stats--4">
-      <div class="y"><b>9 yrs</b><span>first designer → Director</span></div>
-      <div><b data-to="1200" data-suf="+">0</b><span>organisations on the map</span></div>
-      <div><b data-to="120">0</b><span>countries</span></div>
+      <div class="y"><b data-to="1200" data-suf="+">0</b><span>registered organisations</span></div>
+      <div><b data-to="120" data-suf="+">0</b><span>countries</span></div>
       <div><b data-to="4300" data-suf="+">0</b><span>people on the map</span></div>
-      <div><b data-to="1.4" data-dec="1" data-suf="M kg">0</b><span>plastic recycled in 2023</span></div>
-      <div><b data-to="3.7" data-dec="1" data-pre="$" data-suf="M">0</b><span>revenue for local recyclers, 2023</span></div>
-      <div><b data-to="530">0</b><span>people employed globally, 2023</span></div>
-      <div><b data-to="1175">0</b><span>machines built in 2023 alone</span></div>
+      <div><b data-to="1.4" data-dec="1" data-suf="M kg">0</b><span>plastic recycled</span></div>
+      <div><b data-to="3.7" data-dec="1" data-pre="$" data-suf="M">0</b><span>revenue for micro recyclers</span></div>
+      <div><b data-to="530">0</b><span>people employed globally</span></div>
+      <div><b data-to="1175">0</b><span>machines built</span></div>
     </div>
   </Chapter>
 
@@ -66,7 +65,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
   </Chapter>
 
   <Chapter label="The solution" kind="outline" from={2015} title="Give anyone the machines and the knowledge, for free." chip="The solution">
-    <p>Precious Plastic’s bet: let people recycle plastic locally with machines they can build themselves, and make plastic a material people value. The plan fit on one homepage:</p>
+    <p>Precious Plastic’s bet: let people recycle plastic locally with machines they can build themselves, and make plastic a material people value.</p>
     <div class="cs-grid full">
       <figure class="g-a"><Clip id={PROMO} start={99} end={103.6} poster="/images/pp/v2-machines-exploded.jpg" alt="The four V2 machines, exploded into parts" /><figcaption><i>1</i>Develop machines to recycle plastic</figcaption></figure>
       <figure class="g-b"><img src="/images/pp/v2-tips.jpg" alt="Blueprints, melting temperatures and video tutorials" loading="lazy" /><figcaption><i>2</i>Share the blueprints online, for free</figcaption></figure>
@@ -78,17 +77,17 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
 
   <Chapter label="Version 2" from={2015} to={2016} title="My first job: a logo, designed in the open." chip="Version 2"
     position="Design Lead"
-    resp={['Brand identity, built to scale globally', 'Website design for a worldwide audience']}
-    wins={['Logo chosen by community vote', '100M+ people reached in the first month']}>
-    <p>I joined to help create Version 2. My first assignment was the logo, and we made it in the open with the community on the davehakkens.nl forum: inspiration first, then concepts, sketches and votes.</p>
+    resp={['Brand identity, built to scale', 'Website design for a worldwide audience']}
+    wins={['Logo designed in the open', '100M+ people reached in the first month', '500+ people built the machines within a year']}>
+    <p>I joined to help create Version 2. My first assignment was to create the logo, in the open with the community: inspiration first, then concepts, sketches and votes.</p>
     <figure class="cs-gal full" data-gal>
       <div class="cs-gal__main">{logo.map(([src, l], i) => i === logo.length - 1
         ? <video class="on" src="/images/pp/logo-animation.mp4" poster="/images/pp/logo-animation.jpg" autoplay muted loop playsinline aria-label={l}></video>
         : <img src={src} alt={l} loading="lazy" />)}</div>
       <div class="cs-gal__row">{logo.map(([src, l, d], i) => <button aria-pressed={i === logo.length - 1 ? 'true' : 'false'} data-i={i}><img src={src} alt="" loading="lazy" /><span>{i + 1}. {l}</span><small>{d}</small></button>)}</div>
     </figure>
-    <h3 class="cs-h3">UX & UI: a launch built to spread</h3>
-    <p>A strong product is worth little if nobody finds it. We treated the V2 launch as a campaign, not a release, and designed the website to reach anyone, anywhere.</p>
+    <h3 class="cs-h3">A website launch built to spread</h3>
+    <p>A strong product is worth little if nobody finds it. We treated the V2 launch as a campaign, and designed the website to reach anyone, anywhere.</p>
     <ul class="cs-ul">
       <li>Built for low bandwidth: minimal JavaScript and lightweight pages, so the site loaded on slow connections in remote areas</li>
       <li>The promo film front and centre, telling the whole story in one go</li>
