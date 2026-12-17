@@ -37,7 +37,7 @@ export function initCase() {
 
   // chapter chip + progress (standalone page)
   const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');
-  const rail = $('.cs-rail'); const years = rail ? $$('span', rail) : []; const dated = chs.filter((c) => c.dataset.from);
+  const rail = $('.cs-rail'); const years = rail ? $$('span', rail) : []; const dated = chs.filter((c) => c.dataset.y0);
   const onScroll = () => {
     const y = scrollY + innerHeight * 0.4; let v = '';
     chs.forEach((c) => { if (c.offsetTop <= y) v = c.dataset.v || ''; });
@@ -45,7 +45,7 @@ export function initCase() {
     if (prog) prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%';
     if (rail) {
       const mid = scrollY + innerHeight * 0.5; let yr = 0;
-      dated.forEach((c) => { const top = c.offsetTop, h = c.offsetHeight, f = +c.dataset.from!, t = +c.dataset.to!;
+      dated.forEach((c) => { const top = c.offsetTop, h = c.offsetHeight, f = +c.dataset.y0!, t = +c.dataset.y1!;
         if (mid >= top) yr = f + Math.min(t - f, Math.floor(((mid - top) / Math.max(1, h)) * (t - f + 1))); });
       rail.classList.toggle('on', yr > 0 && scrollY > innerHeight * 0.4);
       years.forEach((s) => { const y = +s.dataset.y!; s.classList.toggle('now', y === yr); s.classList.toggle('past', y < yr); });
@@ -94,7 +94,7 @@ export function initCase() {
   });
 
   // numbers count up
-  $$('[data-to]').forEach((b) => onView(b, () => count(b), 0.8));
+  $$('b[data-to]').forEach((b) => onView(b, () => count(b), 0.8));
 
   // upload button
   $$('.cs-up').forEach((up) => {

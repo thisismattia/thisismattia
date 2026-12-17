@@ -1,13 +1,17 @@
 ---
-// One chapter of a case study: left = pill + years; right = title, my-role box, text.
+// One chapter of a case study: left = my-role box (with a small chapter tag); right = title + text.
+// years is kept for reference only: the year rail (from/to) shows time.
 // Children with class "full" span the whole width (images, clips, interactive blocks).
 // from/to drive the year rail on the left (see CaseLayout).
 interface Props { label: string; years?: string; title: string; kind?: 'solid' | 'outline'; role?: string[]; chip?: string; from?: number; to?: number }
 const { label, years, title, kind = 'solid', role, chip, from, to } = Astro.props;
 ---
-<section class="cs-ch" data-v={chip ?? label} data-from={from} data-to={to ?? from}>
-  <div class="cs-left"><span class:list={['cs-pill', kind === 'outline' && 'cs-pill--o']}>{label}</span>{years && <span class="cs-yrs">{years}</span>}</div>
+<section class="cs-ch" data-v={chip ?? label} data-y0={from} data-y1={to ?? from}>
+  <aside class="cs-left">
+    {role
+      ? <div class="cs-role"><span class="cs-tag">{label}</span><b>My role</b><ul>{role.map((r) => <li>{r}</li>)}</ul></div>
+      : <span class="cs-tag">{label}</span>}
+  </aside>
   <h2 class="cs-h">{title}</h2>
-  {role && <div class="cs-role"><b>My role</b><ul>{role.map((r) => <li>{r}</li>)}</ul></div>}
   <slot />
 </section>
