@@ -163,7 +163,7 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-end { text-align: center; padding: 160px var(--pad) 0; }
 .cs-end p:not(.cs-k) { color: var(--text-2); }
 .cs-bye { font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 14px; }
-.cs-end .cta { margin: 28px auto 0; display: inline-flex; }
+.cs-end .cta { margin: 28px auto 0; display: flex; width: 240px; max-width: 100%; }
 .cs-next { display: block; margin-top: 36px; font-size: 14px; color: var(--text-3); text-decoration: none; } .cs-next:hover { color: var(--text); }
 
 @media (max-width: 760px) {
