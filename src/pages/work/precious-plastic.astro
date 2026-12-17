@@ -82,8 +82,10 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     </div>
   </Chapter>
 
-  <Chapter label="Version 2" years="2015 – 16" from={2015} to={2016} title="My first job: a logo, designed in the open." chip="Version 2"
-    role={['Logo, designed with the community', 'Design and build of the first website']}>
+  <Chapter label="Version 2" from={2015} to={2016} title="My first job: a logo, designed in the open." chip="Version 2"
+    position="Design Lead"
+    resp={['Logo, designed with the community', 'Design and build of the first website']}
+    wins={['Logo chosen by community vote', '100M impressions in the first month']}>
     <p>I joined to help create Version 2. My first assignment was the logo, and we made it in the open with the community on the davehakkens.nl forum: inspiration first, then concepts, sketches and votes.</p>
     <div class="cs-box cs-step full" data-stepper="2200">
       <ol>{logo.map(([, l, d], i) => <li><button aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><i></i><span>{l}<small>{d}</small></span></button></li>)}</ol>
@@ -102,8 +104,10 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-stats full"><div class="y"><b data-to="100" data-suf="M">0</b><span>impressions in the first month</span></div><div><b>Mar 2016</b><span>Version 2 launch</span></div></div>
   </Chapter>
 
-  <Chapter label="Version 3" years="2017" from={2017} title="V2 proved the demand. V3 helped people create cool products." chip="Version 3"
-    role={['Vision and strategy', 'Project manager', 'Launch Patreon', 'Launch marketplace', 'Web design and dev']}>
+  <Chapter label="Version 3" from={2017} title="V2 proved the demand. V3 helped people create cool products." chip="Version 3"
+    position="Design Director"
+    resp={['Vision and strategy', 'Project manager', 'Web design and dev']}
+    wins={['Launched Patreon', 'Launched the marketplace', 'Container workspace, piloted in the Maldives']}>
     <p>V2 proved the demand for open-source recycling machines. V3 helped people create cool products with them. We assembled a team of 12 and ran for 10 months.</p>
     <div class="cs-box full" data-scrub={JSON.stringify(v3.map(([m, , c]) => [m, c]))}>
       <div class="cs-scrub__img">{v3.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
@@ -115,13 +119,13 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-pair full"><img src={P + '5e0febcd946b12b174aba65f_v3-team.jpg'} alt="Version 3 team" loading="lazy" /><img src={P + '5e0ffd1f946b12015cabff71_products.jpg'} alt="Version 3 products" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="Version 4" years="2018 – 20" from={2018} to={2019} title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
-    role={['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev']}>
+  <Chapter label="Version 4" from={2018} to={2020} title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
+    position="Design Director"
+    resp={['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev']}
+    wins={['€300,000 Famae award', 'Team of 4 → 40 in four weeks, 100+ over 15 months', 'Version 4 released, January 2020']}>
     <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We brought together a team of 100+ and spent 18 months on new machines, strategy, business model design and web.</p>
-    <div class="cs-pair full">
-      <img src={A + '5f96af4cec14e5ca5f9a2ec2_Won300000%20eiffel%20tower-p-1600.jpeg'} alt="Dave in Paris after winning the Famae award" loading="lazy" />
-      <div class="cs-stats"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>18 months</b><span>from Portugal to the upload button</span></div><div><b>4 → 40</b><span>people in four weeks</span></div></div>
-    </div>
+    <img class="cs-img full" style="aspect-ratio:3/2" src={A + '5f96af4cec14e5ca5f9a2ec2_Won300000%20eiffel%20tower-p-1600.jpeg'} alt="Dave in Paris after winning the Famae award" loading="lazy" />
+    <div class="cs-stats"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>18 months</b><span>from Portugal to the upload button</span></div><div><b>4 → 40</b><span>people in four weeks</span></div></div>
     <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="4,40,100">
       <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
       <div class="cs-dots">{Array.from({ length: 100 }, () => <i></i>)}</div>
@@ -129,9 +133,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
       <p class="cs-scrub__cap"></p>
     </div>
     <YouTube id="Os7dREQ00l4" title="Precious Plastic V4 promo" />
-  </Chapter>
-
-  <Chapter label="Version 4" years="January 2020" from={2020} title="Release: “A Big Bang for plastic recycling.”" chip="Version 4">
+    <h3 class="cs-h3">January 2020: “A Big Bang for plastic recycling.”</h3>
     <p>The Precious Plastic Universe: Pro machines, sheetpress, starter kits, business calculators and moulds. All open source. Your turn:</p>
     <div class="cs-box cs-up full">
       <button data-done="Version 4 is live"><i></i><span>Upload Version 4</span></button>
@@ -140,7 +142,10 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-pair full"><img src={A + '5f8f159a4e6c11c8c8d718b5_display%20of%20colorful%20plastic%20objects%20resembling%20a%20big%20bang.jpg'} alt="A Big Bang for plastic recycling" loading="lazy" /><img src={A + '5f8f173365b66b6cc6866b73_image10.jpeg'} alt="Starter kit boxes" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="Ecosystem" kind="outline" years="2020 – 23" from={2020} to={2022} title="V4 out in the wild." chip="Ecosystem">
+  <Chapter label="Ecosystem" kind="outline" from={2020} to={2022} title="V4 out in the wild." chip="Ecosystem"
+    position="Director"
+    resp={['Strategy and direction', 'Marketplace and Community Platform', 'Partnerships and Collabs', 'Public reporting']}
+    wins={['Collabs with UNHCR, Moët Hennessy, Parley, Grameen', 'Community Platform: ~10,000 users (2021)']}>
     <p>With V4 out in the wild we improved the marketplace, the Community Platform, and started Precious Plastic Collabs with global partners and brands.</p>
     <div class="cs-pair full">
       <figure><img src={A + '5f8eb2f90dba56509ed48382_bazar%20interface.jpg'} alt="Bazar interface" loading="lazy" /><figcaption><b>Marketplace</b>Where recyclers sell machines, moulds and products worldwide.</figcaption></figure>
@@ -158,7 +163,10 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
     <div class="cs-marquee full" aria-label="Partners"><div>{[...partners, ...partners].map((s) => <img src={s} alt="" loading="lazy" />)}</div></div>
   </Chapter>
 
-  <Chapter label="2023" kind="outline" years="Open Source Fund" from={2023} to={2024} title="Fundraising became our priority." chip="2023">
+  <Chapter label="2023 · Open Source Fund" kind="outline" from={2023} to={2024} title="Fundraising became our priority." chip="2023"
+    position="Director"
+    resp={['Fundraising', 'Open Source Fund', 'Team and operations']}
+    wins={['€470k raised in one shot', '€100k+ directed to the community']}>
     <p>Starting in 2023 we made fundraising our priority. In one shot we raised €470k and launched the Precious Plastic Open Source Fund, directing €100k+ to the community to build machines and techniques, open source.</p>
     <div class="cs-box full">
       <div class="cs-stats"><div><b>€470k</b><span>raised in one shot</span></div><div class="y"><b>€100k+</b><span>to the community, open source</span></div></div>
@@ -176,10 +184,10 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
 <style is:global>
   .cs-waf.dots i { border-radius: 50%; }
   .v2site { background: #b9d7e0; color: #4a5a62; }
-  .v2site__nav { display: flex; gap: 22px; align-items: center; padding: 18px 32px; font-size: 13px; }
+  .v2site__nav { display: flex; gap: 14px; align-items: center; padding: 14px 20px; font-size: 12px; white-space: nowrap; overflow: hidden; }
   .v2site__nav b { font-weight: 500; font-size: 12px; letter-spacing: .1em; margin-right: auto; }
   .v2site__nav em { font-style: normal; border: 1px solid #4a5a62; border-radius: 3px; padding: 2px 12px; }
-  .v2site__hero { padding: 12px 12% 36px; }
+  .v2site__hero { padding: 8px 10% 28px; }
   .v2site__hero .cs-clip__frame { border-radius: 2px; box-shadow: 0 20px 40px rgba(0,0,0,.15); }
   .v2site__bar { background: #ffd77d; color: #222; text-align: center; font-size: 13px; padding: 10px; }
   @media (max-width: 760px) { .v2site__nav span { display: none; } }

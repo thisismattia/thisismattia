@@ -8,7 +8,7 @@ const { c } = Astro.props as { c: Case };
 ---
 <CaseLayout title={c.title} metaTitle={`${c.title} — Mattia Bernini`} description={c.intro} intro={c.intro}
   tone={c.tone} video={c.video} poster={c.poster} next={next(c.slug)}>
-  <Chapter label="Overview" title="What I did" role={c.role}>
+  <Chapter label="Overview" title="What I did" position={c.position} resp={c.role} wins={[c.stats[0].join(" ")]}>
     <div class="cs-stats cs-stats--4">{c.stats.map(([v, l], i) => <div class={i === 0 ? 'y' : ''}><b>{v}</b><span>{l}</span></div>)}</div>
     <p><a class="cs-link" href={c.link[1]} target="_blank" rel="noopener">{c.link[0]} ↗</a></p>
     <p class="cs-k">Full story coming soon.</p>

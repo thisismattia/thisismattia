@@ -1,17 +1,25 @@
 ---
-// One chapter of a case study: left = my-role box (with a small chapter tag); right = title + text.
-// years is kept for reference only: the year rail (from/to) shows time.
-// Children with class "full" span the whole width (images, clips, interactive blocks).
-// from/to drive the year rail on the left (see CaseLayout).
-interface Props { label: string; years?: string; title: string; kind?: 'solid' | 'outline'; role?: string[]; chip?: string; from?: number; to?: number }
-const { label, years, title, kind = 'solid', role, chip, from, to } = Astro.props;
+// One chapter of a case study.
+// Left: a sticky box for the whole chapter (chapter tag, position held, responsibilities, achievements),
+//       or just the tag when there's no box. Right: title, text, media.
+// from/to (years) drive the year rail; the rail replaces dates in the copy.
+interface Props { label: string; title: string; kind?: 'solid' | 'outline'; position?: string; resp?: string[]; wins?: string[]; chip?: string; from?: number; to?: number }
+const { label, title, position, resp, wins, chip, from, to } = Astro.props;
+const box = position || resp || wins;
 ---
 <section class="cs-ch" data-v={chip ?? label} data-y0={from} data-y1={to ?? from}>
   <aside class="cs-left">
-    {role
-      ? <div class="cs-role"><span class="cs-tag">{label}</span><b>My role</b><ul>{role.map((r) => <li>{r}</li>)}</ul></div>
+    {box
+      ? <div class="cs-role">
+          <span class="cs-tag">{label}</span>
+          {position && <p class="cs-pos">{position}</p>}
+          {resp && <div class="cs-list"><b>Responsibilities</b><ul>{resp.map((r) => <li>{r}</li>)}</ul></div>}
+          {wins && <div class="cs-list cs-list--wins"><b>Achievements</b><ul>{wins.map((r) => <li>{r}</li>)}</ul></div>}
+        </div>
       : <span class="cs-tag">{label}</span>}
   </aside>
-  <h2 class="cs-h">{title}</h2>
-  <slot />
+  <div class="cs-main">
+    <h2 class="cs-h">{title}</h2>
+    <slot />
+  </div>
 </section>
