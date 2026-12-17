@@ -9,7 +9,7 @@ export const PP_THEN_NOW: Row[] = [
   { label: 'Plastic recycled a year', a: 0, b: 1.4, dec: 1, suf: 'M kg' },
   { label: 'Revenue for micro recyclers', a: 0, b: 3.7, dec: 1, pre: '$', suf: 'M' },
   { label: 'People employed', a: 0, b: 530 },
-  { label: 'Machines built', a: 3, b: 1175, note: '2024 side: built in 2023 alone' },
+  { label: 'Machines built', v: [3, 750, 7000], t: ['3', '~750', '~7,000'], src: ['3 V1 replicas', 'est.: a few thousand people recycling ÷ 5 per workspace × ~1.9 machines each', 'estimate, built in 2023 (whole community)'] },
 ];
 export const fmt = (r: Row, v: number, end = false) => `${v === 0 ? '' : r.pre ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: v === 0 ? 0 : r.dec ?? 0, maximumFractionDigits: r.dec ?? 0 })}${v === 0 ? '' : r.suf ?? ''}${end && r.plus ? '+' : ''}`;
 
@@ -25,5 +25,5 @@ export const PP_3: Row3[] = [
   { label: 'Organisations recycling', v: [3, 350, 1200], t: ['3', '350', '1,200+'], src: ['V1 replicated by 3 people (2014)', '350 registered workspaces (MIT Solve entry, early 2020)', 'registered on the community map'] },
   { label: 'Countries', v: [3, 102, 120], t: ['3', '102', '120+'], src: ['Mattia', '2020 Global Impact Survey', 'community map'] },
   { label: 'People employed', v: [0, 500, 3150], t: ['0', '500', '~3,150'], src: ['no workspaces yet', 'about one paid person per workspace', 'estimate, whole community (2023)'] },
-  { label: 'Machines built', v: [3, 650, 7000], t: ['3', '650+', '~7,000'], src: ['3 V1 replicas', 'in workspaces by 2019 (floor, from the 2020 survey)', 'estimate, built in 2023 (whole community)'] },
+  { label: 'Machines built', v: [3, 750, 7000], t: ['3', '~750', '~7,000'], src: ['3 V1 replicas', 'est.: a few thousand people recycling ÷ 5 per workspace × ~1.9 machines each', 'estimate, built in 2023 (whole community)'] },
 ];
