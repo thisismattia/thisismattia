@@ -9,7 +9,7 @@ export const PP_THEN_NOW: Row[] = [
   { label: 'Plastic recycled a year', a: 0, b: 1.4, dec: 1, suf: 'M kg' },
   { label: 'Revenue for micro recyclers', a: 0, b: 3.7, dec: 1, pre: '$', suf: 'M' },
   { label: 'People employed', a: 0, b: 530 },
-  { label: 'Machines built', v: [3, 750, 7000], t: ['3', '~750', '~7,000'], src: ['3 V1 replicas', 'est.: a few thousand people recycling ÷ 5 per workspace × ~1.9 machines each', 'estimate, built in 2023 (whole community)'] },
+  { label: 'Machines built', a: 3, b: 1175, note: '2024 side: built in 2023 alone' },
 ];
 export const fmt = (r: Row, v: number, end = false) => `${v === 0 ? '' : r.pre ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: v === 0 ? 0 : r.dec ?? 0, maximumFractionDigits: r.dec ?? 0 })}${v === 0 ? '' : r.suf ?? ''}${end && r.plus ? '+' : ''}`;
 
