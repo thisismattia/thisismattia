@@ -13,9 +13,9 @@ const box = position || resp || wins;
       ? <div class="cs-role">
           <span class="cs-tag">{label}</span>
           {position && <p class="cs-pos">{position}</p>}
-          {team && <p class="cs-team"><span>Team</span>{team}</p>}
+          {team && <div class="cs-list"><b>Team</b><ul><li>{team}</li></ul></div>}
           {resp && <div class="cs-list"><b>Responsibilities</b><ul>{resp.map((r) => <li>{r}</li>)}</ul></div>}
-          {wins && <div class="cs-list cs-list--wins"><b>Achievements</b><ul>{wins.map((r) => <li>{r}</li>)}</ul></div>}
+          {wins && <div class="cs-list"><b>Achievements</b><ul>{wins.map((r) => <li>{r}</li>)}</ul></div>}
         </div>
       : <span class="cs-tag">{label}</span>}
   </aside>
