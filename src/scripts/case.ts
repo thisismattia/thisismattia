@@ -53,6 +53,31 @@ export function initCase() {
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // then / now graph: 3-stop year switch with a draggable face; bars light up to the chosen year
+  $$('[data-tg]').forEach((g) => {
+    const btns = [...g.querySelectorAll<HTMLButtonElement>('.tg__switch button')];
+    const rail = g.querySelector<HTMLElement>('.tg__rail')!, knob = g.querySelector<HTMLElement>('.tg__knob')!;
+    const set = (k: number) => {
+      g.dataset.k = String(k); g.style.setProperty('--k', String(k)); g.classList.add('moved');
+      btns.forEach((b, i) => b.setAttribute('aria-checked', String(i === k)));
+      g.querySelectorAll<HTMLElement>('.tg__v span').forEach((s) => s.classList.toggle('on', s.dataset.i === String(k)));
+    };
+    g.dataset.k = '0';
+    btns.forEach((b, i) => b.addEventListener('click', () => set(i)));
+    g.addEventListener('keydown', (e) => { const k = +g.dataset.k!; if (e.key === 'ArrowRight' && k < 2) set(k + 1); if (e.key === 'ArrowLeft' && k > 0) set(k - 1); });
+    knob.addEventListener('pointerdown', (e) => {
+      knob.setPointerCapture(e.pointerId); g.classList.add('drag');
+      const r = rail.getBoundingClientRect();
+      const mv = (ev: PointerEvent) => { const f = Math.min(2, Math.max(0, ((ev.clientX - r.left) / r.width) * 2)); g.style.setProperty('--k', String(f)); };
+      const up = (ev: PointerEvent) => { g.classList.remove('drag'); knob.removeEventListener('pointermove', mv); knob.removeEventListener('pointerup', up);
+        set(Math.round(Math.min(2, Math.max(0, ((ev.clientX - r.left) / r.width) * 2)))); };
+      knob.addEventListener('pointermove', mv); knob.addEventListener('pointerup', up);
+    });
+    g.classList.remove('moved');
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { g.classList.add('hint'); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(g);
+  });
+
   // then / now face switch: same rows count from 2015 to 2024 and back
   $$('[data-tn]').forEach((w) => {
     const rows = JSON.parse(w.dataset.tn!) as { a: number; b: number; pre?: string; suf?: string; dec?: number }[];

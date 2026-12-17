@@ -1,7 +1,7 @@
 ---
 // Three patterns for the same then/now data: 'face' (toggle with Mattia's face), 'bars' (side by side, always visible), 'flip' (card).
-import { PP_THEN_NOW as rows, fmt } from '../../data/pp-impact';
-interface Props { variant: 'face' | 'bars' | 'flip' }
+import { PP_THEN_NOW as rows, fmt, PP_3, YEARS } from '../../data/pp-impact';
+interface Props { variant: 'face' | 'bars' | 'flip' | 'graph' }
 const { variant } = Astro.props;
 const zero = (r: (typeof rows)[number]) => fmt(r, r.a);
 const json = JSON.stringify(rows);
@@ -56,5 +56,26 @@ const json = JSON.stringify(rows);
         </span>
       </span>
     </button>
+  </div>
+)}
+
+{variant === 'graph' && (
+  <div class="tg" data-tg>
+    <div class="tg__switch" role="radiogroup" aria-label="Year">
+      <span class="tg__rail"><span class="tg__knob"><img class="tn-then" src="https://cdn.prod.website-files.com/5e004b03e5da773c54823bfb/5e1000b998f2dc3045d2445d_mattia-profile.jpg" alt="" /><img class="tn-now" src="/images/profile-p-500.webp" alt="" /></span></span>
+      {YEARS.map((y, i) => <button role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-i={i}><b>{y}</b><small>{['When I joined', 'Version 4', 'When I left'][i]}</small></button>)}
+    </div>
+    <p class="tn-face__hint">Click a year, or drag my face →</p>
+    <div class="tg__rows">
+      {PP_3.map((r) => { const sc = r.s ?? r.v; const max = Math.max(...sc.map((x) => x ?? 0)) || 1; return (
+        <div class="tg__row">
+          <span class="tg__l">{r.label}</span>
+          <span class="tg__chart" aria-hidden="true">
+            {sc.map((x, i) => <span class:list={['tg__bar', x === null && 'nd']} style={`--h:${x === null ? 100 : Math.max(x / max * 100, x === 0 ? 0 : 3)}%`} data-i={i} title={`${YEARS[i]}: ${r.t[i]} · ${r.src[i]}`}></span>)}
+          </span>
+          <b class="tg__v">{r.t.map((t, i) => <span data-i={i} class:list={[i === 0 && 'on']}>{t}</span>)}</b>
+        </div>); })}
+    </div>
+    <p class="tg__note">2019 figures from the 2020 Global Impact Survey (1,083 people, 102 countries), which covers Precious Plastic up to 2019. “—” means no published figure.</p>
   </div>
 )}
