@@ -53,6 +53,26 @@ export function initCase() {
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // then / now face switch: same rows count from 2015 to 2024 and back
+  $$('[data-tn]').forEach((w) => {
+    const rows = JSON.parse(w.dataset.tn!) as { a: number; b: number; pre?: string; suf?: string; dec?: number }[];
+    const els = [...w.querySelectorAll<HTMLElement>('[data-n]')];
+    const sw = w.querySelector<HTMLButtonElement>('.tn-switch')!;
+    const f = (r: (typeof rows)[number] & { plus?: boolean }, v: number, end: boolean) => `${v === 0 ? '' : r.pre ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: v === 0 ? 0 : r.dec ?? 0, maximumFractionDigits: r.dec ?? 0 })}${v === 0 ? '' : r.suf ?? ''}${end && r.plus ? '+' : ''}`;
+    let on = false, raf = 0;
+    const go = () => {
+      on = !on; w.classList.toggle('on', on); sw.setAttribute('aria-checked', String(on)); cancelAnimationFrame(raf);
+      const t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1100;
+      const step = (t: number) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        els.forEach((el, i) => { const r = rows[i], from = on ? r.a : r.b, to = on ? r.b : r.a; el.textContent = f(r, k === 1 ? to : from + (to - from) * e, k === 1 && on); });
+        if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    };
+    sw.addEventListener('click', go);
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { w.classList.add('hint'); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(w);
+  });
+
   // then / now flip card: click the card or a tab; a small peek on first view invites the click
   $$('[data-flip]').forEach((f) => {
     const tabs = [...f.querySelectorAll<HTMLButtonElement>('[data-side]')];

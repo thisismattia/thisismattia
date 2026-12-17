@@ -1,0 +1,60 @@
+---
+// Three patterns for the same then/now data: 'face' (toggle with Mattia's face), 'bars' (side by side, always visible), 'flip' (card).
+import { PP_THEN_NOW as rows, fmt } from '../../data/pp-impact';
+interface Props { variant: 'face' | 'bars' | 'flip' }
+const { variant } = Astro.props;
+const zero = (r: (typeof rows)[number]) => fmt(r, r.a);
+const json = JSON.stringify(rows);
+---
+{variant === 'face' && (
+  <div class="tn-face" data-tn={json}>
+    <div class="tn-face__head">
+      <span class="tn-face__lbl" data-l="0">2015<br /><small>When I joined</small></span>
+      <button class="tn-switch" type="button" role="switch" aria-checked="false" aria-label="Show the change I helped bring">
+        <span class="tn-switch__track"><span class="tn-switch__knob"><img class="tn-then" src="https://cdn.prod.website-files.com/5e004b03e5da773c54823bfb/5e1000b998f2dc3045d2445d_mattia-profile.jpg" alt="" /><img class="tn-now" src="/images/profile-p-500.webp" alt="" /></span></span>
+      </button>
+      <span class="tn-face__lbl" data-l="1">2024<br /><small>When I left</small></span>
+    </div>
+    <p class="tn-face__hint">Flip the switch to see the change →</p>
+    <div class="tn-rows">
+      {rows.map((r) => <div class="tn-row"><span>{r.label}</span><b data-n>{zero(r)}</b></div>)}
+    </div>
+  </div>
+)}
+{variant === 'bars' && (
+  <div class="tn-bars">
+    <div class="tn-bars__h"><span></span><span>2015 · joined</span><span></span><span>2024 · left</span></div>
+    {rows.map((r) => (
+      <div class="tn-bars__r">
+        <span class="tn-bars__l">{r.label}</span>
+        <span class="tn-bars__a">{zero(r)}</span>
+        <span class="tn-bars__ar">→</span>
+        <span class="tn-bars__b">{fmt(r, r.b, true)}</span>
+      </div>
+    ))}
+  </div>
+)}
+{variant === 'flip' && (
+  <div class="cs-flip" data-flip>
+    <div class="cs-flip__tabs" role="tablist" aria-label="Precious Plastic, then and now">
+      <button role="tab" aria-selected="true" data-side="0">2015 · When I joined</button>
+      <button role="tab" aria-selected="false" data-side="1">2024 · When I left</button>
+    </div>
+    <button class="cs-flip__card" type="button" aria-label="Flip to see the change">
+      <span class="cs-flip__inner">
+        <span class="cs-flip__face cs-flip__front">
+          <span class="cs-flip__k">Precious Plastic · 2015</span>
+          <span class="cs-flip__h">Joined as the first designer</span>
+          <span class="cs-flip__rows">{rows.map((r) => <span><i>{r.label}</i><b class="n">{zero(r)}</b></span>)}</span>
+          <span class="cs-flip__cta">See the change <em>→</em></span>
+        </span>
+        <span class="cs-flip__face cs-flip__back">
+          <span class="cs-flip__k">Precious Plastic · 2024</span>
+          <span class="cs-flip__h">Left as Director</span>
+          <span class="cs-flip__rows">{rows.map((r) => <span><i>{r.label}</i><b class="n">{fmt(r, r.b, true)}</b></span>)}</span>
+          <span class="cs-flip__cta">← Back to 2015</span>
+        </span>
+      </span>
+    </button>
+  </div>
+)}
