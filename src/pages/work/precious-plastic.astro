@@ -105,20 +105,20 @@ I joined as the first designer and left as Director, helping turn an idea into a
     </div>
   </Chapter>
 
-  <Chapter label="Version 3" from={2017} title="V2 proved the demand. V3 helped people create cool products." chip="Version 3"
+  <Chapter label="Version 3" from={2017} title="Version 2 proved the demand. The new version helped people create cool products with the machines." chip="Version 3"
     position="Design Director" team="12 people"
     resp={['Vision and strategy', 'Project manager', 'Web design and dev']}
     wins={['Launched Patreon', 'Launched the marketplace', 'Container workspace, piloted in the Maldives']}>
-    <p>V2 proved the demand for open-source recycling machines. V3 helped people create cool products with them. We assembled a team of 12 and ran for 10 months.</p>
-    <img class="cs-img full" src="/images/pp/v3-container.jpg" alt="The V3 container workspace in a Dutch field, team raising the Precious Plastic flag" loading="lazy" />
-    <div class="cs-box full" data-scrub={JSON.stringify(v3.map(([m, , c]) => [m, c]))}>
-      <div class="cs-scrub__img">{v3.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-      <div class="cs-scrub__row"><input type="range" min="0" max={v3.length - 1} step="1" value="0" aria-label="Months of Version 3" /><b></b></div>
-      <p class="cs-scrub__cap"></p>
-    </div>
-    <p>After the launch the container shipped to the Maldives with Parley, to recycle ocean plastic locally.</p>
+    <p>After observing V2 for a few months it became clear that people could build our recycling machines. However, they struggled to create anything of value with them. We then set out to investigate what the machines could do.</p>
+    <h3 class="cs-h3">But first, the banana campaign.</h3>
+    <p>To fund the new version, Dave Hakkens and I crafted a campaign to crowdfund it. We raised €20k, about 200 people applied, and we invited 8 product designers to come and help us max out the machines’ potential to make products.</p>
+    <img class="cs-img full" src={P + '5e0fedfe6a42a465fc500c66_banan-campaign.jpg'} alt="The banana campaign, February 2017" loading="lazy" />
     <YouTube id="2KlW_WmV3Bw" title="Precious Plastic V3 promo" />
+    <p>We launched Version 3 with a workspace in a container and cool new products to be made. All free and open source.</p>
+    <p>Throughout the development the team created beams, lamps, vases, phone cases and a series of crafted objects, from a horn to a diamond and a hand-carved chair. While developing, we thought it’d be useful to make a recycling workspace in a container for areas with limited accessibility. That became the launch campaign.</p>
+    <img class="cs-img full" src="/images/pp/v3-container.jpg" alt="The V3 container workspace in a Dutch field, team raising the Precious Plastic flag" loading="lazy" />
     <div class="cs-pair full"><img src={P + '5e0febcd946b12b174aba65f_v3-team.jpg'} alt="Version 3 team" loading="lazy" /><img src={P + '5e0ffd1f946b12015cabff71_products.jpg'} alt="Version 3 products" loading="lazy" /></div>
+    <p>After the launch the container shipped to the Maldives with Parley, to recycle ocean plastic locally.</p>
   </Chapter>
 
   <Chapter label="Version 4" from={2018} to={2020} title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
