@@ -53,6 +53,16 @@ export function initCase() {
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // galleries: main image + clickable step thumbnails
+  $$('[data-gal]').forEach((g) => {
+    const imgs = [...g.querySelectorAll<HTMLImageElement>('.cs-gal__main img')]; const btns = [...g.querySelectorAll<HTMLButtonElement>('.cs-gal__row button')];
+    const cap = g.querySelector<HTMLElement>('[data-gal-cap]');
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      imgs.forEach((m, j) => m.classList.toggle('on', j === i)); btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+      if (cap) cap.textContent = b.dataset.cap || '';
+    }));
+  });
+
   // looping muted clips: no captions, no YouTube chrome
   $$('[data-clip]').forEach((el) => onView(el.closest('.cs-clip') || el, async () => {
     await ytApi(); const s0 = +el.dataset.s!, e0 = +el.dataset.e!; const box = el.closest('.cs-clip'); let rt = 0 as any;
