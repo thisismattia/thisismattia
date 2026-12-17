@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 const INTRO: Record<string, string> = {
   'Precious Plastic': 'Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team.',
 };
-const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic' };
+const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic', 'Pure Melt': '/work/pure-melt', 'Genki Greens': '/work/genki-greens', Maggese: '/work/maggese' };
 const TONES: Record<string, string> = {
   'Precious Plastic': '#faec7f',
   'Pure Melt': '#583522',
@@ -72,7 +72,7 @@ export function initTakeover() {
     const rows = (RECAP[title] || []).map(([k, v]) => k === 'Link'
       ? `<dt>${k}</dt><dd><a class="take-link" href="https://${v}" target="_blank" rel="noopener"><span>${v}</span>${linkIcon}</a></dd>`
       : `<dt>${k}</dt><dd>${v}</dd>`).join('');
-    const results = Array.from(card.querySelectorAll('.impact > span')).map((sp) => { const b = sp.querySelector('b'); const k = sp.firstChild?.textContent || ''; return `<dt>${k}</dt><dd>${b?.textContent || ''}</dd>`; }).join('');
+    const results = Array.from(card.querySelectorAll('.impact > span')).map((sp) => { const b = sp.querySelector('b'); const k = sp.firstChild?.textContent || ''; return `<dt>${k}</dt><dd>${(b?.textContent || '').replace(/(up|down)\s*/i, ' ').replace(/\s+/g, ' ').trim()}</dd>`; }).join('');
     rest.innerHTML = `<div class="take-rest__in"><p class="take-k">Project</p><dl>${rows}</dl>${results ? `<p class="take-k">Results</p><dl>${results}</dl>` : ''}</div>`;
     document.body.appendChild(rest);
 
@@ -120,7 +120,14 @@ export function initTakeover() {
       }, undefined, D + 0.1);
     }
 
-    const close = () => {
+    // the case has its own URL: show it in the address bar while open; Back closes it
+    if (STORY[title]) history.pushState({ take: STORY[title] }, '', STORY[title]);
+    const onPop = () => { if (!history.state?.take) close(true); };
+    addEventListener('popstate', onPop);
+
+    const close = (fromPop = false) => {
+      removeEventListener('popstate', onPop);
+      if (!fromPop && history.state?.take) history.back();
       removeEventListener('keydown', onKey); removeEventListener('message', onMsg);
       if (frame) { frame.remove(); frame = null; }
       tl.timeScale(1.4).reverse();
@@ -128,7 +135,7 @@ export function initTakeover() {
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     const onMsg = (e: MessageEvent) => { if (e.origin === location.origin && e.data === 'take:close') close(); };
-    pill.addEventListener('click', close);
+    pill.addEventListener('click', () => close());
     addEventListener('keydown', onKey);
     addEventListener('message', onMsg);
   }

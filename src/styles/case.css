@@ -169,3 +169,5 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
   .cs-pair, .cs-bento, .cs-step { grid-template-columns: 1fr; } .cs-cards { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-rv { opacity: 1; translate: none; transition: none; } .cs-marquee > div { animation: none; } }
+
+.cs-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); } .cs-link:hover { text-decoration-color: var(--y); }

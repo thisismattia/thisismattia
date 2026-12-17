@@ -3,6 +3,7 @@ import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Clip from '../../components/case/Clip.astro';
 import YouTube from '../../components/case/YouTube.astro';
+import { next } from '../../data/cases';
 // Precious Plastic case study, built on the shared case template (components/case).
 // Most photos are hotlinked from One Army / Precious Plastic's CDN: self-host before going live.
 const A = 'https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/';
@@ -42,7 +43,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
   description="Nine years at Precious Plastic: from designing the logo in the open to Director of an open-source recycling movement."
   intro="Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team."
   years={[2015, 2024]}
-  tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={['Pure Melt', '/']}>
+  tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={next('precious-plastic')}>
 
   <Chapter label="Impact" kind="outline" title="From the first logo to a movement in 120 countries." chip="Impact">
     <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to the Open Source Fund, 2015 – 2024. Where the community is today, from the Precious Plastic map, and what it reported in 2023:</p>
