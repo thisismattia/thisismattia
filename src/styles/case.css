@@ -334,3 +334,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 @media (prefers-reduced-motion: reduce) { .tg__knob, .tg__fill { transition: none; } .tg.hint .tg__knob { animation: none; } }
 .cs-head__card { margin-top: 36px; display: grid; gap: 12px; }
 .cs-head__card > .cs-k { margin: 0; }
+.cs-hint { color: var(--y); }

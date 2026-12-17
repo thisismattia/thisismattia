@@ -47,7 +47,7 @@ const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b44190
 I joined as the first designer and left as Director, helping turn an idea into a new recycling economy."
   years={[2015, 2024]}
   tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={next('precious-plastic')}>
-  <div slot="head" class="cs-head__card"><p class="cs-k">Precious Plastic growth over 9 years</p><ThenNow variant="graph" /></div>
+  <div slot="head" class="cs-head__card"><p class="cs-k">Precious Plastic growth over 9 years <span class="cs-hint">(scroll my face)</span></p><ThenNow variant="graph" /></div>
 
   <Chapter label="Impact" kind="outline" title="From the first logo to a movement in 120 countries." chip="Impact">
     <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to 4, 2015 – 2024.</p>
@@ -98,6 +98,7 @@ I joined as the first designer and left as Director, helping turn an idea into a
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>preciousplastic.com/en</span></div>
       <div class="v2site">
         <div class="v2site__nav"><b>PRECIOUS PLASTIC</b><span>Home</span><span>The plan</span><span>Machines</span><span>Creations</span><span>News</span><em>Start</em></div>
+        <div class="v2site__head"><h4>Machines to recycle plastic, free for everyone.</h4><p>Download the blueprints, build the machines, start recycling.</p></div>
         <div class="v2site__hero"><Clip id={PROMO} start={30} end={58} poster="/images/pp/v2-machines.jpg" alt="Precious Plastic V2 promo" /></div>
         <div class="v2site__bar">Want to help us? <u>SPREAD</u> the project and let the magic happen.</div>
       </div>
@@ -184,12 +185,15 @@ I joined as the first designer and left as Director, helping turn an idea into a
 
 <style is:global>
   .cs-waf.dots i { border-radius: 50%; }
-  .v2site { background: #b9d7e0; color: #4a5a62; }
+  .v2site { background: #141a1d; color: #b9c7cd; }
+  .v2site__head { text-align: center; padding: 18px 12% 4px; }
+  .v2site__head h4 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; color: #e8eef0; }
+  .v2site__head p { margin: 6px 0 0; font-size: 13px; color: #8fa0a7; }
   .v2site__nav { display: flex; gap: 14px; align-items: center; padding: 14px 20px; font-size: 12px; white-space: nowrap; overflow: hidden; }
   .v2site__nav b { font-weight: 500; font-size: 12px; letter-spacing: .1em; margin-right: auto; }
-  .v2site__nav em { font-style: normal; border: 1px solid #4a5a62; border-radius: 3px; padding: 2px 12px; }
-  .v2site__hero { padding: 8px 10% 28px; }
-  .v2site__hero .cs-clip__frame { border-radius: 2px; box-shadow: 0 20px 40px rgba(0,0,0,.15); }
+  .v2site__nav em { font-style: normal; border: 1px solid #8fa0a7; border-radius: 3px; padding: 2px 12px; }
+  .v2site__hero { padding: 14px 22% 28px; }
+  .v2site__hero .cs-clip__frame { border-radius: 2px; box-shadow: 0 20px 40px rgba(0,0,0,.45); }
   .v2site__bar { background: #ffd77d; color: #222; text-align: center; font-size: 13px; padding: 10px; }
   @media (max-width: 760px) { .v2site__nav span { display: none; } }
 </style>
