@@ -332,3 +332,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 @keyframes tg-peek { 0%,100% { transform: none } 45% { transform: translateY(14px) } }
 @media (max-width: 600px) { .tg { grid-template-columns: 1fr; padding: 16px; } .tg__years { flex-direction: row; padding: 64px 0 0; } .tg__rail { display: none; } .tg__row { grid-template-columns: minmax(0,1fr) 60px 88px; gap: 10px; } .tg__v { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .tg__knob, .tg__fill { transition: none; } .tg.hint .tg__knob { animation: none; } }
+.cs-head__card { margin-top: 28px; }

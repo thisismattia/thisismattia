@@ -19,7 +19,7 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next, 
       <div class="cs-prog"><i id="prog"></i></div>
     </header>
     <figure class="cs-hero"><video src={video} poster={poster} muted loop playsinline autoplay></video></figure>
-    <div class="cs-head"><h1 class="cs-title">{logo && <img class="cs-logo" src={logo} alt="" />}{title}</h1><p class="cs-intro">{intro}</p></div>
+    <div class="cs-head"><h1 class="cs-title">{logo && <img class="cs-logo" src={logo} alt="" />}{title}</h1><p class="cs-intro">{intro}</p><slot name="head" /></div>
     {years && <nav class="cs-rail" aria-label="Timeline">{Array.from({ length: years[1] - years[0] + 1 }, (_, i) => <span data-y={years[0] + i}>{years[0] + i}</span>)}</nav>}
     <slot />
     <footer class="cs-end">
