@@ -173,3 +173,16 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 @media (prefers-reduced-motion: reduce) { .cs-rv { opacity: 1; translate: none; transition: none; } .cs-marquee > div { animation: none; } }
 
 .cs-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); } .cs-link:hover { text-decoration-color: var(--y); }
+
+/* Bento grid: 1 big tile + 4, captions as chips */
+.cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-auto-rows: clamp(120px, 13vw, 180px); gap: 10px;
+  grid-template-areas: "a a" "a a" "b c" "d e"; }
+.cs-grid figure { position: relative; margin: 0; border-radius: 6px; overflow: hidden; background: #151515; border: 1px solid #2a2a2a; }
+.cs-grid .g-a { grid-area: a } .cs-grid .g-b { grid-area: b } .cs-grid .g-c { grid-area: c } .cs-grid .g-d { grid-area: d } .cs-grid .g-e { grid-area: e }
+.cs-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.cs-grid figure:hover img { transform: scale(1.04); }
+.cs-grid .cs-clip, .cs-grid .cs-clip__frame { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.cs-grid figcaption { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 20px);
+  padding: 6px 10px 6px 6px; background: rgba(17,17,17,.88); backdrop-filter: blur(6px); border-radius: 4px; font-size: 12px; line-height: 15px; color: var(--text); }
+.cs-grid figcaption i { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: var(--y); color: #111; font-style: normal; font-size: 11px; font-weight: 600; }
+@media (max-width: 760px) { .cs-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 120px; grid-template-areas: "a a" "a a" "b c" "d d" "e e"; } }
