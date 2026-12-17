@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 // Motion follows the rest of the site: expo.inOut for column moves (like the opening accordion),
 // short stepped beats for UI chrome (like the form opening).
 const INTRO: Record<string, string> = {
-  'Precious Plastic': 'Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team.',
+  'Precious Plastic': 'Nine years building an open-source recycling movement worldwide.\nI joined as the first designer and left as Director, helping turn an idea into a new recycling economy.',
 };
 const LOGO: Record<string, string> = { 'Precious Plastic': '/images/pp/logo-final.svg' };
 const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic', 'Pure Melt': '/work/pure-melt', 'Genki Greens': '/work/genki-greens', Maggese: '/work/maggese' };
