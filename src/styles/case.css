@@ -32,7 +32,7 @@ html:not(.embed) .cs-hero { max-width: 1100px; margin: 0 auto; }
 .cs-main > .full { margin-top: 8px; }
 .cs-main > .full + p, .cs-main > .full + .cs-k, .cs-main > .full + .cs-h3 { margin-top: 8px; }
 .cs-h { font-weight: 500; font-size: 30px; line-height: 36px; color: var(--text); text-wrap: balance; margin: 0; }
-.cs-h3 { font-weight: 500; font-size: 22px; line-height: 28px; color: var(--text); margin-top: 40px !important; }
+.cs-h3 { font-weight: 500; font-size: 30px; line-height: 36px; text-wrap: balance; color: var(--text); margin-top: 40px !important; }
 .cs-tag { display: block; font-size: 12px; line-height: 16px; color: var(--y); letter-spacing: .02em; }
 .cs-left > .cs-tag { padding-top: 10px; }
 .cs-role { background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; padding: 16px 16px 18px; font-size: 13px; line-height: 19px; display: grid; gap: 14px; }
