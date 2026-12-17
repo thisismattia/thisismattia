@@ -18,12 +18,12 @@ export const fmt = (r: Row, v: number, end = false) => `${v === 0 ? '' : r.pre ?
 export type Row3 = { label: string; v: (number | null)[]; t: string[]; s?: (number | null)[]; src: string[] };
 export const YEARS = ['2015', '2019', '2024'];
 export const PP_3: Row3[] = [
-  { label: 'Organisations recycling', v: [3, 350, 1200], t: ['3', '350', '1,200+'], src: ['V1 replicated by 3 people (2014)', '350 registered workspaces (MIT Solve entry, early 2020)', 'registered on the community map'] },
-  { label: 'Countries', v: [3, 102, 120], t: ['3', '102', '120+'], src: ['Mattia', '2020 Global Impact Survey', 'community map'] },
   { label: 'Team', v: [3, 112, 8], t: ['3', '112', '8'], src: ['V2 in-house team', 'people on Version 4', 'core team when I left'] },
   { label: 'Raised', v: [10, 300, 470], t: ['€10k', '€300k', '€470k'], src: ['award that funded V2', 'Famae award (May 2018)', 'raised in 2023'] },
   { label: 'Plastic recycled a year', v: [0.00005, 0.54, 8.4], t: ['50 kg', '540k kg', '~8.4M kg'], src: ['first experiments', '2020 Global Impact Survey', 'estimate, whole community (2023)'] },
   { label: 'Ecosystem revenue', v: [0, 2, 22], s: [0, 2, 20.2], t: ['0', '€2M', '~$22M'], src: ['no workspaces yet', '2020 Global Impact Survey, per year', 'estimate, whole community (2023)'] },
+  { label: 'Organisations recycling', v: [3, 350, 1200], t: ['3', '350', '1,200+'], src: ['V1 replicated by 3 people (2014)', '350 registered workspaces (MIT Solve entry, early 2020)', 'registered on the community map'] },
+  { label: 'Countries', v: [3, 102, 120], t: ['3', '102', '120+'], src: ['Mattia', '2020 Global Impact Survey', 'community map'] },
   { label: 'People employed', v: [0, 500, 3150], t: ['0', '500', '~3,150'], src: ['no workspaces yet', 'about one paid person per workspace', 'estimate, whole community (2023)'] },
   { label: 'Machines built', v: [3, 650, 7000], t: ['3', '650+', '~7,000/yr'], src: ['3 V1 replicas', 'in workspaces by 2019 (floor, from the 2020 survey)', 'estimate, built in 2023 alone'] },
 ];
