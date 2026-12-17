@@ -6,7 +6,7 @@ export const PP_THEN_NOW: Row[] = [
   { label: 'Countries', a: 1, b: 120, plus: true },
   { label: 'Team building it', a: 3, b: 112, note: '3 in-house on V2 → 112 people on V4' },
   { label: 'Biggest raise', a: 10, b: 470, pre: '€', suf: 'k' },
-  { label: 'Plastic recycled a year', a: 0, b: 1.4, dec: 1, suf: 'M kg' },
+  { label: 'Plastic recycled, total', v: [0.00005, 1, 16.8], t: ['50 kg', '~1M kg', '~17M kg'], src: ['first experiments', 'est. total 2016–2019: slow growth to 540k kg a year (2020 survey)', 'est. total to 2023: yearly volume roughly doubling after V4, to ~8.4M kg in 2023'] },
   { label: 'Revenue for micro recyclers', a: 0, b: 3.7, dec: 1, pre: '$', suf: 'M' },
   { label: 'People employed', a: 0, b: 530 },
   { label: 'Machines built', a: 3, b: 1175, note: '2024 side: built in 2023 alone' },
