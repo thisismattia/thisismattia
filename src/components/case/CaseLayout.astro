@@ -3,8 +3,8 @@ import Redesign from '../../layouts/Redesign.astro';
 import '../../styles/case.css';
 // Shared shell for case studies. The top (tone hero + title) mirrors the column takeover on the
 // homepage exactly, so the embedded page can replace the animated panel without a visible jump.
-interface Props { years?: [number, number]; title: string; metaTitle: string; description: string; intro: string; tone: string; video: string; poster: string; next?: [string, string] }
-const { years, title, metaTitle, description, intro, tone, video, poster, next } = Astro.props;
+interface Props { years?: [number, number]; title: string; metaTitle: string; description: string; intro: string; tone: string; video: string; poster: string; next?: [string, string]; logo?: string }
+const { years, title, metaTitle, description, intro, tone, video, poster, next, logo } = Astro.props;
 ---
 <Redesign title={metaTitle} description={description} noindex>
   <script is:inline>
@@ -19,7 +19,7 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next }
       <div class="cs-prog"><i id="prog"></i></div>
     </header>
     <figure class="cs-hero"><video src={video} poster={poster} muted loop playsinline autoplay></video></figure>
-    <div class="cs-head"><h1 class="cs-title">{title}</h1><p class="cs-intro">{intro}</p></div>
+    <div class="cs-head"><h1 class="cs-title">{logo && <img class="cs-logo" src={logo} alt="" />}{title}</h1><p class="cs-intro">{intro}</p></div>
     {years && <nav class="cs-rail" aria-label="Timeline">{Array.from({ length: years[1] - years[0] + 1 }, (_, i) => <span data-y={years[0] + i}>{years[0] + i}</span>)}</nav>}
     <slot />
     <footer class="cs-end">

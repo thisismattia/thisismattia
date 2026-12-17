@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
 const INTRO: Record<string, string> = {
   'Precious Plastic': 'Nine years building an open-source global recycling movement. I joined as the first designer and left as Director - running strategy, design and the team.',
 };
+const LOGO: Record<string, string> = { 'Precious Plastic': '/images/pp/logo-final.svg' };
 const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic', 'Pure Melt': '/work/pure-melt', 'Genki Greens': '/work/genki-greens', Maggese: '/work/maggese' };
 const TONES: Record<string, string> = {
   'Precious Plastic': '#faec7f',
@@ -54,7 +55,7 @@ export function initTakeover() {
     panel.innerHTML = `
       <div class="take-hero" style="background:${tone}"><div class="take-media"></div></div>
       <div class="take-body">
-        <h2 class="take-title">${title}</h2>
+        <h2 class="take-title">${LOGO[title] ? `<img class="take-logo" src="${LOGO[title]}" alt="">` : ''}${title}</h2>
         <p class="take-desc"></p>
         ${STORY[title] ? '' : '<div class="take-grid"><div></div><div></div><div></div><div></div></div>'}
       </div>
