@@ -17,9 +17,6 @@
     "gsap": "^3.15.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "purgecss": "^9.1.0",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.165.0"
+    "typescript": "^6.0.3"
   }
 }
