@@ -8,7 +8,10 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next, 
 ---
 <Redesign title={metaTitle} description={description} noindex>
   <script is:inline>
-    (function () { var q = new URLSearchParams(location.search), d = document.documentElement; d.classList.add('case'); if (q.has('embed')) d.classList.add('embed');
+    (function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+      // opened directly on desktop: show it as the homepage takeover, so the sidebar and columns are there
+      if (!q.has('embed') && !q.has('solo') && window.top === window && innerWidth > 760) { d.style.visibility = 'hidden'; location.replace('/?open=' + encodeURIComponent(location.pathname.replace(/\/$/, ''))); return; }
+      d.classList.add('case'); if (q.has('embed')) d.classList.add('embed');
       var W = d.clientWidth, H = innerHeight, hh = Math.round(H * 0.68), r = +(q.get('r') || 0.75), mw = Math.min(W * 0.62, hh * 1.2);
       d.style.setProperty('--hh', hh + 'px'); d.style.setProperty('--mw', mw + 'px'); d.style.setProperty('--mh', mw * r + 'px'); })();
   </script>

@@ -37,7 +37,15 @@ export function initTakeover() {
     });
   });
 
-  function open(card: HTMLAnchorElement) {
+  // a case URL loaded directly lands here as /?open=/work/<slug>: open that case at once
+  const want = new URLSearchParams(location.search).get('open');
+  if (want) {
+    history.replaceState(null, '', '/');
+    const card = [...document.querySelectorAll<HTMLAnchorElement>('a.card.is-work')].find((c) => STORY[c.querySelector('.card-title')?.textContent?.trim() || ''] === want);
+    if (card) open(card, true);
+  }
+
+  function open(card: HTMLAnchorElement, fast = false) {
     if (document.querySelector('.take')) return;
     const cols0 = Array.from(scroller.querySelectorAll<HTMLElement>(':scope > section.col'));
     const r = card.getBoundingClientRect();
@@ -97,6 +105,7 @@ export function initTakeover() {
 
     const D = 0.9, E = 'expo.inOut';
     const tl = gsap.timeline({ defaults: { duration: D, ease: E } });
+    if (fast) tl.timeScale(8);
     tl.to(cols, { x: innerWidth, stagger: { each: 0.05, from: 'end' } }, 0)
       .to(panel, { left, top: 0, width: W, height: H }, 0)
       .to(rest, { x: 0, duration: 0.7, ease: 'expo.out' }, D - 0.1)
@@ -131,7 +140,7 @@ export function initTakeover() {
       if (!fromPop && history.state?.take) history.back();
       removeEventListener('keydown', onKey); removeEventListener('message', onMsg);
       if (frame) { frame.remove(); frame = null; }
-      tl.timeScale(1.4).reverse();
+      tl.timeScale(fast ? 1.4 : 1.4).reverse();
       tl.eventCallback('onReverseComplete', () => { panel.remove(); rest.remove(); gsap.set(cols, { clearProps: 'transform' }); });
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
