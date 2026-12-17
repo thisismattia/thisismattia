@@ -147,16 +147,25 @@ export function initCase() {
     onView(st, () => { const tick = () => { if (touched) return; if (cur >= btns.length - 1) { btns[cur].classList.add('done'); return; } go(cur + 1); setTimeout(tick, wait); }; setTimeout(tick, wait + 800); }, 0.5);
   });
 
-  // scrubbers: range input over slides; optional dots (data-dots="4,40,100")
+  // scrubbers: range input over slides; optional dots (data-dots="3,40,112") fill one by one, autoplay once in view
   $$('[data-scrub]').forEach((b) => {
     const imgs = $$('.cs-scrub__img img', b); const r = $('input', b) as HTMLInputElement;
     const labels = JSON.parse(b.dataset.scrub!) as [string, string][]; const dots = $$('.cs-dots i', b);
-    const counts = (b.dataset.dots || '').split(',').filter(Boolean).map(Number); let prev = 0;
-    const set = (i: number) => {
-      imgs.forEach((m, k) => m.classList.toggle('on', k === i)); $('.cs-scrub__row b', b).textContent = labels[i][0]; $('.cs-scrub__cap', b).textContent = labels[i][1];
-      if (counts.length) { const n = counts[i]; dots.forEach((d, k) => setTimeout(() => d.classList.toggle('on', k < n), Math.abs(k - prev) * 8)); prev = n; }
+    const counts = (b.dataset.dots || '').split(',').filter(Boolean).map(Number); let prev = 0; let timers: number[] = []; let touched = false;
+    const fill = (n: number) => {
+      timers.forEach(clearTimeout); timers = [];
+      const up = n >= prev; const from = up ? prev : n; const to = up ? n : prev; const step = Math.max(6, Math.min(40, 900 / Math.max(1, to - from)));
+      for (let k = from; k < to; k++) { const d = dots[k]; const order = up ? k - from : to - 1 - k; timers.push(window.setTimeout(() => d.classList.toggle('on', up), order * step)); }
+      dots.forEach((d, k) => { if (k < from) d.classList.add('on'); if (k >= to) d.classList.remove('on'); });
+      prev = n;
     };
-    r.addEventListener('input', () => set(+r.value)); set(0);
+    const set = (i: number) => {
+      r.value = String(i);
+      imgs.forEach((m, k) => m.classList.toggle('on', k === i)); $('.cs-scrub__row b', b).textContent = labels[i][0]; $('.cs-scrub__cap', b).textContent = labels[i][1];
+      if (counts.length) fill(counts[i]);
+    };
+    r.addEventListener('input', () => { touched = true; set(+r.value); }); set(0);
+    if (counts.length) onView(b, () => { let i = 0; const tick = () => { if (touched || i >= imgs.length - 1) return; set(++i); setTimeout(tick, 2600); }; setTimeout(tick, 1400); }, 0.5);
   });
 
   // numbers count up

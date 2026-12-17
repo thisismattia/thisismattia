@@ -24,7 +24,7 @@ const v3: [string, string, string][] = [
   ['Oct 2017', P + '5e0ffd1f946b12015cabff71_products.jpg', 'Launch: online, then a full exhibition at Dutch Design Week.'],
 ];
 const v4: [string, string, string][] = [
-  ['Week 0', A + '5f927f5d634641062c37e476_IMG_20180906_110531.jpeg', '4 people. An empty warehouse.'],
+  ['Week 0', A + '5f927f5d634641062c37e476_IMG_20180906_110531.jpeg', '3 people. An empty warehouse.'],
   ['Week 4', A + '5f927f5e995f54ce7e619a39_Image-from-iOS-2.jpeg', '40 people. Warm-ups before work.'],
   ['Month 15', A + '5f9279d0f7e2842992bbdd68_version%204%20early%20team.jpg', '112 people came through Eindhoven.'],
 ];
@@ -127,12 +127,11 @@ I joined as the first designer and left as Director, helping turn an idea into a
     </div>
     <img class="cs-img full" src="/images/pp/v3-container.jpg" alt="The V3 container workspace in a Dutch field, team raising the Precious Plastic flag" loading="lazy" />
     <div class="cs-pair full"><img src="/images/pp/v3-ddw-expo.jpg" alt="The Version 3 exhibition at Dutch Design Week 2017" loading="lazy" /><img src="/images/pp/v3-ddw-team.jpg" alt="The team and community at the Version 3 launch" loading="lazy" /></div>
-    <img class="cs-img full" src="https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/5fb911bbd0994f33ef2e542a_mattia%20doing%20events.jpg" alt="Mattia building machines in the workspace" loading="lazy" />
     <h3 class="cs-h3">First pilot</h3>
-    <p>After the launch the container shipped to the Maldives in collaboration with Parley for the Oceans, to recycle ocean plastic locally.</p>
+    <p>After the launch the container shipped to the Maldives in collaboration with <a href="https://www.parley.tv" target="_blank" rel="noopener">Parley for the Oceans</a>, to recycle ocean plastic locally.</p>
     <YouTube id="Pf-foTVBmMQ" title="Precious Plastic container pilot in the Maldives with Parley" />
     <h3 class="cs-h3">The map</h3>
-    <p>This is when we launched the single most impactful tool for the community to connect: our own map. Today it lists nearly 1,200 recycling groups across 56 countries, and has become the go-to place for people to recycle plastic locally.</p>
+    <p>This is also when we launched the single most impactful tool for the community to connect: our own map. Today it lists nearly 1,200 recycling groups across 56 countries, and has become the go-to place for people to recycle plastic locally.</p>
     <img class="cs-img full" src="/images/pp/kit/deck-map.jpg" alt="The Precious Plastic map" loading="lazy" />
     <h3 class="cs-h3">Patreon</h3>
     <p>During this version we also launched our own Patreon, giving the project monthly recurring revenue. Nearly ten years later it still has over 1,000 paying members.</p>
@@ -143,13 +142,13 @@ I joined as the first designer and left as Director, helping turn an idea into a
   <Chapter label="Version 4" from={2018} to={2020} title="We rethought the entire ecosystem, from the ground up." chip="Version 4"
     position="Design Director" team="30+ people"
     resp={['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev']}
-    wins={['€300,000 Famae award', 'Team of 4 → 40 in four weeks, 112 people over 15 months', 'Version 4 released, January 2020']}>
-    <p>With V4 we rethought the entire ecosystem from the ground up, to help people turn a recycling play into a business. We brought together 112 people and spent 16 months on new machines, strategy, business model design and web.</p>
-    <img class="cs-img full" style="aspect-ratio:3/2" src={A + '5f96af4cec14e5ca5f9a2ec2_Won300000%20eiffel%20tower-p-1600.jpeg'} alt="Dave in Paris after winning the Famae award" loading="lazy" />
-    <div class="cs-stats"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>from Portugal to the upload button</span></div><div><b>4 → 40</b><span>people in four weeks</span></div></div>
-    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="4,40,100">
+    wins={['€300,000 Famae award', 'Team of 3 → 40 in a few weeks, 112 people over 15 months', 'Version 4 released, January 2020']}>
+    <p>With Version 4 we aimed to help people turn a recycling play into a business. We brought together 112 people and spent 16 months on new machines, strategy, business model design and web.</p>
+    <img class="cs-img full" src="https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/5fbd84921eda7309752fae7f_3%20people%20in%20fron%20of%20a%20van.jpg" alt="Planning Version 4 in Portugal, in front of the van with the Precious Plastic flag" loading="lazy" />
+    <div class="cs-stats cs-stats--diag"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>to develop V4</span></div><div><b>3 → 40</b><span>people in a few weeks</span></div></div>
+    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="3,40,112">
       <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-      <div class="cs-dots">{Array.from({ length: 100 }, () => <i></i>)}</div>
+      <div class="cs-dots">{Array.from({ length: 112 }, () => <i></i>)}</div>
       <div class="cs-scrub__row"><input type="range" min="0" max="2" step="1" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
       <p class="cs-scrub__cap"></p>
     </div>
