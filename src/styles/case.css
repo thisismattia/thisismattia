@@ -419,3 +419,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-pair.cs-light img { object-fit: contain; padding: 4%; box-sizing: border-box; }
 .cs-biz { grid-auto-rows: clamp(220px, 24vw, 320px); }
 .cs-mach .p-f { grid-row: span 1; }
+.cs-prod .p-tall { grid-row: span 2; }
