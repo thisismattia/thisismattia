@@ -34,6 +34,9 @@ export function initCase() {
   $$('.cs-ch > *, .cs-close > *, .cs-end > *').forEach((el) => el.classList.add('cs-rv'));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.cs-rv').forEach((el) => io.observe(el));
+  // media fade-in as each image / video scrolls into view
+  const mio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); mio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img').filter((el) => !el.closest('.cs-gal, .cs-browser, .cs-marquee, .cs-card, .cs-press, .cs-box, .cs-left, .cs-ba')).forEach((el) => { el.classList.add('cs-fi'); mio.observe(el); });
 
   // chapter chip + progress (standalone page)
   const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');
@@ -46,7 +49,10 @@ export function initCase() {
     if (rail) {
       const mid = scrollY + innerHeight * 0.5; let yr = 0;
       dated.forEach((c) => { const top = c.offsetTop, h = c.offsetHeight, f = +c.dataset.y0!, t = +c.dataset.y1!;
-        if (mid >= top) yr = f + Math.min(t - f, Math.floor(((mid - top) / Math.max(1, h)) * (t - f + 1))); });
+        if (mid < top) return;
+        const marks = $$('[data-year]', c);
+        if (marks.length) { yr = f; marks.forEach((m) => { if (m.getBoundingClientRect().top + scrollY <= mid) yr = +m.dataset.year!; }); }
+        else yr = f + Math.min(t - f, Math.floor(((mid - top) / Math.max(1, h)) * (t - f + 1))); });
       rail.classList.toggle('on', yr > 0 && scrollY > innerHeight * 0.4);
       years.forEach((s) => { const y = +s.dataset.y!; s.classList.toggle('now', y === yr); s.classList.toggle('past', y < yr); });
     }

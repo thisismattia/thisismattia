@@ -44,11 +44,11 @@ const partners = ['unhcr', 'grameen', 'unhabitat', 'moet', 'parley'].map((f) => 
   title="Precious Plastic"
   metaTitle="Precious Plastic — Mattia Bernini"
   description="Nine years at Precious Plastic: from designing the logo in the open to Director of an open-source recycling movement."
-  intro="Nine years building an open-source recycling movement worldwide.
+  intro="Nine years building a global open-source recycling movement.
 I joined as the first designer and left as Director, helping turn an idea into a new recycling economy."
   years={[2015, 2024]}
   tone="#faec7f" video="/videos/pp-cover.mp4" poster="/images/pp-cover-poster.jpg" next={next('precious-plastic')}>
-  <div slot="head" class="cs-head__pin" data-tgpin><div class="cs-head__card"><p class="cs-k">Precious Plastic growth over 9 years <span class="cs-hint">(scroll my face)</span></p><ThenNow variant="graph" /></div></div>
+  <div slot="head" class="cs-head__pin" data-tgpin><div class="cs-head__card"><p class="cs-k">Precious Plastic growth over 9 years</p><ThenNow variant="graph" /></div></div>
 
   <Chapter label="Impact" kind="outline" title="From the first logo to a movement in 120 countries." chip="Impact">
     <p>Precious Plastic gives away machines, blueprints and know-how so anyone can recycle plastic locally. I worked on it from Version 2 to 4, 2015 – 2024.</p>
@@ -76,6 +76,7 @@ I joined as the first designer and left as Director, helping turn an idea into a
     resp={['Brand identity, built to scale', 'Website design for a worldwide audience']}
     wins={['Logo designed in the open', '100M+ people reached', '2000+ people started recycling']}>
     <p>I joined to help create Version 2. My first assignment was to create the logo, in the open with the community: inspiration first, then concepts, sketches and votes.</p>
+    <p>The idea was simple: turn a plastic bag into a flag, a poignant symbol for the movement.</p>
     <figure class="cs-gal full" data-gal>
       <div class="cs-gal__main">{logo.map(([src, l], i) => i === logo.length - 1
         ? <video class="on" src="/images/pp/logo-v1-animation.mp4" poster="/images/pp/logo-v1-animation.jpg" autoplay muted loop playsinline aria-label={l}></video>
@@ -109,13 +110,13 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <video class="cs-img full" src="/images/pp/spread-loop.mp4" poster="/images/pp/spread-loop.jpg" autoplay muted loop playsinline aria-label="Precious Plastic spreading around the world"></video>
   </Chapter>
 
-  <Chapter label="Version 3" from={2017} title="Version 2 proved the demand. The new version helped people create cool products." chip="Version 3"
+  <Chapter label="Version 3" from={2017} to={2018} title="Version 2 proved the demand. The new version helped people create cool products." chip="Version 3"
     position="Design Director" team="12 people"
     resp={['Vision and strategy', 'Project manager', 'Web design and dev']}
     wins={['Launched Patreon', 'Launched the marketplace', 'Container workspace, piloted in the Maldives']}>
     <p>After observing V2 for a few months it became clear that people could build our recycling machines. However, they struggled to create anything of value with them. We then set out to investigate what the machines could do.</p>
     <h3 class="cs-h3">But first, the banana campaign.</h3>
-    <p>To fund the new version, Dave Hakkens and I crafted a campaign to crowdfund it. We raised <b class="cs-hl">€20k</b>, about <b class="cs-hl">200</b> people applied, and we invited <b class="cs-hl">8</b> product designers to come and help us max out the machines’ potential to make products.</p>
+    <p>To fund the new version, Dave Hakkens and I crafted a campaign to crowdfund it. We raised <b class="cs-hl">€20k</b>, about 200 people applied, and we invited 8 product designers to come and help us max out the machines’ potential to make products.</p>
     <img class="cs-img full" src="/images/pp/v3-banana.jpg" alt="The Version 3 crowdfunding page: Let's go bananas video and Support us" loading="lazy" />
     <h3 class="cs-h3">We launched Version 3 with a workspace in a container and cool new products. All open source and free.</h3>
     <p>Throughout the development the team created beams, lamps, vases, phone cases and a series of crafted objects, from a horn to a diamond and a hand-carved chair, to show the world a simple message: plastic is valuable.</p>
@@ -154,8 +155,8 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <p>During this version we also launched our own Patreon, giving the project monthly recurring revenue. Nearly ten years later it still has over <b class="cs-hl">1,000</b> paying members.</p>
     <img class="cs-img full" src="/images/pp/patreon-2017.jpg" alt="The first Precious Plastic Patreon page, February 2017" loading="lazy" />
     <img class="cs-img full" src="/images/pp/badge-kenya.jpg" alt="A Precious Plastic badge being stitched in Kenya" loading="lazy" />
-    <h3 class="cs-h3">Second pilot</h3>
-    <p>In 2018 we ran our pilot in Kisii, Kenya, with <a href="https://unhabitat.org" target="_blank" rel="noopener">UN-Habitat</a> and the local government. In <b class="cs-hl">10 days</b> we turned a chicken shed into a plastic recycling workspace and trained a local team to tackle plastic pollution and create jobs. Two of them, Alicia and Manduku, then joined us in Eindhoven to help build Version 4.</p>
+    <h3 class="cs-h3" data-year="2018">Second pilot</h3>
+    <p>In 2018 we ran our pilot in Kisii, Kenya, with <a href="https://unhabitat.org" target="_blank" rel="noopener">UN-Habitat</a> and the local government. In 10 days we turned a chicken shed into a plastic recycling workspace and trained a local team to tackle plastic pollution and create jobs. Two of them, Alicia and Manduku, then joined us in Eindhoven to help build Version 4.</p>
     <div class="cs-press" aria-label="In partnership with"><a href="https://unhabitat.org" target="_blank" rel="noopener" title="UN-Habitat"><img class="cs-partner" src="/images/press/unhabitat.png" alt="UN-Habitat" /></a></div>
     <YouTube id="4aPR45Dju-w" title="Precious Plastic pilot in Kisii, Kenya" />
   </Chapter>
@@ -164,7 +165,7 @@ I joined as the first designer and left as Director, helping turn an idea into a
     position="Design Director" team="30+ people"
     resp={['Recruitment', 'Vision and strategy', 'Project manager', 'Design and build the community software', 'Web design and dev']}
     wins={['€300,000 Famae award', 'Team of 3 → 40 in a few weeks, 112 people over 15 months', 'Version 4 released, January 2020']}>
-    <p>Version 4 came with one goal: turn micro-recycling into a business. We brought together <b class="cs-hl">112</b> people and spent <b class="cs-hl">16 months</b> on new machines, strategy, business model design and campaigns.</p>
+    <p>Version 4 came with one goal: turn micro-recycling into a business. We brought together 112 people and spent 16 months on new machines, strategy, business model design and campaigns.</p>
     <img class="cs-img full" src="/images/pp/v4-portugal.jpg" alt="Planning Version 4 on a cliff in Portugal, the vans flying the Precious Plastic flag" loading="lazy" />
     <div class="cs-stats cs-stats--diag"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>to develop V4</span></div><div><b>3 → 40</b><span>people in a few weeks</span></div></div>
     <img class="cs-img full" src="/images/pp/v4-flag.jpg" alt="Fight plastic waste: the call to join Version 4" loading="lazy" />
@@ -223,13 +224,13 @@ I joined as the first designer and left as Director, helping turn an idea into a
     </div>
     <h3 class="cs-h3">The Community Platform</h3>
     <p>With V4 we launched the Community Platform: open-source software that holds the Universe together. One place to find each other on the map, share how-tos, run events and publish research. It grew to around <b class="cs-hl">10,000</b> users.</p>
-    <p>I led it end to end: the strategy and vision for what the community needed, the information architecture and UX that connect every role in the Universe, and the UI, built as an open-source product the community could keep improving.</p>
-    <div class="cs-pair full"><img src="/images/pp/kit/deck-howtos.jpg" alt="How-tos on the Community Platform" loading="lazy" /><img src="/images/pp/kit/deck-platforms.jpg" alt="Platforms: an online world to learn, share and connect" loading="lazy" /></div>
+    <p>For the Community Platform I was responsible for the strategy and vision, as well as the information architecture and UX that connect every role in the Universe.</p>
+    <div class="cs-pair full"><img src="/images/pp/kit/deck-howtos.jpg" alt="How-tos on the Community Platform" loading="lazy" /><img src="/images/pp/kit/deck-map.jpg" alt="Connect: the Precious Plastic map" loading="lazy" /></div>
     <h3 class="cs-h3">A table for Jaden Smith</h3>
-    <p>While we were building V4, Jaden Smith visited our Eindhoven workspace and asked for a conference table for his new office. We had never made a table, so we developed new experimental techniques, and three months later delivered a large boardroom table in recycled plastic: proof that the material could hold its own in a high-end interior, and a story that carried the brand to a whole new audience.</p>
+    <p>While building V4, Jaden Smith visited our Eindhoven workspace and asked for a conference table for his new office. We had never made a table, so we developed new experimental techniques, and three months later delivered a large boardroom table in recycled plastic: proof that the material could shine in high-end interiors, and a story that carried the brand to a whole new audience.</p>
     <YouTube id="VlsAw1LlnCs" title="A conference table from recycled plastic for Jaden Smith" />
     <h3 class="cs-h3">A Big Bang for plastic recycling</h3>
-    <p>Version 4 was a slow burn. Adoption built year on year, and the model proved itself: a growing number of established businesses now run on Precious Plastic, the most successful generating millions in annual revenue.</p>
+    <p>Version 4 was a slow burn. Adoption built year on year, and the model proved itself: a growing number of established businesses now run on Precious Plastic, the most successful generating <b class="cs-hl">millions</b> in annual revenue.</p>
     <YouTube id="Os7dREQ00l4" title="Precious Plastic V4 promo" />
   </Chapter>
 
@@ -264,14 +265,13 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <p>The final piece in making Precious Plastic a truly open-source, community-driven project was to move development itself into the community.</p>
     <p>To make that happen, we designed, fundraised and launched the Precious Plastic Open Source Fund. In its first year it raised <b class="cs-hl">€103k</b> to finance decentralised research and development. By spring 2024 we had awarded <b class="cs-hl">€92,804</b> to builders across the community to develop new machines, techniques and products, and to share their know-how openly with everyone.</p>
     <video class="cs-img full" src="/images/pp/pposf-loop.mp4" poster="/images/pp/pposf-loop.jpg" autoplay muted loop playsinline></video>
-    <YouTube id="UcxbIFbGF_w" title="The Precious Plastic Open Source Fund" />
     <YouTube id="G22GAcnO7eE" title="Winners announcement: €92,804 given to open-source plastic recycling projects" />
-    <img class="cs-img full" src="/images/pp/long-live-open-source.jpg" alt="Long live open source" loading="lazy" />
   </Chapter>
 
   <section class="cs-close">
     <p>After almost a decade dedicating my life to Precious Plastic, the <b class="cs-hl">€100K</b> Open Source Fund was my last gift to the community.</p>
     <p>In March 2024, I decided to move on.</p>
+    <img class="cs-close__img" src="/images/pp/long-live-open-source.jpg" alt="Long live open source" loading="lazy" />
   </section>
 </CaseLayout>
 

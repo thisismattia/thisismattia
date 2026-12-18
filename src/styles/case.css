@@ -430,3 +430,7 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-cards--v a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-marquee img { background: transparent; border: 1px solid #262626; padding: 18px 26px; }
 .cs-card__t img.cs-card__logo { display: block; height: 44px; width: 150px; object-fit: contain; object-position: left center; margin-top: 18px; }
+.cs-fi { opacity: 0; scale: .985; transition: opacity 1s cubic-bezier(.2,.7,.2,1), scale 1.2s cubic-bezier(.2,.7,.2,1); }
+.cs-fi.in { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .cs-fi { opacity: 1; scale: 1; transition: none; } }
+.cs-close__img { display: block; width: min(560px, 100%); margin: 56px auto 0; border-radius: 6px; }
