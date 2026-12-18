@@ -95,10 +95,11 @@ I joined as the first designer and left as Director, helping turn an idea into a
       <a href="https://www.fastcompany.com/40486883/these-diy-machines-let-anyone-recycle-plastic-into-new-products" target="_blank" rel="noopener" title="Fast Company: These DIY Machines Let Anyone Recycle Plastic Into New Products"><img src="/images/press/fastcompany.svg" alt="Fast Company" style="height:20px" /></a>
       <a href="https://www.dezeen.com/2016/04/14/dave-hakkens-updates-open-source-precious-plastic-recycling-machines/" target="_blank" rel="noopener" title="Dezeen: Dave Hakkens updates open-source Precious Plastic recycling machines"><img src="/images/press/dezeen.svg" alt="Dezeen" style="height:34px" /></a>
     </div>
-    <div class="cs-browser full">
+    <div class="cs-browser cs-browser--dark full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>preciousplastic.com/en</span></div>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" />
       <div class="v2site">
-        <div class="v2site__nav"><b>PRECIOUS PLASTIC</b><span>Home</span><span>The plan</span><span>Machines</span><span>Creations</span><span>News</span><em>Start</em></div>
+        <div class="v2site__nav"><img class="v2site__logo" src="/images/pp/logo-final.svg" alt="Precious Plastic" /><span>Home</span><span>The plan</span><span>Machines</span><span>Creations</span><span>News</span><em>Start</em></div>
         <div class="v2site__head"><h4>Machines to recycle plastic, free for everyone.</h4><p>Download the blueprints, build the machines, start recycling.</p></div>
         <div class="v2site__hero"><Clip id={PROMO} start={30} end={58} poster="/images/pp/v2-machines.jpg" alt="Precious Plastic V2 promo" /></div>
         <div class="v2site__bar">Want to help us? <u>SPREAD</u> the project and let the magic happen.</div>
@@ -221,15 +222,19 @@ I joined as the first designer and left as Director, helping turn an idea into a
 
 <style is:global>
   .cs-waf.dots i { border-radius: 50%; }
-  .v2site { background: #141a1d; color: #b9c7cd; }
+  .cs-browser--dark { border-color: #2a2a2a; }
+  .cs-browser--dark .cs-browser__bar { background: #1c1c1c; border-bottom: 1px solid #2a2a2a; }
+  .cs-browser--dark .cs-browser__bar i { background: #3a3a3a; }
+  .cs-browser--dark .cs-browser__bar span { background: #2a2a2a; color: #9a9a9a; }
+  .v2site { background: #eceeef; color: #555; }
   .v2site__head { text-align: center; padding: 18px 12% 4px; }
-  .v2site__head h4 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; color: #e8eef0; }
-  .v2site__head p { margin: 6px 0 0; font-size: 13px; color: #8fa0a7; }
-  .v2site__nav { display: flex; gap: 14px; align-items: center; padding: 14px 20px; font-size: 12px; white-space: nowrap; overflow: hidden; }
-  .v2site__nav b { font-weight: 500; font-size: 12px; letter-spacing: .1em; margin-right: auto; }
-  .v2site__nav em { font-style: normal; border: 1px solid #8fa0a7; border-radius: 3px; padding: 2px 12px; }
+  .v2site__head h4 { margin: 0; font-family: 'Varela Round', system-ui, sans-serif; font-size: 24px; line-height: 30px; font-weight: 400; color: #3d3d3d; }
+  .v2site__head p { margin: 6px 0 0; font-size: 13px; color: #777; }
+  .v2site__nav { display: flex; gap: 14px; align-items: center; padding: 12px 20px; font-size: 12px; white-space: nowrap; overflow: hidden; color: #666; }
+  .v2site__logo { width: 36px; height: 36px; margin-right: auto; display: block; }
+  .v2site__nav em { font-style: normal; background: #ffd77d; color: #333; border-radius: 3px; padding: 3px 12px; font-weight: 500; }
   .v2site__hero { padding: 14px 22% 28px; }
-  .v2site__hero .cs-clip__frame { border-radius: 2px; box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+  .v2site__hero .cs-clip__frame { border-radius: 2px; box-shadow: 0 16px 32px rgba(0,0,0,.18); }
   .v2site__bar { background: #ffd77d; color: #222; text-align: center; font-size: 13px; padding: 10px; }
   @media (max-width: 760px) { .v2site__nav span { display: none; } }
 </style>
