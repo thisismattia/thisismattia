@@ -29,11 +29,13 @@ const v4: [string, string, string][] = [
   ['Month 15', A + '5f9279d0f7e2842992bbdd68_version%204%20early%20team.jpg', '112 people came through Eindhoven.'],
 ];
 const collabs = [
-  ['UNHCR', 'Recycling workspace in the Sahrawi refugee camps, the biggest in the Universe', 'Tindouf, Algeria · 2021', 'https://i.ytimg.com/vi/3yxHtSx2d4I/hqdefault.jpg', 'https://www.youtube.com/watch?v=3yxHtSx2d4I'],
-  ['Moët Hennessy', 'Sheetpress Pro and Shredder Pro to scale Victor’s recycling business', 'Lagos, Nigeria · 2021', 'https://i.ytimg.com/vi/iSGz05O5Meg/hqdefault.jpg', 'https://www.youtube.com/watch?v=iSGz05O5Meg'],
-  ['Princess Lara Faisal · Rise for Good', 'An all-women recycling workspace', 'Amman, Jordan · 2021', 'https://i.ytimg.com/vi/62paZrW7OXU/hqdefault.jpg', 'https://www.youtube.com/watch?v=62paZrW7OXU'],
-  ['Parley for the Oceans', 'An educational recycling workspace in a shipping container', 'Malé, Maldives · 2019', 'https://i.ytimg.com/vi/Pf-foTVBmMQ/hqdefault.jpg', 'https://www.youtube.com/watch?v=Pf-foTVBmMQ'],
-  ['Grameen · Muhammad Yunus', 'Precious Plastic meets Grameen', 'Dhaka, Bangladesh', A + '5fb1497b3539885035fcf11c_group%20of%20people%20posing%20for%20picture.jpg', ''],
+  ['UN-Habitat', 'Our first pilot: a chicken shed turned recycling workspace, run with the local government', 'Kisii, Kenya · 2017–18', 'https://i.ytimg.com/vi/4aPR45Dju-w/hqdefault.jpg', 'https://www.youtube.com/watch?v=4aPR45Dju-w', P + '620a72c05361da15f76835ca_un.jpg'],
+  ['Parley for the Oceans', 'An educational recycling workspace in a shipping container', 'Malé, Maldives · 2017–19', 'https://i.ytimg.com/vi/Pf-foTVBmMQ/hqdefault.jpg', 'https://www.youtube.com/watch?v=Pf-foTVBmMQ', P + '620a72c0376a1eb53ded46a3_parley.jpg'],
+  ['Jaden Smith', 'A boardroom table from recycled plastic', 'Los Angeles · 2019', 'https://i.ytimg.com/vi/VlsAw1LlnCs/hqdefault.jpg', 'https://www.youtube.com/watch?v=VlsAw1LlnCs', ''],
+  ['Grameen · Muhammad Yunus', 'Precious Plastic meets Grameen', 'Dhaka, Bangladesh', A + '5fb1497b3539885035fcf11c_group%20of%20people%20posing%20for%20picture.jpg', '', P + '620a72c0599b6b8c8b441909_grameen.jpg'],
+  ['Princess Lara Faisal · Rise for Good', 'An all-women recycling workspace', 'Amman, Jordan · 2021', 'https://i.ytimg.com/vi/62paZrW7OXU/hqdefault.jpg', 'https://www.youtube.com/watch?v=62paZrW7OXU', ''],
+  ['Moët Hennessy', 'Sheetpress Pro and Shredder Pro to scale Victor’s recycling business', 'Lagos, Nigeria · 2021', 'https://i.ytimg.com/vi/iSGz05O5Meg/hqdefault.jpg', 'https://www.youtube.com/watch?v=iSGz05O5Meg', P + '620a72bf599b6bc8d34418fa_moet.jpg'],
+  ['UNHCR', 'Recycling workspace in the Sahrawi refugee camps, the biggest in the Universe', 'Tindouf, Algeria · 2021', 'https://i.ytimg.com/vi/3yxHtSx2d4I/hqdefault.jpg', 'https://www.youtube.com/watch?v=3yxHtSx2d4I', P + '620a72c04e2aec0bbfceb8ce_unhrc.jpg'],
 ] as const;
 const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b441909_grameen.jpg', '620a72c05361da15f76835ca_un.jpg', '620a72bf599b6bc8d34418fa_moet.jpg', '620a72c0376a1eb53ded46a3_parley.jpg'].map((f) => P + f);
 ---
@@ -145,6 +147,9 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <h3 class="cs-h3">The map</h3>
     <p>This is also when we launched the single most impactful tool for the community to connect: our own map. Today it lists <b class="cs-hl">1,200+</b> recycling organisations across <b class="cs-hl">120+</b> countries, and has become the go-to place for people to recycle plastic locally.</p>
     <video class="cs-img full" src="/images/pp/map-connect.mp4" poster="/images/pp/map-connect.jpg" autoplay muted loop playsinline aria-label="The Precious Plastic map filling up with recyclers around the world"></video>
+    <h3 class="cs-h3">The Bazar</h3>
+    <p>During V3 we also launched the Bazar, Precious Plastic’s own marketplace. Recyclers worldwide sell machines, moulds, raw materials and products to each other, turning a community of makers into a working economy and giving every workspace a route to market from day one.</p>
+    <img class="cs-img full" src="/images/pp/kit/deck-bazar.jpg" alt="The Bazar: buy and sell machines, moulds, materials and products" loading="lazy" />
     <h3 class="cs-h3">Patreon</h3>
     <p>During this version we also launched our own Patreon, giving the project monthly recurring revenue. Nearly ten years later it still has over <b class="cs-hl">1,000</b> paying members.</p>
     <img class="cs-img full" src="/images/pp/patreon-2017.jpg" alt="The first Precious Plastic Patreon page, February 2017" loading="lazy" />
@@ -216,6 +221,9 @@ I joined as the first designer and left as Director, helping turn an idea into a
       <figure><img src="/images/pp/v4/p-carabiner.jpg" alt="Carabiners" loading="lazy" /><figcaption>Carabiners</figcaption></figure>
       <figure><img src="/images/pp/v4/p-socket.jpg" alt="Socket and its mould" loading="lazy" /><figcaption>Socket</figcaption></figure>
     </div>
+    <h3 class="cs-h3">The Community Platform</h3>
+    <p>With V4 we launched the Community Platform, open-source software built with and for the community to hold the Universe together: the map to find each other, how-tos to share know-how, events and research to push the craft forward. It grew to around <b class="cs-hl">10,000</b> users.</p>
+    <div class="cs-pair full"><img src="/images/pp/kit/deck-howtos.jpg" alt="How-tos on the Community Platform" loading="lazy" /><img src="/images/pp/kit/deck-platforms.jpg" alt="Platforms: an online world to learn, share and connect" loading="lazy" /></div>
     <h3 class="cs-h3">A table for Jaden Smith</h3>
     <p>While we were building V4, Jaden Smith visited our Eindhoven workspace and asked for a conference table for his new office. We had never made a table, so we developed new experimental techniques, and three months later delivered a large boardroom table in recycled plastic: proof that the material could hold its own in a high-end interior, and a story that carried the brand to a whole new audience.</p>
     <YouTube id="VlsAw1LlnCs" title="A conference table from recycled plastic for Jaden Smith" />
@@ -224,41 +232,38 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <YouTube id="Os7dREQ00l4" title="Precious Plastic V4 promo" />
   </Chapter>
 
-  <Chapter label="" kind="outline" from={2020} to={2022} title="Precious Plastic Collabs." chip="Collabs"
+  <Chapter label="" kind="outline" from={2020} to={2022} title="Precious Plastic Collabs" chip="Collabs"
     position="Director" team="8 people"
     resp={['Strategy and direction', 'Marketplace and Community Platform', 'Partnerships and Collabs', 'Public reporting']}
     wins={['Collabs with UNHCR, Moët Hennessy, Parley, Grameen', 'Community Platform: ~10,000 users (2021)']}>
-    <p>With V4 out in the wild, we launched Precious Plastic Collabs: recycling projects built with forward-thinking global brands and institutions to test our ideas on the ground, in real settings with real partners. For partners, a collab is a credible, visible way to act on plastic waste. For Precious Plastic, it put the brand next to names like UNHCR and Moët Hennessy, proved the system at scale, and funded the team on the way to becoming self-sustaining.</p>
+    <p>With V4 out in the wild, we launched Precious Plastic Collabs: recycling projects built with forward-thinking global brands and institutions to test our ideas on the ground, in real settings with real partners.</p>
+    <p>For partners, a collab is a credible, visible way to act on plastic waste. For Precious Plastic, it put the brand next to names like UNHCR and Moët Hennessy, proved the system at scale, and funded the team on the way to becoming self-sustaining.</p>
     <div class="cs-cards cs-cards--v full">
-      {collabs.map(([n, p, where, src, href]) => (
+      {collabs.map(([n, p, where, src, href, logo]) => (
         <a class="cs-card" href={href || undefined} target={href ? '_blank' : undefined} rel="noopener">
-          <div class="cs-card__img"><img src={src} alt="" loading="lazy" />{href && <i class="cs-card__play" aria-hidden="true">▶</i>}</div>
+          <div class="cs-card__img"><img src={src} alt="" loading="lazy" />{href && <span class="cs-card__play" aria-hidden="true">▶ Play</span>}{logo && <img class="cs-card__logo" src={logo} alt="" loading="lazy" />}</div>
           <div class="cs-card__t"><b>{n}</b><p>{p}</p><span>{where}</span></div>
         </a>
       ))}
     </div>
     <div class="cs-marquee full" aria-label="Partners"><div>{[...partners, ...partners].map((s) => <img src={s} alt="" loading="lazy" />)}</div></div>
-    <h3 class="cs-h3">Marketplace and Community Platform</h3>
-    <p>Behind the collabs, we kept improving the platforms the whole Universe runs on.</p>
-    <div class="cs-pair full">
-      <figure><img src={A + '5f8eb2f90dba56509ed48382_bazar%20interface.jpg'} alt="Bazar interface" loading="lazy" /><figcaption><b>Marketplace</b>Where recyclers sell machines, moulds and products worldwide.</figcaption></figure>
-      <figure><img src={A + '611a5c7d6a1adb67cbbc1b2c_Community-Platform-cover.jpg'} alt="Community Platform" loading="lazy" /><figcaption><b>Community Platform</b>Open-source software for how-tos, the map and research.</figcaption></figure>
-    </div>
-    <h3 class="cs-h3">Patreon, rebranded</h3>
-    <p>We restructured Patreon so supporters get something back: badges, stickers, livestreams and one-to-one support.</p>
-    <div class="cs-pair full"><img src="https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/5fd21985636d125a2becd7bf_hand-holding-One-Army-badge.jpg" alt="A One Army badge, one of the Patreon rewards" loading="lazy" /><img src="https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/5fd21ab248d7a9c853bd56e6_ezgif.com-gif-maker%20(1).gif" alt="One Army and Precious Plastic badges for Patreon supporters" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="2023 · Open Source Fund" kind="outline" from={2023} to={2024} title="Fundraising became our priority." chip="2023"
+  <Chapter label="" kind="outline" from={2023} to={2024} title="Fundraising became our priority" chip="2023"
     position="Director" team="5 people"
     resp={['Fundraising', 'Open Source Fund', 'Team and operations']}
     wins={['€470k raised in one shot', '€100k+ directed to the community']}>
-    <p>Starting in 2023 we made fundraising our priority. In one shot we raised <b class="cs-hl">€470k</b> and launched the Precious Plastic Open Source Fund, directing <b class="cs-hl">€100k+</b> to the community to build machines and techniques, open source.</p>
+    <p>In 2023, after our CEO stepped down, I led Precious Plastic for a year. We made long-term funding the organisation’s priority and, within twelve months, secured <b class="cs-hl">€470k</b> to sustain and develop Precious Plastic.</p>
     <div class="cs-box full">
       <div class="cs-stats"><div><b>€470k</b><span>raised in one shot</span></div><div class="y"><b>€100k+</b><span>to the community, open source</span></div></div>
       <div class="cs-bar">{Array.from({ length: 47 }, (_, i) => <i class={i < 10 ? 'c' : ''}></i>)}</div>
       <span class="cs-legend">1 block = €10k</span>
     </div>
+    <h3 class="cs-h3">Precious Plastic Open Source Fund</h3>
+    <p>The final piece in making Precious Plastic a truly open-source, community-driven project was to move development itself into the community.</p>
+    <p>To make that happen, we designed, fundraised and launched the Precious Plastic Open Source Fund. In its first year it raised <b class="cs-hl">€103k</b> to finance decentralised research and development. By spring 2024 we had awarded <b class="cs-hl">€92,804</b> to builders across the community to develop new machines, techniques and products, and to share their know-how openly with everyone.</p>
+    <YouTube id="UcxbIFbGF_w" title="The Precious Plastic Open Source Fund" />
+    <YouTube id="G22GAcnO7eE" title="Winners announcement: €92,804 given to open-source plastic recycling projects" />
   </Chapter>
 
   <section class="cs-close">

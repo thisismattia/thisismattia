@@ -425,3 +425,8 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-cards--v .cs-card__img img { width: 100%; height: 100%; object-fit: cover; }
 .cs-card__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--y); color: #111; display: grid; place-items: center; font-style: normal; font-size: 14px; padding-left: 3px; box-sizing: border-box; }
 a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
+/* collab cards: same Play pill, partner logo */
+.cs-cards--v .cs-card__play { all: unset; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-weight: 500; font-size: 13px; color: #fff; background: var(--y); border-radius: 999px; padding: 9px 15px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); white-space: nowrap; }
+.cs-cards--v a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
+.cs-cards--v .cs-card__img img.cs-card__logo { position: absolute; left: 10px; bottom: 10px; width: 72px; height: 30px; object-fit: contain; background: #fff; filter: invert(1) grayscale(1) contrast(1.2); mix-blend-mode: normal; border-radius: 4px; padding: 4px 8px; box-sizing: content-box; }
+.cs-marquee img { background: #fff; filter: invert(1) grayscale(1) contrast(1.2); }
