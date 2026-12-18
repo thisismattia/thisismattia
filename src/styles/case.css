@@ -375,3 +375,5 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-prod { grid-template-rows: clamp(220px, 24vw, 320px); }
 .cs-prod .p-f { grid-row: span 2; }
 .cs-main > p.cs-gap { margin-top: 32px; }
+.cs-pill { align-self: flex-start; justify-self: start; display: inline-block; width: max-content; padding: 4px 10px; border: 1px solid #2a2a2a; border-radius: 6px; background: #151515; color: var(--y); font-size: 14px; line-height: 18px; margin-bottom: 14px; }
+.cs-pill + .cs-h { margin-top: 0; }
