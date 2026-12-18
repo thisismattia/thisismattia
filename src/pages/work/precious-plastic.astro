@@ -29,15 +29,15 @@ const v4: [string, string, string][] = [
   ['Month 15', A + '5f9279d0f7e2842992bbdd68_version%204%20early%20team.jpg', '112 people came through Eindhoven.'],
 ];
 const collabs = [
-  ['UN-Habitat', 'Our first pilot: a chicken shed turned recycling workspace, run with the local government', 'Kisii, Kenya · 2017–18', 'https://i.ytimg.com/vi/4aPR45Dju-w/hqdefault.jpg', 'https://www.youtube.com/watch?v=4aPR45Dju-w', P + '620a72c05361da15f76835ca_un.jpg'],
-  ['Parley for the Oceans', 'An educational recycling workspace in a shipping container', 'Malé, Maldives · 2017–19', 'https://i.ytimg.com/vi/Pf-foTVBmMQ/hqdefault.jpg', 'https://www.youtube.com/watch?v=Pf-foTVBmMQ', P + '620a72c0376a1eb53ded46a3_parley.jpg'],
+  ['UN-Habitat', 'Our first pilot: a chicken shed turned recycling workspace, run with the local government', 'Kisii, Kenya · 2017–18', 'https://i.ytimg.com/vi/4aPR45Dju-w/hqdefault.jpg', 'https://www.youtube.com/watch?v=4aPR45Dju-w', '/images/partners/unhabitat-white.png'],
+  ['Parley for the Oceans', 'An educational recycling workspace in a shipping container', 'Malé, Maldives · 2017–19', 'https://i.ytimg.com/vi/Pf-foTVBmMQ/hqdefault.jpg', 'https://www.youtube.com/watch?v=Pf-foTVBmMQ', '/images/partners/parley-white.png'],
   ['Jaden Smith', 'A boardroom table from recycled plastic', 'Los Angeles · 2019', 'https://i.ytimg.com/vi/VlsAw1LlnCs/hqdefault.jpg', 'https://www.youtube.com/watch?v=VlsAw1LlnCs', ''],
-  ['Grameen · Muhammad Yunus', 'Precious Plastic meets Grameen', 'Dhaka, Bangladesh', A + '5fb1497b3539885035fcf11c_group%20of%20people%20posing%20for%20picture.jpg', '', P + '620a72c0599b6b8c8b441909_grameen.jpg'],
-  ['Princess Lara Faisal · Rise for Good', 'An all-women recycling workspace', 'Amman, Jordan · 2021', 'https://i.ytimg.com/vi/62paZrW7OXU/hqdefault.jpg', 'https://www.youtube.com/watch?v=62paZrW7OXU', ''],
-  ['Moët Hennessy', 'Sheetpress Pro and Shredder Pro to scale Victor’s recycling business', 'Lagos, Nigeria · 2021', 'https://i.ytimg.com/vi/iSGz05O5Meg/hqdefault.jpg', 'https://www.youtube.com/watch?v=iSGz05O5Meg', P + '620a72bf599b6bc8d34418fa_moet.jpg'],
-  ['UNHCR', 'Recycling workspace in the Sahrawi refugee camps, the biggest in the Universe', 'Tindouf, Algeria · 2021', 'https://i.ytimg.com/vi/3yxHtSx2d4I/hqdefault.jpg', 'https://www.youtube.com/watch?v=3yxHtSx2d4I', P + '620a72c04e2aec0bbfceb8ce_unhrc.jpg'],
+  ['Grameen Foundation', 'Muhammad Yunus · Precious Plastic meets Grameen', 'Dhaka, Bangladesh', A + '5fb1497b3539885035fcf11c_group%20of%20people%20posing%20for%20picture.jpg', '', '/images/partners/grameen-white.png'],
+  ['Rise for Good', 'Princess Lara Faisal · An all-women recycling workspace', 'Amman, Jordan · 2021', 'https://i.ytimg.com/vi/62paZrW7OXU/hqdefault.jpg', 'https://www.youtube.com/watch?v=62paZrW7OXU', ''],
+  ['Moët Hennessy', 'Sheetpress Pro and Shredder Pro to scale Victor’s recycling business', 'Lagos, Nigeria · 2021', 'https://i.ytimg.com/vi/iSGz05O5Meg/hqdefault.jpg', 'https://www.youtube.com/watch?v=iSGz05O5Meg', '/images/partners/moet-white.png'],
+  ['UNHCR', 'Recycling workspace in the Sahrawi refugee camps, the biggest in the Universe', 'Tindouf, Algeria · 2021', 'https://i.ytimg.com/vi/3yxHtSx2d4I/hqdefault.jpg', 'https://www.youtube.com/watch?v=3yxHtSx2d4I', '/images/partners/unhcr-white.png'],
 ] as const;
-const partners = ['620a72c04e2aec0bbfceb8ce_unhrc.jpg', '620a72c0599b6b8c8b441909_grameen.jpg', '620a72c05361da15f76835ca_un.jpg', '620a72bf599b6bc8d34418fa_moet.jpg', '620a72c0376a1eb53ded46a3_parley.jpg'].map((f) => P + f);
+const partners = ['unhcr', 'grameen', 'unhabitat', 'moet', 'parley'].map((f) => `/images/partners/${f}-white.png`);
 ---
 <CaseLayout
   logo="/images/pp/logo-final.svg"
@@ -242,8 +242,8 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <div class="cs-cards cs-cards--v full">
       {collabs.map(([n, p, where, src, href, logo]) => (
         <a class="cs-card" href={href || undefined} target={href ? '_blank' : undefined} rel="noopener">
-          <div class="cs-card__img"><img src={src} alt="" loading="lazy" />{href && <span class="cs-card__play" aria-hidden="true">▶ Play</span>}{logo && <img class="cs-card__logo" src={logo} alt="" loading="lazy" />}</div>
-          <div class="cs-card__t"><b>{n}</b><p>{p}</p><span>{where}</span></div>
+          <div class="cs-card__img"><img src={src} alt="" loading="lazy" />{href && <span class="cs-card__play" aria-hidden="true">▶ Play</span>}</div>
+          <div class="cs-card__t"><b>{n}</b><p>{p}</p><span>{where}</span>{logo && <img class="cs-card__logo" src={logo} alt={n} loading="lazy" />}</div>
         </a>
       ))}
     </div>
@@ -263,13 +263,15 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <h3 class="cs-h3">Precious Plastic Open Source Fund</h3>
     <p>The final piece in making Precious Plastic a truly open-source, community-driven project was to move development itself into the community.</p>
     <p>To make that happen, we designed, fundraised and launched the Precious Plastic Open Source Fund. In its first year it raised <b class="cs-hl">€103k</b> to finance decentralised research and development. By spring 2024 we had awarded <b class="cs-hl">€92,804</b> to builders across the community to develop new machines, techniques and products, and to share their know-how openly with everyone.</p>
+    <video class="cs-img full" src="/images/pp/pposf-loop.mp4" poster="/images/pp/pposf-loop.jpg" autoplay muted loop playsinline></video>
     <YouTube id="UcxbIFbGF_w" title="The Precious Plastic Open Source Fund" />
     <YouTube id="G22GAcnO7eE" title="Winners announcement: €92,804 given to open-source plastic recycling projects" />
+    <img class="cs-img full" src="/images/pp/long-live-open-source.jpg" alt="Long live open source" loading="lazy" />
   </Chapter>
 
   <section class="cs-close">
-    <p>The <b class="cs-hl">€100K</b> Open Source Fund was my last gift to the community.</p>
-    <p>In March 2024, I moved on.</p>
+    <p>After almost a decade dedicating my life to Precious Plastic, the <b class="cs-hl">€100K</b> Open Source Fund was my last gift to the community.</p>
+    <p>In March 2024, I decided to move on.</p>
   </section>
 </CaseLayout>
 
