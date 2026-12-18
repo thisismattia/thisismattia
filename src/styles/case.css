@@ -378,8 +378,8 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-pill { align-self: flex-start; justify-self: start; display: inline-block; width: max-content; padding: 4px 10px; border: 1px solid #2a2a2a; border-radius: 6px; background: #151515; color: var(--y); font-size: 14px; line-height: 18px; margin-bottom: 14px; }
 .cs-pill + .cs-h { margin-top: 0; }
 /* team dots: calm, bright instead of orange */
-.cs-pin .cs-dots i.on { background: #e8e8e8; }
-.cs-pin .cs-scrub__row input { accent-color: #e8e8e8; }
+.cs-pin .cs-dots i.on { background: #6e6e6e; }
+.cs-pin .cs-scrub__row input { accent-color: #6e6e6e; }
 .cs-pin .cs-scrub__row b { color: var(--text); }
 .cs-pin .cs-dots { grid-template-columns: repeat(28, 10px); justify-content: space-between; row-gap: 10px; }
 .cs-logos img { background: #f4f4f4; object-fit: contain; padding: 14%; box-sizing: border-box; aspect-ratio: 1; }
