@@ -32,7 +32,7 @@ html:not(.embed) .cs-hero { max-width: 1100px; margin: 0 auto; }
 .cs-main > .full { margin-top: 8px; }
 .cs-main > .full + p, .cs-main > .full + .cs-k, .cs-main > .full + .cs-h3 { margin-top: 8px; }
 .cs-h { font-weight: 500; font-size: 30px; line-height: 36px; color: var(--text); text-wrap: balance; margin: 0; }
-.cs-h3 { font-weight: 500; font-size: 30px; line-height: 36px; text-wrap: balance; color: var(--text); margin-top: 40px !important; }
+.cs-h3 { font-weight: 500; font-size: 30px; line-height: 36px; text-wrap: balance; color: var(--text); margin-top: 72px !important; }
 .cs-tag { display: block; font-size: 12px; line-height: 16px; color: var(--y); letter-spacing: .02em; }
 .cs-left > .cs-tag { line-height: 14px; }
 .cs-left > .cs-role { top: calc(var(--rt) - 18px); }
@@ -387,3 +387,7 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-ba img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid #2a2a2a; display: block; }
 .cs-ba span { color: var(--text); font-size: 24px; }
 .cs-press img.cs-partner { height: 34px; }
+.cs-biz .b-ap { grid-row: span 2; } .cs-biz .b-ap img { object-fit: contain; background: #fff; padding: 4% 6%; box-sizing: border-box; }
+.cs-biz .b-fill { grid-column: span 2; grid-row: span 2; }
+.cs-mach .p-f { grid-row: span 1; } .cs-mach .p-f img { object-fit: contain; background: #fff; }
+.cs-mach .p-f img { object-position: 50% 100%; }
