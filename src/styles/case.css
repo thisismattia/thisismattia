@@ -391,3 +391,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-biz .b-fill { grid-column: span 2; grid-row: span 2; }
 .cs-mach .p-f { grid-row: span 1; } .cs-mach .p-f img { object-fit: contain; background: #fff; }
 .cs-mach .p-f img { object-position: 50% 100%; }
+.cs-prod video { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; border-radius: 6px; border: 1px solid #2a2a2a; background: #1a1a1a; }
