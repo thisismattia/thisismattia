@@ -361,6 +361,7 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-prod .p-c img { object-fit: contain; background: #fff; }
 
 /* growth card: pinned while the page scrolls through 2015 → 2019 → 2024 */
-.cs-head__pin { height: 230vh; position: relative; }
-.cs-head__pin > .cs-head__card { position: sticky; top: max(84px, calc(50vh - 240px)); }
-@media (max-width: 760px) { .cs-head__pin { height: 200vh; } }
+.cs-head__in { display: grid; gap: 16px; }
+.cs-head:has([data-tgpin]) { display: block; height: 260vh; padding-top: 0; }
+.cs-head:has([data-tgpin]) > .cs-head__in { position: sticky; top: 0; padding-top: 40px; }
+@media (max-width: 760px) { .cs-head:has([data-tgpin]) { height: auto; } .cs-head:has([data-tgpin]) > .cs-head__in { position: static; } }

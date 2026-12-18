@@ -78,13 +78,13 @@ export function initCase() {
     const pin = g.closest<HTMLElement>('[data-tgpin]');
     if (pin) {
       // scroll drives the face: hold at each year, glide between them
-      const card = pin.firstElementChild as HTMLElement;
-      const span = () => Math.max(1, pin.offsetHeight - card.offsetHeight - 160);
+      const head = (pin.closest('.cs-head') as HTMLElement) || pin; const card = (head.querySelector('.cs-head__in') as HTMLElement) || pin;
+      const span = () => Math.max(1, head.offsetHeight - card.offsetHeight - 80);
       const toK = (p: number) => { const h = 0.12; const q = Math.min(2, Math.max(0, (p - h) / (1 - 2 * h) * 2)); const s = Math.min(1, Math.floor(q)); const f = q - s; return s + Math.min(1, Math.max(0, (f - 0.15) / 0.7)); };
-      const paint = () => { const p = Math.min(1, Math.max(0, (-pin.getBoundingClientRect().top + 60) / span())); const kk = toK(p); g.style.setProperty('--k', kk.toFixed(3)); show(Math.round(kk)); };
+      const paint = () => { const p = Math.min(1, Math.max(0, -head.getBoundingClientRect().top / span())); const kk = toK(p); g.style.setProperty('--k', kk.toFixed(3)); show(Math.round(kk)); };
       let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
       addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); paint();
-      const goTo = (k: number) => { const p = [0.09, 0.5, 0.95][k]; scrollTo({ top: pin.getBoundingClientRect().top + scrollY - 60 + p * span(), behavior: 'smooth' }); };
+      const goTo = (k: number) => { const p = [0.09, 0.5, 0.95][k]; scrollTo({ top: head.getBoundingClientRect().top + scrollY + p * span(), behavior: 'smooth' }); };
       btns.forEach((b, i) => b.addEventListener('click', (e) => { e.stopImmediatePropagation(); goTo(i); }, true));
     }
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { g.classList.add('hint'); io.disconnect(); } }, { threshold: 0.6 });
