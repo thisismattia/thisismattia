@@ -413,3 +413,7 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .uv-badges { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding: 18px; background: #141414; border: 1px solid #242424; border-radius: 6px; }
 .uv-badges img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 @media (max-width: 760px) { .uv-sys { grid-template-columns: 1fr; } .uv-badges { grid-template-columns: repeat(3, 1fr); } .uv__n span { display: none; } }
+.cs-light, .cs-light img { background: #fff; }
+.cs-big { grid-template-rows: none; grid-auto-rows: clamp(240px, 26vw, 360px); }
+.cs-biz .p-c img { object-fit: contain; background: #fff; padding: 3%; box-sizing: border-box; }
+.cs-pair.cs-light img { object-fit: contain; padding: 4%; box-sizing: border-box; }
