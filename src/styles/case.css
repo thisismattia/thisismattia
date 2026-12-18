@@ -382,3 +382,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-pin .cs-scrub__row input { accent-color: #e8e8e8; }
 .cs-pin .cs-scrub__row b { color: var(--text); }
 .cs-pin .cs-dots { grid-template-columns: repeat(28, 10px); justify-content: space-between; row-gap: 10px; }
+.cs-logos img { background: #f4f4f4; object-fit: contain; padding: 14%; box-sizing: border-box; aspect-ratio: 1; }
