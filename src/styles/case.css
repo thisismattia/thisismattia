@@ -359,3 +359,8 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-pin .cs-scrub__img img { transition: opacity .35s ease; }
 @media (max-width: 760px) { .cs-pin { height: 220vh; } }
 .cs-prod .p-c img { object-fit: contain; background: #fff; }
+
+/* growth card: pinned while the page scrolls through 2015 → 2019 → 2024 */
+.cs-head__pin { height: 230vh; position: relative; }
+.cs-head__pin > .cs-head__card { position: sticky; top: max(84px, calc(50vh - 240px)); }
+@media (max-width: 760px) { .cs-head__pin { height: 200vh; } }
