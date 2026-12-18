@@ -365,3 +365,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-head:has([data-tgpin]) { display: block; height: 260vh; padding-top: 0; }
 .cs-head:has([data-tgpin]) > .cs-head__in { position: sticky; top: 0; padding-top: 40px; }
 @media (max-width: 760px) { .cs-head:has([data-tgpin]) { height: auto; } .cs-head:has([data-tgpin]) > .cs-head__in { position: static; } }
+.cs-grid figure > video { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; border-radius: 6px; border: 1px solid #2a2a2a; background: #f3f5ef; }
