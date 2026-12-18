@@ -374,3 +374,4 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .v2site__hero video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; border-radius: 2px; box-shadow: 0 16px 32px rgba(0,0,0,.18); }
 .cs-prod { grid-template-rows: clamp(220px, 24vw, 320px); }
 .cs-prod .p-f { grid-row: span 2; }
+.cs-main > p.cs-gap { margin-top: 32px; }

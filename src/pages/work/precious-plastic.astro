@@ -15,7 +15,7 @@ const logo = [
   [A + '5f8e9d54ad6d753637716da2_overview-all-logos-1500x829.jpeg', 'Community', 'We asked the community to submit their ideas.'],
   [A + '5f8e9d559a0f000f245a2e95_logo_sketch-1500x1483.jpeg', 'Sketches', 'We selected the best ideas and refined them.'],
   [A + '5f8e9d5585639ecf99cb5578_last-vote-1500x785.jpeg', 'Final vote', 'Top three, cleaned up and put to a vote.'],
-  ['/images/pp/logo-final.svg', 'New logo', 'Inspired and chosen by the community.'],
+  ['/images/pp/logo-v1.svg', 'New logo', 'Inspired and chosen by the community.'],
 ];
 const v3: [string, string, string][] = [
   ['Feb 2017', P + '5e0fedfe6a42a465fc500c66_banan-campaign.jpg', 'The “go bananas” campaign: 200 people applied, €20k raised to fund V3.'],
@@ -77,7 +77,7 @@ I joined as the first designer and left as Director, helping turn an idea into a
     <p>I joined to help create Version 2. My first assignment was to create the logo, in the open with the community: inspiration first, then concepts, sketches and votes.</p>
     <figure class="cs-gal full" data-gal>
       <div class="cs-gal__main">{logo.map(([src, l], i) => i === logo.length - 1
-        ? <video class="on" src="/images/pp/logo-animation.mp4" poster="/images/pp/logo-animation.jpg" autoplay muted loop playsinline aria-label={l}></video>
+        ? <video class="on" src="/images/pp/logo-v1-animation.mp4" poster="/images/pp/logo-v1-animation.jpg" autoplay muted loop playsinline aria-label={l}></video>
         : <img src={src} alt={l} loading="lazy" />)}</div>
       <div class="cs-gal__row">{logo.map(([src, l, d], i) => <button aria-pressed={i === logo.length - 1 ? 'true' : 'false'} data-i={i}><img src={src} alt="" loading="lazy" /><span>{i + 1}. {l}</span><small>{d}</small></button>)}</div>
     </figure>
@@ -99,7 +99,7 @@ I joined as the first designer and left as Director, helping turn an idea into a
         <div class="v2site__bar">Want to help us? <u>SPREAD</u> the project.</div>
       </div>
     </div>
-    <p>The result: <b class="cs-hl">100M+</b> people reached in the first month. A few thousand built machines and started recycling on a small scale.</p>
+    <p class="cs-gap">The result: <b class="cs-hl">100M+</b> people reached in the first month. A few thousand built machines and started recycling on a small scale.</p>
     <div class="cs-press" aria-label="Featured in">
       <a href="https://www.forbes.com/sites/jeffkart/2020/02/12/this-open-source-precious-plastic-project-is-changing-what-waste-means-and-how-recycling-is-done/" target="_blank" rel="noopener" title="Forbes: This Open-Source ‘Precious Plastic’ Project Is Changing What Waste Means"><img src="/images/press/forbes.svg" alt="Forbes" style="height:26px" /></a>
       <a href="https://www.fastcompany.com/40486883/these-diy-machines-let-anyone-recycle-plastic-into-new-products" target="_blank" rel="noopener" title="Fast Company: These DIY Machines Let Anyone Recycle Plastic Into New Products"><img src="/images/press/fastcompany.svg" alt="Fast Company" style="height:20px" /></a>
