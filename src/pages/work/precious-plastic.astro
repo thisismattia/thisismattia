@@ -156,8 +156,19 @@ I joined as the first designer and left as Director, helping turn an idea into a
     wins={['€300,000 Famae award', 'Team of 3 → 40 in a few weeks, 112 people over 15 months', 'Version 4 released, January 2020']}>
     <p>With Version 4 we aimed to help people turn a recycling play into a business. We brought together <b class="cs-hl">112</b> people and spent <b class="cs-hl">16 months</b> on new machines, strategy, business model design and web.</p>
     <img class="cs-img full" src="/images/pp/v4-portugal.jpg" alt="Planning Version 4 on a cliff in Portugal, the vans flying the Precious Plastic flag" loading="lazy" />
+    <div class="cs-stats cs-stats--diag"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>to develop V4</span></div><div><b>3 → 40</b><span>people in a few weeks</span></div></div>
+    <img class="cs-img full" src="/images/pp/v4-flag.jpg" alt="Fight plastic waste: the call to join Version 4" loading="lazy" />
+    <div class="cs-pin full">
+    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="3,40,112" data-pin>
+      <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
+      <div class="cs-dots">{Array.from({ length: 112 }, () => <i></i>)}</div>
+      <div class="cs-scrub__row"><input type="range" min="0" max="2" step="any" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
+      <p class="cs-scrub__cap"></p>
+    </div>
+    </div>
     <h3 class="cs-h3">The Precious Plastic Universe</h3>
     <p>The core strategy of V4. Instead of asking every recycler to do everything, we split the work into roles that depend on each other, each with a clear job, its own tools and a place on the map. Together they form a local recycling economy that any town can start.</p>
+    <video class="cs-img full" src="/images/pp/v4/universe.mp4" poster="/images/pp/v4/universe.jpg" autoplay muted loop playsinline aria-label="The Precious Plastic Universe logo animation"></video>
     <div class="uv full" aria-label="The Precious Plastic Universe">
       <div class="uv__map">
         <svg class="uv__orbit" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="210" /><path d="M300 90 L300 510 M90 300 L510 300" /></svg>
@@ -176,16 +187,6 @@ I joined as the first designer and left as Director, helping turn an idea into a
     </div>
     <div class="uv-badges full" aria-label="Badges">
       <img src="/images/pp/kit/badge-workspace.png" alt="Workspace badge" /><img src="/images/pp/kit/badge-collection-point.png" alt="Collection Point badge" /><img src="/images/pp/kit/badge-community-point.png" alt="Community Point badge" /><img src="/images/pp/kit/badge-machine-shop.png" alt="Machine Shop badge" /><img src="/images/pp/v4/badge-member.png" alt="Member badge" /><img src="/images/pp/v4/pro-icon.png" alt="Pro badge" />
-    </div>
-    <div class="cs-stats cs-stats--diag"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>to develop V4</span></div><div><b>3 → 40</b><span>people in a few weeks</span></div></div>
-    <img class="cs-img full" src="/images/pp/v4-flag.jpg" alt="Fight plastic waste: the call to join Version 4" loading="lazy" />
-    <div class="cs-pin full">
-    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="3,40,112" data-pin>
-      <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-      <div class="cs-dots">{Array.from({ length: 112 }, () => <i></i>)}</div>
-      <div class="cs-scrub__row"><input type="range" min="0" max="2" step="any" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
-      <p class="cs-scrub__cap"></p>
-    </div>
     </div>
     <h3 class="cs-h3">Turn recycling into a business</h3>
     <p>Machines alone don’t make a livelihood. With V4 we treated recycling as a business problem and designed a system to turn micro recyclers into entrepreneurs: an Action Plan to frame the venture, a Business Plan template to pitch it, and a Workspace Calculator to price products and forecast payback, all backed by video tutorials and spreadsheets anyone can adapt.</p>
