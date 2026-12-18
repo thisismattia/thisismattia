@@ -420,3 +420,8 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-biz { grid-auto-rows: clamp(220px, 24vw, 320px); }
 .cs-mach .p-f { grid-row: span 1; }
 .cs-prod .p-tall { grid-row: span 2; }
+.cs-cards--v .cs-card { text-decoration: none; color: inherit; }
+.cs-cards--v .cs-card__img { position: relative; }
+.cs-cards--v .cs-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.cs-card__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--y); color: #111; display: grid; place-items: center; font-style: normal; font-size: 14px; padding-left: 3px; box-sizing: border-box; }
+a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }

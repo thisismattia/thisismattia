@@ -11,16 +11,16 @@ const box = position || resp || wins;
   <aside class="cs-left">
     {box
       ? <div class="cs-role">
-          <span class="cs-tag">{label}</span>
+          {label && <span class="cs-tag">{label}</span>}
           {position && <p class="cs-pos">{position}</p>}
           {team && <div class="cs-list"><b>Team</b><ul><li>{team}</li></ul></div>}
           {resp && <div class="cs-list"><b>Responsibilities</b><ul>{resp.map((r) => <li>{r}</li>)}</ul></div>}
           {wins && <div class="cs-list"><b>Achievements</b><ul>{wins.map((r) => <li>{r}</li>)}</ul></div>}
         </div>
-      : <span class="cs-tag">{label}</span>}
+      : label && <span class="cs-tag">{label}</span>}
   </aside>
   <div class="cs-main">
-    {box && <span class="cs-pill">{label}</span>}
+    {box && label && <span class="cs-pill">{label}</span>}
     <h2 class="cs-h">{title}</h2>
     <slot />
   </div>
