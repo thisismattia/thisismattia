@@ -81,7 +81,10 @@ export function initTakeover() {
     const rows = (RECAP[title] || []).map(([k, v]) => k === 'Link'
       ? `<dt>${k}</dt><dd><a class="take-link" href="https://${v}" target="_blank" rel="noopener"><span>${v}</span>${linkIcon}</a></dd>`
       : `<dt>${k}</dt><dd>${v}</dd>`).join('');
-    const results = Array.from(card.querySelectorAll('.impact > span')).map((sp) => { const b = sp.querySelector('b'); const k = sp.firstChild?.textContent || ''; return `<dt>${k}</dt><dd>${(b?.textContent || '').replace(/(up|down)\s*/i, ' ').replace(/\s+/g, ' ').trim()}</dd>`; }).join('');
+    // a card can carry its own results for the panel (data-results); otherwise reuse the metrics on the card
+    const own = card.querySelector<HTMLElement>('.impact')?.dataset.results;
+    const results = own ? (JSON.parse(own) as [string, string][]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')
+      : Array.from(card.querySelectorAll('.impact > span')).map((sp) => { const b = sp.querySelector('b'); const k = sp.firstChild?.textContent || ''; return `<dt>${k}</dt><dd>${(b?.textContent || '').replace(/(up|down)\s*/i, ' ').replace(/\s+/g, ' ').trim()}</dd>`; }).join('');
     rest.innerHTML = `<div class="take-rest__in"><p class="take-k">Project</p><dl>${rows}</dl>${results ? `<p class="take-k">Results</p><dl>${results}</dl>` : ''}</div>`;
     document.body.appendChild(rest);
 

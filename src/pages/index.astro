@@ -13,7 +13,9 @@ const work = [
     video: '/videos/pp-cover.mp4',
     alt: 'Precious Plastic Open Source Fund page',
     pinned: true,
-    impact: [['Reached', '', '100M+'], ['Organisations', '', '1,200+'], ['Countries', '', '120+'], ['Recycled', '', '~8,400 t/yr']],
+    impact: [['Visitors', '', '8M'], ['Downloads', '', '1M+'], ['Members', '', '20.000']],
+    // Results panel of the open case; without this it repeats the card's metrics
+    results: [['Reached', '100M+'], ['Organisations', '1,200+'], ['Countries', '120+'], ['Recycled', '~8,400 t/yr']],
   },
   {
     title: 'Pure Melt — 360° rebrand',
@@ -135,7 +137,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             <div class="card-body">
               <div class="card-title">{w.title.split(' — ')[0]}</div>
               <p class="card-desc">{w.desc}</p>
-              <div class="impact">
+              <div class="impact" data-results={w.results && JSON.stringify(w.results)}>
                 {w.impact.map(([label, arrow, value]) => (
                   <span>{label}<b>{arrow && <span class="arr" aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↑' ? 'up ' : 'down '}</span>}{value}</b></span>
                 ))}
