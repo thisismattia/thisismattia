@@ -26,7 +26,6 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next, 
     {years && <nav class="cs-rail" aria-label="Timeline">{Array.from({ length: years[1] - years[0] + 1 }, (_, i) => <span data-y={years[0] + i}>{years[0] + i}</span>)}</nav>}
     <slot />
     <footer class="cs-end">
-      <p class="cs-k">That’s the story</p>
       <h2 class="cs-bye">Thanks for reading this far!</h2>
       <a class="cta cta--main" href="/#chat">Let's<span class="cta-dash"></span>talk</a>
       {next && <a class="cs-next" href={next[1]}>Next story · {next[0]} →</a>}
