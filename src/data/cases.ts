@@ -1,5 +1,5 @@
 // Case studies. Each one gets its own URL at /work/<slug> and opens inside the column takeover
-// on the homepage. Precious Plastic has a full story (src/pages/work/precious-plastic.astro);
+// on the homepage. Precious Plastic and Pure Melt have full stories (src/pages/work/<slug>.astro);
 // the others use the short template in src/pages/work/[slug].astro until their stories are written.
 export type Case = {
   slug: string; title: string; tone: string; video: string; poster: string; intro: string;
@@ -10,12 +10,6 @@ export const NAMES: Record<string, string> = { 'precious-plastic': 'Precious Pla
 export const next = (slug: string): [string, string] => { const s = ORDER[(ORDER.indexOf(slug) + 1) % ORDER.length]; return [NAMES[s], `/work/${s}`]; };
 
 export const CASES: Case[] = [
-  {
-    slug: 'pure-melt', title: 'Pure Melt', tone: '#583522', video: '/videos/puremelt-cover.mp4', poster: '/images/puremelt-cover-poster.jpg',
-    intro: 'Led the rebrand of Australian chocolate brand Pure Melt: logo, packaging, subscriptions and the full e-commerce on Shopify.',
-    year: 2025, position: 'Design Lead', role: ['Rebrand and logo', 'Packaging', 'Subscriptions', 'Shopify e-commerce'],
-    stats: [['↑ 8%', 'conversion rate'], ['Byron Bay', 'Australia'], ['2025', 'year']], link: ['puremeltchocolate.com', 'https://puremeltchocolate.com/'],
-  },
   {
     slug: 'genki-greens', title: 'Genki Greens', tone: '#ebfbe0', video: '/videos/genki-cover.mp4', poster: '/images/genki-cover-poster.jpg',
     intro: 'Subscription model and launch strategy for a new DTC microgreens offer, with a landing page built around one idea: eat more greens.',

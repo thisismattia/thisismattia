@@ -1,0 +1,115 @@
+---
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import Chapter from '../../components/case/Chapter.astro';
+import { next } from '../../data/cases';
+// Pure Melt case study, on the shared case template (components/case).
+// Sources for every fact and number: project doc claude/pure-melt-data.md.
+// price per pouch (AUD) in the live shop, one-time purchase
+const tiers: [string, string, string][] = [['1 pouch', '$25.00', ''], ['2 pouches', '$23.75', '5% off'], ['4 pouches', '$21.25', '15% off'], ['8 pouches', '$20.00', '20% off']];
+---
+<CaseLayout
+  title="Pure Melt"
+  metaTitle="Pure Melt — Mattia Bernini"
+  description="Rebranding an Australian chocolate brand to go nationwide: strategy, logo, packaging, subscriptions and a Shopify store."
+  intro="A mum in Byron Bay started making chocolate her gluten-intolerant son could eat. Years later, that son joined the business to take it nationwide.
+I led the rebrand to get them there: strategy, logo, packaging, subscriptions and a new Shopify store."
+  years={[2024, 2025]}
+  tone="#583522" video="/videos/puremelt-cover.mp4" poster="/images/puremelt-cover-poster.jpg" next={next('pure-melt')}>
+
+  <Chapter label="In short" kind="outline" title="From Byron Bay markets to a brand ready for all of Australia." chip="In short">
+    <p>Pure Melt makes organic, vegan, gluten-free chocolate by hand: a drinking chocolate and a heart-shaped treat called Love Bites. Sarah Wheeler founded it in 2011. In April 2024 I started working with her and her son Felix on what came next.</p>
+    <img class="cs-img full" src="/images/pm/table.jpg" alt="Two people sharing Pure Melt drinking chocolate and Love Bites at a table" />
+  </Chapter>
+
+  <Chapter label="The problem" kind="outline" from={2024} title="Loved by those who knew it, easy to miss for everyone else." chip="The problem">
+    <p>The chocolate was never the issue. The brand around it had grown one product at a time: kraft bags with a sticker, tubes with a pattern of their own, a multicolour logo. At a market stall Sarah could tell the story herself. On a shelf or a screen, the packaging had to do it alone.</p>
+    <img class="cs-img full" src="/images/pm/before-range.jpg" alt="The old drinking chocolate range: kraft bags with a brown sticker and a multicolour logo" loading="lazy" />
+    <p class="cs-k">The drinking chocolate range before the rebrand.</p>
+  </Chapter>
+
+  <Chapter label="Strategy" from={2024} title="Before drawing anything, we agreed on what Pure Melt stands for." chip="Strategy"
+    position="Design Lead"
+    resp={['Strategy workshops', 'Purpose, vision and values', 'Audience and positioning']}
+    wins={['One shared direction for founders and team', 'Two clear audiences to design for']}>
+    <p>I ran a series of workshops with the founders and the team. Everyone wrote their own answers first, then we worked them into one: why Pure Melt exists, where it’s heading and who it’s for.</p>
+    <div class="cs-bento full">
+      <div class="cs-tile cs-tile--w"><span>Purpose</span><p class="pm-say">Craft the tastiest, healthiest, allergy-friendly chocolate treats and habits to spread happiness.</p></div>
+      <div class="cs-tile"><span>Audience one</span><p class="pm-say pm-say--s">Mums looking for allergy-friendly chocolate with no nasties for their kids.</p></div>
+      <div class="cs-tile"><span>Audience two</span><p class="pm-say pm-say--s">Young professionals who want the best-tasting chocolate that’s also good for them.</p></div>
+    </div>
+    <p>We agreed on four values: taste rules, allergy conscious, humans first, health before business.</p>
+    <p>The workshops also gave us the idea that carries the brand: chocolate as a small daily pause. It became the line <i>Pause. Melt. Bliss.</i></p>
+  </Chapter>
+
+  <Chapter label="Brand" from={2024} title="We set out to draw a monk. We ended up with a heart that looks back at you." chip="Brand"
+    position="Design Lead"
+    resp={['Logo and brand identity', 'Tone of voice', 'Creative direction']}
+    wins={['A new logo', 'One character for the whole range']}>
+    <p>Our first direction was a meditating monk, sometimes a monkey, to express mindfulness and an otherworldly taste. The brand that made it to the shelf is simpler: a chocolate heart with two big eyes, sitting right between <i>pure</i> and <i>melt</i>.</p>
+    <div class="cs-ba full"><img src="/images/pm/logo-old.jpg" alt="Old logo: puremelt chocolate in multicolour typewriter letters" loading="lazy" /><span aria-hidden="true">→</span><img src="/images/pm/logo-new.jpg" alt="New logo: pure melt in a soft serif, with a chocolate heart with eyes between the words" loading="lazy" /></div>
+    <p>The heart was already in the old logo and in the shape of the Love Bites. We gave it a face and a job. It works as a logo, a flavour code, a tick box and a character that can look around, and the soft, rounded lettering feels like it’s melting too.</p>
+    <h3 class="cs-h3">A voice that doesn’t take itself too seriously</h3>
+    <p>Healthy food brands tend to lecture. Pure Melt jokes. Love Bites are “not-not a cookie”, and the refund policy promises ALLLL your money back.</p>
+    <img class="cs-img full" src="/images/pm/voice.jpg" alt="The money-back promise on the website, surrounded by heart characters" loading="lazy" />
+  </Chapter>
+
+  <Chapter label="Packaging" from={2024} to={2025} title="One pack, one heart, one colour per flavour." chip="Packaging"
+    position="Design Lead"
+    resp={['Packaging system', 'Pouches, sachets and boxes']}
+    wins={['5 drinking chocolates and 3 Love Bites in one system']}>
+    <p>Each drinking chocolate is the same dark pouch with the same heart. Only the colour and the direction of its gaze change, so you can find your flavour from across the room, and a new one can join without a redesign.</p>
+    <img class="cs-img full" src="/images/pm/flavours.jpg" alt="The five drinking chocolate pouches: Orange, Pure, Dark, Ginger and Mint" loading="lazy" />
+    <div class="cs-pair full pm-tall"><img src="/images/pm/pure.jpg" alt="Hands holding the Pure drinking chocolate pouch" loading="lazy" /><img src="/images/pm/range.jpg" alt="A woman holding pouches of Ginger, Mint and Pure" loading="lazy" /></div>
+    <h3 class="cs-h3">Love Bites, not-not a cookie</h3>
+    <p>Love Bites needed to belong to the same family and still stand on their own. The sachets put the product up front in bright, flavour-coded colours, while the box brings back the heart and the dark chocolate brown.</p>
+    <img class="cs-img full" src="/images/pm/lovebites.jpg" alt="Love Bites sachets: Hazelnut, Double Chocolate and Almond" loading="lazy" />
+    <div class="cs-pair full pm-tall"><img src="/images/pm/lb-boxes.jpg" alt="Love Bites boxes stacked, with Love Bites on top" loading="lazy" /><img src="/images/pm/mailer.jpg" alt="A delivery box filled with pouches and Love Bites boxes" loading="lazy" /></div>
+  </Chapter>
+
+  <Chapter label="Subscriptions" from={2025} title="Turning a treat into a habit." chip="Subscriptions"
+    position="Design Lead"
+    resp={['Subscription model', 'Pricing structure', 'Bundles']}
+    wins={['Subscriptions on drinks, bites and bundles']}>
+    <p>If Pure Melt is a daily pause, buying it once makes little sense. So we built the offer around coming back: the more you stock up, the less each pouch costs, and subscribing takes another 5% off. You can pause, skip or cancel at any time.</p>
+    <div class="cs-box full">
+      <div class="cs-stats cs-stats--4">{tiers.map(([n, p, d]) => <div><b>{p}</b><span>each, for {n}{d && <><br />{d}</>}</span></div>)}</div>
+      <span class="cs-legend">Drinking Chocolate, one-time price per pouch in Australian dollars. Subscribers save an extra 5%.</span>
+    </div>
+    <video class="cs-img full" src="/images/pm/subscribe-loop.mp4" poster="/images/pm/subscribe-loop.jpg" autoplay muted loop playsinline aria-label="Choosing flavours and switching between subscription and one-time purchase"></video>
+    <h3 class="cs-h3">The monthly bundle</h3>
+    <p>For anyone who doesn’t want to choose, a bundle brings both products together. It spells out what arrives each month and what you save, and delivery is free.</p>
+    <img class="cs-img full" src="/images/pm/bundle.jpg" alt="The Chocolate Bundle on the website: what you receive monthly, with prices and free delivery" loading="lazy" />
+  </Chapter>
+
+  <Chapter label="The store" from={2025} title="A shop that works like a good market stall." chip="The store"
+    position="Design Lead"
+    resp={['UX and UI design', 'Leading the Shopify build with developers']}
+    wins={['New store launched, August 2025', '↑ 8% conversion rate']}>
+    <p>We designed the e-commerce from scratch and built it on Shopify with a small team of developers. It says hello, shows the chocolate, answers the obvious questions, then makes it easy to take some home.</p>
+    <div class="cs-browser full">
+      <div class="cs-browser__bar"><i></i><i></i><i></i><span>puremeltchocolate.com</span></div>
+      <img class="pm-shot" src="/images/pm/site-hero.jpg" alt="The top of the Pure Melt homepage: the logo over a cup of drinking chocolate" loading="lazy" />
+    </div>
+    <ul class="cs-ul">
+      <li>Two products, not a catalogue: Drinks and Bites, plus bundles</li>
+      <li>Quantity, flavour and subscription chosen on one page, in that order</li>
+      <li>Money-back guarantee right next to the buy button</li>
+      <li>New photography built around sharing a cup, not just the pack</li>
+    </ul>
+    <div class="cs-pair full"><img src="/images/pm/share.jpg" alt="Sharing Love Bites and drinking chocolate" loading="lazy" /><img src="/images/pm/box.jpg" alt="Opening a box of Pure Melt" loading="lazy" /></div>
+    <p class="cs-gap">The new Pure Melt went live in August 2025. The result: conversion rate up <b class="cs-hl">8%</b>.</p>
+  </Chapter>
+
+  <section class="cs-close">
+    <p>“He is calm under pressure, collaborative, and brings a rare mix of artistry and strategy.”</p>
+    <p>Sarah Wheeler, founder of Pure Melt</p>
+  </section>
+</CaseLayout>
+
+<style is:global>
+  .pm-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
+  .pm-say--s { font-size: 17px; line-height: 23px; }
+  .pm-tall img { aspect-ratio: 4/5; }
+  .pm-shot { display: block; width: 100%; }
+  @media (max-width: 760px) { .pm-say { font-size: 19px; line-height: 25px; } }
+</style>
