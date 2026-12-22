@@ -1,6 +1,6 @@
 // Case studies. Each one gets its own URL at /work/<slug> and opens inside the column takeover
-// on the homepage. Precious Plastic and Pure Melt have full stories (src/pages/work/<slug>.astro);
-// the others use the short template in src/pages/work/[slug].astro until their stories are written.
+// on the homepage. Precious Plastic, Pure Melt and Genki Greens have full stories (src/pages/work/<slug>.astro);
+// Maggese uses the short template in src/pages/work/[slug].astro until its story is written.
 export type Case = {
   slug: string; title: string; tone: string; video: string; poster: string; intro: string;
   year: number; position: string; role: string[]; stats: [string, string][]; link: [string, string];
@@ -10,12 +10,6 @@ export const NAMES: Record<string, string> = { 'precious-plastic': 'Precious Pla
 export const next = (slug: string): [string, string] => { const s = ORDER[(ORDER.indexOf(slug) + 1) % ORDER.length]; return [NAMES[s], `/work/${s}`]; };
 
 export const CASES: Case[] = [
-  {
-    slug: 'genki-greens', title: 'Genki Greens', tone: '#ebfbe0', video: '/videos/genki-cover.mp4', poster: '/images/genki-cover-poster.jpg',
-    intro: 'Subscription model and launch strategy for a new DTC microgreens offer, with a landing page built around one idea: eat more greens.',
-    year: 2025, position: 'Design Partner', role: ['Go-to-market', 'Subscription model', 'Webflow build'],
-    stats: [['↑ 6%', 'conversion rate'], ['Alkmaar', 'Netherlands'], ['2025', 'year']], link: ['getyourdailygreens.com', 'https://www.getyourdailygreens.com/en'],
-  },
   {
     slug: 'maggese', title: 'Maggese', tone: '#0c2416', video: '/videos/maggese-cover.mp4', poster: '/images/maggese-cover-poster.jpg',
     intro: "Positioning, digital strategy and design for Chef Marino's fine-dining: a calm, avant-garde website to fill slow nights.",
