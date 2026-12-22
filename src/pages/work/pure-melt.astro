@@ -64,6 +64,9 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     wins={['One system across products and flavours']}>
     <p>For Pure Melt, we took the logo further and turned it into a functional, dynamic system that works across their products and flavours.</p>
     <p>Each flavour has its own colour, the same on the pack and online. The eyes move to convey emotion and humour. And the heart goes beyond the logo: it’s also the stamp on the pack and the tick box on the website.</p>
+    <div class="pm-car full" data-car role="img" aria-label="The drinking chocolate pouches, one heart and one colour per flavour: Mint, Orange, Pure, Dark and Ginger">
+      {['mint', 'orange', 'pure', 'dark', 'ginger'].map((f) => <img src={`/images/pm/pouch-${f}.webp`} alt="" />)}
+    </div>
     <div class="pm-mas full">
       <div>
         <img src="/images/pm/sys-eyes.jpg" alt="Large overlapping hearts in different colours, their eyes looking in different directions" loading="lazy" />
@@ -147,7 +150,9 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   .pm-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .pm-say--s { font-size: 17px; line-height: 23px; }
   .pm-tall img, .pm-short { aspect-ratio: 4/5; object-fit: cover; }
-  .pm-mas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .pm-car { position: relative; aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #fbeee1; }
+  .pm-car img { position: absolute; left: 50%; top: 50%; width: 33%; margin: -24.52% 0 0 -16.5%; will-change: transform; }
+  .pm-mas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; margin-top: -4px; }
   .pm-mas > div { display: flex; flex-direction: column; gap: 12px; }
   .pm-mas img { display: block; width: 100%; border-radius: 6px; object-fit: cover; }
   .pm-mas > div:last-child img:first-child { flex: 1 0 auto; } /* evens out the two columns */

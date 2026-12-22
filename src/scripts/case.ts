@@ -239,4 +239,25 @@ export function initCase() {
     new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting;
       if (on && v.paused) { v.currentTime = 0; v.play().catch(() => { v.controls = true; }); } else if (!on) v.pause(); }, { threshold: 0.4 }).observe(v);
   });
+
+  // flavour carousel: the middle card at 100%, the others at 80%, one step at a time
+  $$('[data-car]').forEach((el) => {
+    const cards = $$('img', el), n = cards.length, HOLD = 1100, MOVE = 950, CYCLE = HOLD + MOVE;
+    // slow start, speeds up, soft landing: cubic-bezier(.72, 0, .16, 1)
+    const ease = (x: number) => { let a = 0, b = 1, u = .5; for (let i = 0; i < 20; i++) { u = (a + b) / 2; 3 * (1 - u) * (1 - u) * u * .72 + 3 * (1 - u) * u * u * .16 + u * u * u < x ? (a = u) : (b = u); } return 3 * (1 - u) * u * u + u * u * u; };
+    const draw = (p: number) => {
+      const w = cards[0].offsetWidth, gap = el.clientWidth * .026;
+      cards.forEach((c, i) => {
+        const d = ((((i - p + n / 2) % n) + n) % n) - n / 2, k = Math.abs(d), near = Math.min(k, 1), s = 1 - .2 * near;
+        const x = Math.sign(d) * (near * (.9 * w + gap) + Math.max(k - 1, 0) * (.8 * w + gap));
+        c.style.transform = `translate3d(${x}px,0,0) scale(${s})`;
+      });
+    };
+    let raf = 0, t = 0, last = 0;
+    const loop = (now: number) => { t += Math.min(now - last, 50); last = now; const c = Math.floor(t / CYCLE), r = t - c * CYCLE; draw(2 + c + (r > HOLD ? ease((r - HOLD) / MOVE) : 0)); raf = requestAnimationFrame(loop); };
+    draw(2); new ResizeObserver(() => { if (!raf) draw(2 + Math.floor(t / CYCLE)); }).observe(el);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting;
+      if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: 0.2 }).observe(el);
+  });
 }
