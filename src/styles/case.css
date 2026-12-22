@@ -439,8 +439,6 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-body { position: relative; }
 .cs-side { position: absolute; inset: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; padding: 120px var(--pad) 0 var(--rail); max-width: calc(var(--max) + var(--pad) + var(--rail)); pointer-events: none; }
 .cs-side .cs-left { pointer-events: auto; }
-.cs-side .cs-pos { margin: 0; }
-.cs-sub { margin: 4px 0 0; color: var(--text-2); }
 .cs-body .cs-ch .cs-left > * { display: none; }
 .cs-pill--side { display: none; } .cs-body .cs-pill--side { display: inline-block; }
 @media (max-width: 760px) { .cs-side { position: static; grid-template-columns: 1fr; padding: 48px var(--pad) 0; } .cs-body .cs-ch .cs-left { display: none; } }

@@ -24,12 +24,13 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next, 
       <div class="cs-prog"><i id="prog"></i></div>
     </header>
     <figure class="cs-hero"><video src={video} poster={poster} muted loop playsinline autoplay></video></figure>
-    <div class="cs-head"><div class="cs-head__in"><h1 class="cs-title">{logo && <img class="cs-logo" src={logo} alt="" />}{title}</h1><p class="cs-intro">{intro}</p><slot name="head" /></div></div>
+    <div class="cs-head"><div class="cs-head__in"><h1 class="cs-title">{logo && <img class="cs-logo" src={logo} alt="" />}<slot name="logo" />{title}</h1><p class="cs-intro">{intro}</p><slot name="head" /></div></div>
     {years && <nav class="cs-rail" aria-label="Timeline">{Array.from({ length: years[1] - years[0] + 1 }, (_, i) => <span data-y={years[0] + i}>{years[0] + i}</span>)}</nav>}
     {side
       ? <div class="cs-body">
           <div class="cs-side"><aside class="cs-left"><div class="cs-role">
-            <div><p class="cs-pos">{side.title}</p><p class="cs-sub">{side.position}</p></div>
+            <span class="cs-tag">{side.title}</span>
+            <p class="cs-pos">{side.position}</p>
             <div class="cs-list"><b>Responsibilities</b><ul>{side.resp.map((r) => <li>{r}</li>)}</ul></div>
             <div class="cs-list"><b>Achievements</b><ul>{side.wins.map((r) => <li>{r}</li>)}</ul></div>
           </div></aside></div>

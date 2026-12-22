@@ -281,6 +281,18 @@ export function initCase() {
       if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: .25 }).observe(el);
   });
 
+  // logo with eyes: the pupils look at the mouse, also when it's over the homepage around the embedded page
+  $$('[data-eyes]').forEach((el) => {
+    const pup = $$('[data-pupil]', el), R = 16; let x = 0, y = -15.5, tx = x, ty = y, raf = 0;
+    const draw = () => { x += (tx - x) * .18; y += (ty - y) * .18; pup.forEach((p) => p.setAttribute('transform', `translate(${x.toFixed(2)} ${(y + 15.5).toFixed(2)})`));
+      raf = Math.hypot(tx - x, ty - y) > .05 ? requestAnimationFrame(draw) : 0; };
+    const look = (px: number, py: number) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * .34), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 40) * R; tx = (dx / d) * k; ty = (dy / d) * k; if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') look(e.clientX, e.clientY); }, { passive: true });
+    try { const f = window.frameElement; if (f) { const up = (e: PointerEvent) => { const r = f.getBoundingClientRect(); if (e.pointerType === 'mouse') look(e.clientX - r.left, e.clientY - r.top); };
+      parent.addEventListener('pointermove', up, { passive: true }); addEventListener('pagehide', () => parent.removeEventListener('pointermove', up)); } } catch { /* embedded elsewhere */ }
+  });
+
   // steps light up one after the other when they come into view
   $$('[data-flow]').forEach((el) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

@@ -1,6 +1,7 @@
 ---
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
+import PureMeltLogo from '../../components/case/PureMeltLogo.astro';
 import { next } from '../../data/cases';
 // Pure Melt case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/pure-melt-data.md.
@@ -14,8 +15,9 @@ As Creative Director, I guided the founders from idea to launch.
 The full rebrand included strategy, identity, packaging, subscriptions and a new Shopify store."
   years={[2024, 2025]}
   tone="#583522" video="/videos/puremelt-cover.mp4?v=2" poster="/images/puremelt-cover-poster.jpg?v=2" next={next('pure-melt')}
-  logo="/images/pm/logo-heart.svg"
   side={{ title: 'Pure Melt Rebrand', position: 'Creative Director', resp: ['Strategy', 'Creative direction', 'Packaging', 'Ecommerce'], wins: ['New brand', 'New store', '↗ 8% conversion rate'] }}>
+
+  <PureMeltLogo slot="logo" />
 
   <Chapter label="In short" kind="outline" title="From Byron Bay markets to a brand ready for Australia." chip="In short">
     <p>Pure Melt makes organic, vegan, gluten-free chocolate by hand: a drinking chocolate and a heart-shaped treat called Love Bites. Sarah Wheeler founded it in 2011. In April 2024 I started working with her, her son and the investors to scale the business. The full rebrand was built on deep strategy work, identity, packaging, a subscription model and a new store.</p>
