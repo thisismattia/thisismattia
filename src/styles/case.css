@@ -19,7 +19,7 @@ html.case::-webkit-scrollbar { display: none; }
 .cs-logo, .take-logo { width: 44px; height: 44px; flex: none; display: block; }
 .cs-intro { color: var(--text-3); max-width: 600px; margin: 0; white-space: pre-line; }
 html.embed .cs-top { display: none; }
-html:not(.embed) .cs-head, html:not(.embed) .cs-ch, html:not(.embed) .cs-end { max-width: var(--max); margin-left: auto; margin-right: auto; }
+html:not(.embed) .cs-head, html:not(.embed) .cs-ch, html:not(.embed) .cs-side, html:not(.embed) .cs-end { max-width: var(--max); margin-left: auto; margin-right: auto; }
 html:not(.embed) .cs-hero { max-width: 1100px; margin: 0 auto; }
 
 /* chapters: [left: sticky box for the whole chapter] [main: title, text, media] */
@@ -434,3 +434,13 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-fi.in { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cs-fi { opacity: 1; transition: none; } }
 .cs-close__img { display: block; width: min(560px, 100%); margin: 56px auto 0; border-radius: 6px; }
+
+/* one sticky panel for the whole case (CaseLayout side) */
+.cs-body { position: relative; }
+.cs-side { position: absolute; inset: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; padding: 120px var(--pad) 0 var(--rail); max-width: calc(var(--max) + var(--pad) + var(--rail)); pointer-events: none; }
+.cs-side .cs-left { pointer-events: auto; }
+.cs-side .cs-pos { margin: 0; }
+.cs-sub { margin: 4px 0 0; color: var(--text-2); }
+.cs-body .cs-ch .cs-left > * { display: none; }
+.cs-pill--side { display: none; } .cs-body .cs-pill--side { display: inline-block; }
+@media (max-width: 760px) { .cs-side { position: static; grid-template-columns: 1fr; padding: 48px var(--pad) 0; } .cs-body .cs-ch .cs-left { display: none; } }

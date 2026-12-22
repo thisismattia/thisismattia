@@ -46,12 +46,12 @@ export function initCase() {
   const rail = $('.cs-rail'); const years = rail ? $$('span', rail) : []; const dated = chs.filter((c) => c.dataset.y0);
   const onScroll = () => {
     const y = scrollY + innerHeight * 0.4; let v = '';
-    chs.forEach((c) => { if (c.offsetTop <= y) v = c.dataset.v || ''; });
+    chs.forEach((c) => { if (c.getBoundingClientRect().top + scrollY <= y) v = c.dataset.v || ''; });
     if (chip) { chip.hidden = !v; if (v && chip.textContent !== v) chip.textContent = v; }
     if (prog) prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%';
     if (rail) {
       const mid = scrollY + innerHeight * 0.5; let yr = 0;
-      dated.forEach((c) => { const top = c.offsetTop, h = c.offsetHeight, f = +c.dataset.y0!, t = +c.dataset.y1!;
+      dated.forEach((c) => { const top = c.getBoundingClientRect().top + scrollY, h = c.offsetHeight, f = +c.dataset.y0!, t = +c.dataset.y1!;
         if (mid < top) return;
         const marks = $$('[data-year]', c);
         if (marks.length) { yr = f; marks.forEach((m) => { if (m.getBoundingClientRect().top + scrollY <= mid) yr = +m.dataset.year!; }); }

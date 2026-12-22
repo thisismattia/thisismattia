@@ -3,8 +3,10 @@ import Redesign from '../../layouts/Redesign.astro';
 import '../../styles/case.css';
 // Shared shell for case studies. The top (tone hero + title) mirrors the column takeover on the
 // homepage exactly, so the embedded page can replace the animated panel without a visible jump.
-interface Props { years?: [number, number]; title: string; metaTitle: string; description: string; intro: string; tone: string; video: string; poster: string; next?: [string, string]; logo?: string }
-const { years, title, metaTitle, description, intro, tone, video, poster, next, logo } = Astro.props;
+interface Props { years?: [number, number]; title: string; metaTitle: string; description: string; intro: string; tone: string; video: string; poster: string; next?: [string, string]; logo?: string;
+  /** one panel for the whole case, sticky next to every chapter (instead of a box per chapter) */
+  side?: { title: string; position: string; resp: string[]; wins: string[] } }
+const { years, title, metaTitle, description, intro, tone, video, poster, next, logo, side } = Astro.props;
 ---
 <Redesign title={metaTitle} description={description} noindex>
   <script is:inline>
@@ -24,7 +26,17 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next, 
     <figure class="cs-hero"><video src={video} poster={poster} muted loop playsinline autoplay></video></figure>
     <div class="cs-head"><div class="cs-head__in"><h1 class="cs-title">{logo && <img class="cs-logo" src={logo} alt="" />}{title}</h1><p class="cs-intro">{intro}</p><slot name="head" /></div></div>
     {years && <nav class="cs-rail" aria-label="Timeline">{Array.from({ length: years[1] - years[0] + 1 }, (_, i) => <span data-y={years[0] + i}>{years[0] + i}</span>)}</nav>}
-    <slot />
+    {side
+      ? <div class="cs-body">
+          <div class="cs-side"><aside class="cs-left"><div class="cs-role">
+            <div><p class="cs-pos">{side.title}</p><p class="cs-sub">{side.position}</p></div>
+            <div class="cs-list"><b>Responsibilities</b><ul>{side.resp.map((r) => <li>{r}</li>)}</ul></div>
+            <div class="cs-list"><b>Achievements</b><ul>{side.wins.map((r) => <li>{r}</li>)}</ul></div>
+          </div></aside></div>
+          <slot />
+        </div>
+      : <slot />}
+    <slot name="close" />
     <footer class="cs-end">
       <h2 class="cs-bye">Thanks for reading this far!</h2>
       <a class="cta cta--main" href="/#chat">Let's<span class="cta-dash"></span>talk</a>

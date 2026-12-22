@@ -15,7 +15,8 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   intro="Genki grows microgreens in Alkmaar, in the Netherlands, and sold them to restaurants and shops. The next step was to bring them straight to people’s homes, every week.
 I helped shape the offer, the subscription and the landing page that launched it."
   years={[2025, 2025]}
-  tone="#ebfbe0" video="/videos/genki-cover.mp4" poster="/images/genki-cover-poster.jpg" next={next('genki-greens')}>
+  tone="#ebfbe0" video="/videos/genki-cover.mp4" poster="/images/genki-cover-poster.jpg" next={next('genki-greens')}
+  side={{ title: 'Genki Greens Launch', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'Landing page', 'Launch campaign'], wins: ['New subscription', 'New landing page', '↗ 6% conversion rate'] }}>
 
   <Chapter label="In short" kind="outline" title="From restaurants and shops to people’s front doors." chip="In short">
     <p>Annemarie de Graaff founded Genki Greens to make the Netherlands healthier, starting with her own city. In early 2025 we started working on a new way to do it: a weekly subscription, delivered at home. We defined the offer, designed and built the landing page, and launched in June.</p>
@@ -28,10 +29,7 @@ I helped shape the offer, the subscription and the landing page that launched it
     <p class="cs-k">Where you could find Genki before: on a shelf, or on a chef’s plate.</p>
   </Chapter>
 
-  <Chapter label="The offer" from={2025} title="We didn’t sell microgreens. We sold the easiest way to eat your greens." chip="The offer"
-    position="Design Partner"
-    resp={['Go-to-market strategy', 'Positioning', 'Subscription model', 'Launch offer']}
-    wins={['From B2B to selling direct', 'One offer, one message, one page']}>
+  <Chapter label="The offer" from={2025} title="We didn’t sell microgreens. We sold the easiest way to eat your greens." chip="The offer">
     <p>We all know we should eat more greens, and it’s always a bit too much work. That became the starting point. The product stayed the same, but the story moved from the plant to the habit.</p>
     <p>Then we made the habit as simple as we could: one subscription, with no plans to compare.</p>
     <div class="cs-box full">
@@ -49,10 +47,7 @@ I helped shape the offer, the subscription and the landing page that launched it
     <p class="cs-k">Concept images made with AI, to discuss the idea quickly.</p>
   </Chapter>
 
-  <Chapter label="Landing page" from={2025} title="One long page that takes you from “micro what?” to “okay, I’m in”." chip="Landing page"
-    position="Design Partner" team="With Jeroen Klaver, UI design, and a Webflow developer"
-    resp={['Page structure', 'UX and creative direction', 'Leading the Webflow build']}
-    wins={['Landing page launched, June 2025', '↑ 6% conversion rate']}>
+  <Chapter label="Landing page" from={2025} title="One long page that takes you from “micro what?” to “okay, I’m in”." chip="Landing page">
     <p>We started from the words. First the story as plain text, then as blocks, then as a wireframe. Only when it read well from top to bottom did we start designing.</p>
     <img class="cs-img full" src="/images/gg/wireframes.jpg" alt="From left to right: two versions of the page structure in blocks, and two wireframes of the landing page" loading="lazy" />
     <h3 class="cs-h3">Polite or shouty?</h3>
@@ -75,13 +70,10 @@ I helped shape the offer, the subscription and the landing page that launched it
       <li>In Dutch and English, with the subscription paid through Stripe</li>
     </ul>
     <img class="cs-img full" src="/images/gg/dark.jpg" alt="The offer repeated further down the page on a dark green background" loading="lazy" />
-    <p class="cs-gap">The result: <b class="cs-hl">↑ 6%</b> conversion rate.</p>
+    <p class="cs-gap">The result: <b class="cs-hl">↗ 6%</b> conversion rate.</p>
   </Chapter>
 
-  <Chapter label="The launch" from={2025} title="First Alkmaar, then the rest of the Netherlands." chip="The launch"
-    position="Design Partner" team="With Asli Dane, marketing design, and Jeroen Klaver, ads"
-    resp={['Launch strategy', 'Creative direction', 'Ads, flyer and onboarding']}
-    wins={['Launched in Alkmaar', 'One look, from ad to doorstep']}>
+  <Chapter label="The launch" from={2025} title="First Alkmaar, then the rest of the Netherlands." chip="The launch">
     <p>The mission was local, so the launch was too. Annemarie introduced herself with a letter on one side of a flyer; the other side made the offer, with a QR code to the page.</p>
     <img class="cs-img full" src="/images/gg/flyer.jpg" alt="Two sides of the flyer: a personal letter from Annemarie with customer reviews, and the subscription offer with a QR code" loading="lazy" />
     <h3 class="cs-h3">Ads that each try one thing</h3>
@@ -93,10 +85,7 @@ I helped shape the offer, the subscription and the landing page that launched it
     <img class="cs-img full" src="/images/gg/shoot.jpg" alt="Photos of Genki boxes on colourful backgrounds, in net bags and outdoors" loading="lazy" />
   </Chapter>
 
-  <Chapter label="After launch" from={2025} title="Then we went back to the top of the page." chip="After launch"
-    position="Design Partner" team="With Jeroen Klaver, UI design"
-    resp={['Conversion improvements', 'Audience strategy for Amsterdam']}
-    wins={['A new opening for the page']}>
+  <Chapter label="After launch" from={2025} title="Then we went back to the top of the page." chip="After launch">
     <p>A few weeks after launch, we redesigned the opening with Annemarie to improve conversion. The new version starts with people’s lives instead of the product: “Too busy to eat healthy every day? Then healthy food has to come to you.”</p>
     <img class="cs-img full" src="/images/gg/hero-2.jpg" alt="The redesigned opening in Dutch: a video from Genki next to the weekly price, what you get, and two buttons" loading="lazy" />
     <ul class="cs-ul">
@@ -109,7 +98,7 @@ I helped shape the offer, the subscription and the landing page that launched it
     <div class="cs-pair full gg-tall"><img src="/images/gg/street.jpg" alt="Delivering a crate of Genki greens in the street" loading="lazy" /><img src="/images/gg/box.jpg" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /></div>
   </Chapter>
 
-  <section class="cs-close">
+  <section class="cs-close" slot="close">
     <p>“Fast, reliable, and easy to work with. He gets things done (!) without overcomplicating.”</p>
     <p>Annemarie de Graaff, founder of Genki Greens</p>
   </section>

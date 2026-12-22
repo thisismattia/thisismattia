@@ -13,7 +13,8 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   intro="Fabrizio Marino has cooked vegetarian food since 1997. In 2019 he went back home to San Miniato, in Tuscany, and opened Maggese.
 I helped him turn one blurred brand into two clear ones: the restaurant, and the chef."
   years={[2026, 2026]}
-  tone="#0c2416" video="/videos/maggese-cover.mp4" poster="/images/maggese-cover-poster.jpg" next={next('maggese')}>
+  tone="#0c2416" video="/videos/maggese-cover.mp4" poster="/images/maggese-cover-poster.jpg" next={next('maggese')}
+  side={{ title: 'Maggese and Chef Marino', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'UX and UI', 'Website build'], wins: ['Two clear brands', 'Two new websites', '↗ 26% booking conversion'] }}>
 
   <Chapter label="In short" kind="outline" title="One chef, two brands, two front doors." chip="In short">
     <p>Maggese is a vegetarian fine-dining restaurant with twenty-five seats in San Miniato, a medieval town in Tuscany. Fabrizio came to me for a new restaurant website. We ended up with two brands: Maggese for the table, Chef Marino for everything he does beyond it. Each has its own site, and its own job.</p>
@@ -26,10 +27,7 @@ I helped him turn one blurred brand into two clear ones: the restaurant, and the
     <img class="cs-img full" src="/images/mg/chef.jpg" alt="Fabrizio Marino plating a dish, on the chef page of the Maggese website" loading="lazy" />
   </Chapter>
 
-  <Chapter label="Strategy" from={2026} title="Split the chef from the restaurant." chip="Strategy"
-    position="Design Partner"
-    resp={['Positioning', 'Brand architecture', 'Digital strategy']}
-    wins={['Two brands, each with one job']}>
+  <Chapter label="Strategy" from={2026} title="Split the chef from the restaurant." chip="Strategy">
     <p>Restaurants change. Pandemics hit. Investors buy. Your name is the only thing that comes with you every time. So we gave Fabrizio’s name a home of its own, next to the restaurant instead of inside it.</p>
     <div class="cs-bento full">
       <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant. Come and eat.</p></div>
@@ -39,10 +37,7 @@ I helped him turn one blurred brand into two clear ones: the restaurant, and the
     <p>The two sites point to each other, so nobody gets lost. But a guest looking for a table and a hotel looking for a consultant now walk through different doors.</p>
   </Chapter>
 
-  <Chapter label="Maggese" from={2026} title="I broke the most important rule of restaurant websites." chip="Maggese"
-    position="Design Partner"
-    resp={['UX and UI', 'Creative direction', 'Website build']}
-    wins={['New website live', '26% booking conversion']}>
+  <Chapter label="Maggese" from={2026} title="I broke the most important rule of restaurant websites." chip="Maggese">
     <p>Most restaurant websites look the same: a big photo of a dish, the menu, about us, book a table. Guests have seen it a thousand times. A template tells them the restaurant is probably ordinary too.</p>
     <p>Maggese is no ordinary restaurant, so I broke the rule. One screen, no scroll. Small glimpses of the food instead of one big photo, with the same avant-garde character as the kitchen.</p>
     <div class="cs-browser full">
@@ -58,10 +53,7 @@ I helped him turn one blurred brand into two clear ones: the restaurant, and the
     <p class="cs-gap">The result: <b class="cs-hl">26%</b> of visitors click through to book a table.</p>
   </Chapter>
 
-  <Chapter label="The menu" from={2026} title="From a PDF behind a button to the second most visited page." chip="The menu"
-    position="Design Partner"
-    resp={['Content structure', 'Design and build', 'SEO and AI search']}
-    wins={['Every dish and price in plain text', 'Menu texts and prices edited by the restaurant’s own team']}>
+  <Chapter label="The menu" from={2026} title="From a PDF behind a button to the second most visited page." chip="The menu">
     <p>The menu used to be a PDF behind a button. Guests hate reading a PDF on their phone, and AI hates it even more. As more people ask an assistant where to eat, that’s a problem: it can’t recommend what it can’t read.</p>
     <p>So we rebuilt it as a real page. Every dish, every price, in plain text.</p>
     <img class="cs-img full" src="/images/mg/menu.jpg" alt="The menu page: a grid of dishes above the title Menù L’Incontro" loading="lazy" />
@@ -73,10 +65,7 @@ I helped him turn one blurred brand into two clear ones: the restaurant, and the
     </div>
   </Chapter>
 
-  <Chapter label="Chef Marino" from={2026} title="A CV tells people where you’ve worked. A name tells them why they should want you." chip="Chef Marino"
-    position="Design Partner"
-    resp={['Personal brand', 'UX and UI', 'Website build']}
-    wins={['chefmarino.it live', 'A direct line for consultancy, events and teaching']}>
+  <Chapter label="Chef Marino" from={2026} title="A CV tells people where you’ve worked. A name tells them why they should want you." chip="Chef Marino">
     <p>The restaurant is mostly fully booked, and Fabrizio still chose to invest in his own name. We led with the one everybody already calls him by: Chef Marino, as brand and as domain.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
@@ -93,7 +82,7 @@ I helped him turn one blurred brand into two clear ones: the restaurant, and the
     <img class="cs-img full" src="/images/mg/marino-form.jpg" alt="The contact form: How can I help you? Consultancy, event or training, with a link to book a table at Maggese" loading="lazy" />
   </Chapter>
 
-  <section class="cs-close">
+  <section class="cs-close" slot="close">
     <p>“From the day we relaunched we all felt a wave of new customers walking in the restaurant.”</p>
     <p>Fabrizio Marino, chef and founder of Maggese</p>
   </section>
