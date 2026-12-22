@@ -1,5 +1,5 @@
-// Pure Melt hearts: they drop in, bump, pile up until the frame is full, look around, then fall out and start again.
-// Shapes come from the brand's Figma file (mark without outline). Eyes follow the pointer; a click makes a heart hop.
+// Pure Melt hearts: each one sprouts from 0 to 100% and pushes the others aside, all fighting for room in the frame.
+// Shapes come from the brand's Figma file (mark without outline). Eyes follow the pointer, or whoever is growing; a click makes a heart swell.
 import Matter from 'matter-js';
 const { Engine, Bodies, Body, Composite, Vertices } = Matter;
 
@@ -8,7 +8,7 @@ const BODY = 'M328.124 452.786C278.272 443.243 239.185 455.397 221.647 462.694C2
 const EYE = 'M209 538.88C209 571.627 189.811 588 165.324 588C140.836 588 119 563.115 119 538.88C119 514.646 138.851 495 163.338 495C187.826 495 209 514.646 209 538.88Z';
 const EYES = [[164, 541.5], [268, 541.5]];
 const COLORS = ['#E23A39', '#FCC12E', '#02B57F', '#F47820', '#6CA6B9', '#FEF6E8', '#B45214', '#8C75B8', '#F26D78'];
-type Heart = { b: Matter.Body; s: number; c: string; gx: number; gy: number; tx: number; ty: number; next: number; blink: number };
+type Heart = { b: Matter.Body; s: number; v: number; base: number; boost: number; until: number; dying: boolean; c: string; gx: number; gy: number; tx: number; ty: number; next: number; blink: number };
 
 const rng = (a: number) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
@@ -19,41 +19,56 @@ export function hearts(el: HTMLElement) {
   const len = p.getTotalLength(), pts = Array.from({ length: 28 }, (_, i) => { const q = p.getPointAtLength((i / 28) * len); return { x: q.x, y: q.y }; });
   const hull = Vertices.hull(pts as Matter.Vector[]), mid = Vertices.centre(hull);
 
-  const N = 46, HOLD = 4200, OUT = 1700;
-  let seed = 7, rand = rng(seed), engine: Matter.Engine, floor: Matter.Body, list: Heart[] = [], t = 0, made = 0, nextDrop = 0, full = 0, bag: string[] = [];
-  const reset = () => {
-    rand = rng(seed++); engine = Engine.create({ gravity: { x: 0, y: 1.5 } }); list = []; t = made = full = 0; nextDrop = 250; bag = [];
-    const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: .2 });
-    floor = wall(W / 2, H + 95, W * 2, 200); Composite.add(engine.world, [floor, wall(-95, -1000, 200, 5000), wall(W + 95, -1000, 200, 5000)]);
+  const area = Math.abs(Vertices.area(hull, false)), N = 27, PAD = 60, COVER = 1.0, MAX = 660;
+  const rand = rng(11), engine = Engine.create({ gravity: { x: 0, y: 0 }, positionIterations: 12, velocityIterations: 8 });
+  // the walls sit just outside the frame, so the crowd bleeds over its edges
+  const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: 0 });
+  Composite.add(engine.world, [wall(W / 2, -PAD - 200, W * 2, 400), wall(W / 2, H + PAD + 200, W * 2, 400), wall(-PAD - 200, H / 2, 400, H * 2), wall(W + PAD + 200, H / 2, 400, H * 2)]);
+  const list: Heart[] = []; let t = 0, made = 0, nextBorn = 200, nextFight = 0, fights = 0, bag: string[] = [], star: Heart | null = null, ptr: { x: number; y: number } | null = null;
+
+  // the emptiest spot: far from every heart, measured from its edge
+  const gap = () => { let best = { x: W / 2, y: H / 2 }, top = -1e9;
+    for (let i = 0; i < 90; i++) { const q = { x: 60 + rand() * (W - 120), y: 60 + rand() * (H - 120) }; let d = 1e9; for (const h of list) d = Math.min(d, Math.hypot(h.b.position.x - q.x, (h.b.position.y - q.y) * 1.25) - h.s * HEART * .45); if (d > top) { top = d; best = q; } }
+    return best; };
+  const born = () => {
+    const first = !list.length, s = .02; if (!bag.length) bag = [...COLORS].sort(() => rand() - .5);
+    const q = first ? { x: W / 2, y: H / 2 } : gap(), b = Bodies.fromVertices(0, 0, [hull.map((v) => ({ x: v.x * s, y: v.y * s }))], { restitution: .1, friction: .02, frictionStatic: .05, frictionAir: .07, density: .001, slop: .5 });
+    Body.setPosition(b, q); Body.setAngle(b, (rand() - .5) * .7); Composite.add(engine.world, b);
+    const n = rand(), base = first ? 1.5 : .55 + n * n * 1.35; // a few big ones, many small ones
+    const h: Heart = { b, s, v: 0, base, boost: 1, until: 0, dying: false, c: bag.pop()!, gx: 0, gy: 0, tx: 0, ty: 0, next: 0, blink: 0 };
+    list.push(h); star = h; made++; return h;
   };
-  const drop = () => {
-    const w = 215 + rand() * rand() * 175, s = w / HEART;
-    if (!bag.length) bag = [...COLORS].sort(() => rand() - .5);
-    const b = Bodies.fromVertices(0, 0, [hull.map((v) => ({ x: v.x * s, y: v.y * s }))], { restitution: .42, friction: .25, frictionAir: .008, density: .001 });
-    Body.setPosition(b, { x: 170 + rand() * (W - 340), y: -170 - rand() * 60 }); Body.setAngle(b, (rand() - .5) * .9); Body.setAngularVelocity(b, (rand() - .5) * .09); Body.setVelocity(b, { x: (rand() - .5) * 5, y: 8 });
-    Composite.add(engine.world, b); list.push({ b, s, c: bag.pop()!, gx: 0, gy: 1, tx: 0, ty: 1, next: 0, blink: 0 }); made++;
-  };
-  let ptr: { x: number; y: number } | null = null;
+  const swell = (h: Heart, by: number, ms: number) => { h.boost = by; h.until = t + ms; star = h; };
   const step = () => {
     t += 1000 / 60;
-    // one by one at first, then faster and faster
-    if (made < N && t > nextDrop) { drop(); nextDrop = t + 70 + 430 * Math.pow(1 - made / N, 3); if (made === N) full = t + 1100; }
-    if (full && t > full + HOLD && floor.position.y < H * 3) { Body.setPosition(floor, { x: W / 2, y: H * 4 }); }
-    if (full && t > full + HOLD + OUT) reset();
+    // one, then another, then faster and faster
+    if (made < N && t > nextBorn) { born(); nextBorn = t + 90 + 780 * Math.pow(1 - made / N, 2.4); if (made === N) nextFight = t + 1300; }
+    if (nextFight && t > nextFight) {
+      const alive = list.filter((h) => !h.dying && h.boost === 1), h = alive[Math.floor(rand() * alive.length)]; fights++;
+      if (h) { if (fights % 3 === 0) { h.dying = true; h.boost = 0; } else swell(h, h.base > 1.1 ? 1.7 : 2.5, 1500); }
+      nextFight = t + 800 + rand() * 500;
+    }
+    // everybody shares the same room: when one swells, the rest have to give
+    let sum = 0; for (const h of list) { if (h.until && t > h.until) { h.until = 0; h.boost = 1; h.base = .55 + rand() * rand() * 1.35; } const w = h.base * h.boost; sum += w * w; }
+    const k = Math.sqrt((COVER * (W + PAD * 2) * (H + PAD * 2)) / (area * Math.max(sum, .01)));
+    for (let i = list.length - 1; i >= 0; i--) {
+      const h = list[i], goal = Math.min(h.base * h.boost * k, MAX / HEART);
+      h.v += (goal - h.s) * .017; h.v *= .84; // springy growth
+      const s = Math.max(.015, h.s + h.v), q = s / h.s; Body.scale(h.b, q, q); h.s = s;
+      if (h.dying && s < .05) { Composite.remove(engine.world, h.b); list.splice(i, 1); if (star === h) star = null; made--; nextBorn = t; continue; }
+      const a = h.b.angle; Body.setAngularVelocity(h.b, h.b.angularVelocity * .94 - Math.sin(a) * .004);
+    }
     Engine.update(engine, 1000 / 60);
     for (const h of list) {
-      // weighted like a tumbler toy, so they tend to end up the right way round
-      const a = h.b.angle; Body.setAngularVelocity(h.b, h.b.angularVelocity * .985 - Math.sin(a) * .0075 - (Math.cos(a) < -.6 ? Math.sign(Math.sin(a) || 1) * .006 : 0));
-      const v = h.b.velocity, sp = Math.hypot(v.x, v.y);
-      if (ptr) { const dx = ptr.x - h.b.position.x, dy = ptr.y - h.b.position.y, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 90); h.tx = (dx / d) * k; h.ty = (dy / d) * k; }
-      else if (sp > 5) { h.tx = v.x / sp; h.ty = v.y / sp; }
-      else if (t > h.next) { const a = rand() * 6.283, k = rand() < .2 ? .2 : 1; h.tx = Math.cos(a) * k; h.ty = Math.sin(a) * k; h.next = t + 600 + rand() * 1500; if (rand() < .3) h.blink = t; }
-      h.gx += (h.tx - h.gx) * .22; h.gy += (h.ty - h.gy) * .22;
+      const see = ptr || (star && star !== h && t > h.next - 900 ? star.b.position : null);
+      if (see) { const dx = see.x - h.b.position.x, dy = see.y - h.b.position.y, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 90); h.tx = (dx / d) * m; h.ty = (dy / d) * m; }
+      if (t > h.next) { if (!see) { const a = rand() * 6.283; h.tx = Math.cos(a); h.ty = Math.sin(a); } h.next = t + 900 + rand() * 1700; if (rand() < .3) h.blink = t; }
+      h.gx += (h.tx - h.gx) * .16; h.gy += (h.ty - h.gy) * .16;
     }
   };
   const draw = () => {
     const k = cv.width / W; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
-    for (const h of list) {
+    for (const h of [...list].sort((a, b) => b.s - a.s)) { // small ones in front
       const { x, y } = h.b.position, a = h.b.angle, c = Math.cos(a) * h.s * k, s = Math.sin(a) * h.s * k;
       g.setTransform(c, s, -s, c, x * k, y * k); g.translate(-mid.x, -mid.y);
       g.fillStyle = h.c; g.fill(body);
@@ -68,14 +83,14 @@ export function hearts(el: HTMLElement) {
     }
   };
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(el.clientWidth * d); cv.height = Math.round((el.clientWidth * H) / W * d); draw(); };
-  reset(); new ResizeObserver(size).observe(el);
+  new ResizeObserver(size).observe(el);
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { while (!full || t < full + 1500) step(); draw(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { while (t < 9000) step(); draw(); return; }
 
   const at = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; };
   el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') ptr = at(e); });
   el.addEventListener('pointerleave', () => { ptr = null; });
-  el.addEventListener('pointerdown', (e) => { const q = at(e), h = list.find((o) => Vertices.contains(o.b.vertices, q)); if (h) { Body.setVelocity(h.b, { x: (Math.random() - .5) * 14, y: -24 }); Body.setAngularVelocity(h.b, (Math.random() - .5) * .3); } });
+  el.addEventListener('pointerdown', (e) => { const q = at(e), h = list.find((o) => !o.dying && Vertices.contains(o.b.vertices, q)); if (h) swell(h, 3, 1600); });
 
   let raf = 0, last = 0, acc = 0;
   const loop = (now: number) => { acc += Math.min(now - last, 60); last = now; while (acc >= 1000 / 60) { step(); acc -= 1000 / 60; } draw(); raf = requestAnimationFrame(loop); };

@@ -251,6 +251,7 @@ export function initCase() {
         const d = ((((i - p + n / 2) % n) + n) % n) - n / 2, k = Math.abs(d), near = Math.min(k, 1), s = 1 - .2 * near;
         const x = Math.sign(d) * (near * (.9 * w + gap) + Math.max(k - 1, 0) * (.8 * w + gap));
         c.style.transform = `translate3d(${x}px,0,0) scale(${s})`;
+        c.style.opacity = String(k < 1 ? 1 - .7 * k : Math.max(0, .3 * (2 - k))); // 100% in the middle, 30% on the sides
       });
     };
     let raf = 0, t = 0, last = 0;
