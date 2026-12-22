@@ -32,7 +32,7 @@ const { years, title, metaTitle, description, intro, tone, video, poster, next, 
             <span class="cs-tag">{side.title}</span>
             <p class="cs-pos">{side.position}</p>
             <div class="cs-list"><b>Responsibilities</b><ul>{side.resp.map((r) => <li>{r}</li>)}</ul></div>
-            <div class="cs-list"><b>Achievements</b><ul>{side.wins.map((r) => <li>{r}</li>)}</ul></div>
+            <div class="cs-list"><b>Achievements</b><ul>{side.wins.map((r) => { const m = r.match(/^(↗ \S+)(.*)$/); return <li>{m ? <><span class="cs-hl">{m[1]}</span>{m[2]}</> : r}</li>; })}</ul></div>
           </div></aside></div>
           <slot />
         </div>

@@ -1,6 +1,7 @@
 ---
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
+import Quote from '../../components/case/Quote.astro';
 import { next } from '../../data/cases';
 // Genki Greens case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/genki-greens-data.md.
@@ -98,10 +99,7 @@ I helped shape the offer, the subscription and the landing page that launched it
     <div class="cs-pair full gg-tall"><img src="/images/gg/street.jpg" alt="Delivering a crate of Genki greens in the street" loading="lazy" /><img src="/images/gg/box.jpg" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /></div>
   </Chapter>
 
-  <section class="cs-close" slot="close">
-    <p>“Fast, reliable, and easy to work with. He gets things done (!) without overcomplicating.”</p>
-    <p>Annemarie de Graaff, founder of Genki Greens</p>
-  </section>
+  <Fragment slot="close"><Quote text="Fast, reliable, and easy to work with. He gets things done (!) without overcomplicating." name="Annemarie de Graaff" role="Founder of Genki Greens" img="/images/avatars/anne.webp" /></Fragment>
 </CaseLayout>
 
 <style is:global>

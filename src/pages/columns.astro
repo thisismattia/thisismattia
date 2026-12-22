@@ -20,7 +20,7 @@ const work = [
     href: 'https://www.ristorantemaggese.it/',
     img: '/images/maggese_design-2.jpg',
     alt: 'Ristorante Maggese website, dining room',
-    impact: [['Conversion', '↑', '26%'], ['Bookings', '↑', '21%'], ['Cancellations', '↓', '27%']],
+    impact: [['Conversion', '↗', '26%'], ['Bookings', '↗', '21%'], ['Cancellations', '↓', '27%']],
   },
   {
     title: 'Genki Greens — Go-to-market & Webflow build',
@@ -28,7 +28,7 @@ const work = [
     href: 'https://www.getyourdailygreens.com/en',
     img: '/images/client_2.webp',
     alt: 'Genki Greens landing page',
-    impact: [['Conversion', '↑', '6%'], ['Bounce', '↓', '32%'], ['Engagement', '↑', '52%']],
+    impact: [['Conversion', '↗', '6%'], ['Bounce', '↓', '32%'], ['Engagement', '↗', '52%']],
   },
   {
     title: 'Pure Melt — 360° rebrand',
@@ -36,7 +36,7 @@ const work = [
     href: 'https://puremeltchocolate.com/',
     img: '/images/pm_design_2.webp',
     alt: 'Pure Melt drinking chocolate range',
-    impact: [['Conversion', '↑', '8%'], ['Bounce', '↓', '22%'], ['Engagement', '↑', '47%']],
+    impact: [['Conversion', '↗', '8%'], ['Bounce', '↓', '22%'], ['Engagement', '↗', '47%']],
   },
 ];
 
@@ -122,7 +122,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
               <p class="card-desc">{w.desc}</p>
               <div class="impact">
                 {w.impact.map(([label, arrow, value]) => (
-                  <span>{label}<b>{arrow && <span class="arr" aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↑' ? 'up ' : 'down '}</span>}{value}</b></span>
+                  <span>{label}<b>{arrow && <span class="arr" aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↗' ? 'up ' : 'down '}</span>}{value}</b></span>
                 ))}
               </div>
             </div>

@@ -1,6 +1,7 @@
 ---
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
+import Quote from '../../components/case/Quote.astro';
 import { next } from '../../data/cases';
 // Maggese + Chef Marino case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/maggese-data.md.
@@ -82,10 +83,7 @@ I helped him turn one blurred brand into two clear ones: the restaurant, and the
     <img class="cs-img full" src="/images/mg/marino-form.jpg" alt="The contact form: How can I help you? Consultancy, event or training, with a link to book a table at Maggese" loading="lazy" />
   </Chapter>
 
-  <section class="cs-close" slot="close">
-    <p>“From the day we relaunched we all felt a wave of new customers walking in the restaurant.”</p>
-    <p>Fabrizio Marino, chef and founder of Maggese</p>
-  </section>
+  <Fragment slot="close"><Quote text="From the day we relaunched we all felt a wave of new customers walking in the restaurant." name="Fabrizio Marino" role="Chef and founder of Maggese" img="/images/client_fabrizio.jpg" /></Fragment>
 </CaseLayout>
 
 <style is:global>

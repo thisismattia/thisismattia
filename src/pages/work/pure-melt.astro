@@ -1,6 +1,7 @@
 ---
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
+import Quote from '../../components/case/Quote.astro';
 import PureMeltLogo from '../../components/case/PureMeltLogo.astro';
 import { next } from '../../data/cases';
 // Pure Melt case study, on the shared case template (components/case).
@@ -100,26 +101,17 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <img class="cs-img full pm-short" src="/images/pm/phone.jpg?v=2" alt="The Love Bites page on a phone" loading="lazy" />
     <p>The entire website is built around one flow. Four quick decisions take you from browsing to entering your card details.</p>
     <ol class="pm-flow full" data-flow>
-      {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li style={`--i:${i}`}><span>{i + 1}</span>{t}</li>)}
+      {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
     </ol>
-    <video class="cs-img full" data-inview src="/images/pm/home-flow.mp4" poster="/images/pm/home-flow.jpg" muted loop playsinline preload="metadata" aria-label="Ordering from the Pure Melt homepage: choosing Love Bites over Drinking Chocolate, then 20 Love Bites, the flavours, a subscription and add to cart"></video>
+    <video class="cs-img full" data-inview src="/images/pm/home-flow.mp4?v=2" poster="/images/pm/home-flow.jpg?v=2" muted loop playsinline preload="metadata" aria-label="The Pure Melt homepage, from Drinking Chocolate to Love Bites, then choosing Bites in the menu, 20 Love Bites, the flavours, a subscription and add to cart"></video>
   </Chapter>
 
-  <Chapter label="Impact" kind="outline" from={2025} title="One brand, two products, one store." chip="Impact">
-    <p>The new Pure Melt went live in August 2025. Drinks and bites now share one identity, one packaging system and one store, with subscriptions built in.</p>
-    <div class="cs-box full">
-      <div class="cs-stats" style="border-top:0">
-        <div class="y"><b>↗ 8%</b><span>conversion rate, after the new store launched</span></div>
-        <div><b>2</b><span>product lines, in one packaging system</span></div>
-        <div><b>3</b><span>ways to subscribe: drinks, bites and bundles</span></div>
-      </div>
-    </div>
+  <Chapter label="Impact" kind="outline" from={2025} title="An evolution enjoyed by founders and customers." chip="Impact">
+    <p>The new Pure Melt went live in August 2025. Within the first few months, the store’s conversion rate was steadily at 8%.</p>
+    <div class="cs-big"><b>↗ 8%</b><span>Conversion rate</span></div>
   </Chapter>
 
-  <section class="cs-close" slot="close">
-    <p>“He is calm under pressure, collaborative, and brings a rare mix of artistry and strategy.”</p>
-    <p>Sarah Wheeler, founder of Pure Melt</p>
-  </section>
+  <Fragment slot="close"><Quote text="He is calm under pressure, collaborative, and brings a rare mix of artistry and strategy." name="Sarah Wheeler" role="Founder of Pure Melt" img="/images/client_sarah.webp" /></Fragment>
 </CaseLayout>
 
 <style is:global>
@@ -135,11 +127,22 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   .pm-flow li::before, .pm-flow li::marker { content: none; }
   .pm-flow li span { font-size: 13px; font-weight: 400; color: var(--muted); }
   .pm-flow li + li::after { content: '→'; position: absolute; left: -28px; width: 28px; top: 50%; transform: translateY(-50%); text-align: center; color: var(--y); font-weight: 400; }
-  .pm-flow.is-anim li > *, .pm-flow.is-anim li { transition: opacity 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s), color 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s), border-color 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s); }
-  .pm-flow.is-anim li::after { transition: opacity 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s - .2s); }
-  .pm-flow.is-anim:not(.is-on) li { color: #4a4a4a; border-color: #1a1a1a; transition: none; }
-  .pm-flow.is-anim:not(.is-on) li > span { opacity: .3; transition: none; }
-  .pm-flow.is-anim:not(.is-on) li::after { opacity: .15; transition: none; }
+  /* steps light up one after the other, hold, then fade back: a calm 8 s loop, only while in view */
+  .pm-flow.is-anim li { background: #0e0e0e; border-color: #1a1a1a; color: #474747; }
+  .pm-flow.is-anim li span { color: inherit; opacity: .75; }
+  .pm-flow.is-anim li::after { opacity: .15; }
+  .pm-flow.is-on li:nth-child(1) { animation: pmf0 8s cubic-bezier(.45,0,.25,1) infinite; } .pm-flow.is-on li:nth-child(1)::after { animation: pma0 8s cubic-bezier(.45,0,.25,1) infinite; }
+  .pm-flow.is-on li:nth-child(2) { animation: pmf1 8s cubic-bezier(.45,0,.25,1) infinite; } .pm-flow.is-on li:nth-child(2)::after { animation: pma1 8s cubic-bezier(.45,0,.25,1) infinite; }
+  .pm-flow.is-on li:nth-child(3) { animation: pmf2 8s cubic-bezier(.45,0,.25,1) infinite; } .pm-flow.is-on li:nth-child(3)::after { animation: pma2 8s cubic-bezier(.45,0,.25,1) infinite; }
+  .pm-flow.is-on li:nth-child(4) { animation: pmf3 8s cubic-bezier(.45,0,.25,1) infinite; } .pm-flow.is-on li:nth-child(4)::after { animation: pma3 8s cubic-bezier(.45,0,.25,1) infinite; }
+  @keyframes pmf0 { 0%, 4% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } 13%, 84% { background: #2b2b2b; border-color: #454545; color: var(--text); } 95%, 100% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } }
+  @keyframes pma0 { 0%, 0% { opacity: .15; } 6%, 84% { opacity: 1; } 95%, 100% { opacity: .15; } }
+  @keyframes pmf1 { 0%, 17% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } 26%, 84% { background: #2b2b2b; border-color: #454545; color: var(--text); } 95%, 100% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } }
+  @keyframes pma1 { 0%, 12% { opacity: .15; } 19%, 84% { opacity: 1; } 95%, 100% { opacity: .15; } }
+  @keyframes pmf2 { 0%, 30% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } 39%, 84% { background: #2b2b2b; border-color: #454545; color: var(--text); } 95%, 100% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } }
+  @keyframes pma2 { 0%, 25% { opacity: .15; } 32%, 84% { opacity: 1; } 95%, 100% { opacity: .15; } }
+  @keyframes pmf3 { 0%, 43% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } 52%, 84% { background: #2b2b2b; border-color: #454545; color: var(--text); } 95%, 100% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } }
+  @keyframes pma3 { 0%, 38% { opacity: .15; } 45%, 84% { opacity: 1; } 95%, 100% { opacity: .15; } }
   @media (max-width: 760px) { .pm-flow { grid-template-columns: 1fr; gap: 26px; } .pm-flow li { flex-direction: row-reverse; justify-content: space-between; } .pm-flow li + li::after { content: '↓'; left: 0; width: 100%; top: -13px; } }
   .pm-hearts { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #eed9c6; }
   .pm-hearts canvas { display: block; width: 100%; height: 100%; }

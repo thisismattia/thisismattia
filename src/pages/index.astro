@@ -24,7 +24,7 @@ const work = [
     img: '/images/puremelt-cover-poster.jpg?v=2',
     video: '/videos/puremelt-cover.mp4?v=2',
     alt: 'Pure Melt drinking chocolate range',
-    impact: [['Conversion rate', '↑', '8%']],
+    impact: [['Conversion', '↗', '8%']],
   },
 
   {
@@ -34,7 +34,7 @@ const work = [
     img: '/images/genki-cover-poster.jpg',
     video: '/videos/genki-cover.mp4',
     alt: 'Genki Greens landing page',
-    impact: [['Conversion rate', '↑', '6%']],
+    impact: [['Conversion', '↗', '6%']],
   },
   {
     title: 'Maggese — Strategy, brand & site',
@@ -43,7 +43,7 @@ const work = [
     img: '/images/maggese-cover-poster.jpg',
     video: '/videos/maggese-cover.mp4',
     alt: 'Ristorante Maggese website, dining room',
-    impact: [['Conversion rate', '↑', '26%']],
+    impact: [['Conversion', '↗', '26%']],
   },];
 
 // Placeholder list: years and links still to confirm (see the old "Drops" page).
@@ -139,7 +139,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
               <p class="card-desc">{w.desc}</p>
               <div class="impact" data-results={w.results && JSON.stringify(w.results)}>
                 {w.impact.map(([label, arrow, value]) => (
-                  <span>{label}<b>{arrow && <span class="arr" aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↑' ? 'up ' : 'down '}</span>}{value}</b></span>
+                  <span>{label}<b>{arrow && <span class="arr" aria-hidden="true">{arrow}</span>}{arrow && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{arrow === '↗' ? 'up ' : 'down '}</span>}{value}</b></span>
                 ))}
               </div>
             </div>
