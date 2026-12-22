@@ -301,10 +301,6 @@ export function initCase() {
   });
 
   // pile of hearts: the physics loads only when the block gets close
-  $$('[data-lens]').forEach((el) => {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); import('./heartlens').then((m) => m.heartLens(el)); } }, { rootMargin: '600px' });
-    io.observe(el);
-  });
   $$('[data-hearts]').forEach((el) => {
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); import('./hearts').then((m) => m.hearts(el)); } }, { rootMargin: '600px' });
     io.observe(el);
