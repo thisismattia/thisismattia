@@ -49,9 +49,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <video class="cs-img full" data-inview src="/images/pm/logo-journey.mp4?v=3" poster="/images/pm/logo-journey.jpg?v=3" muted loop playsinline preload="metadata" aria-label="Quick run through the logo explorations: monkeys, monks and typographic logos"></video>
     <p>The founders, however, had a strong attachment to the heart as the symbol of their brand. We focused the next phase on a clear challenge: turning one of the most overused visual elements into something new and distinctive.</p>
     <video class="cs-img full" data-inview src="/images/pm/heart-explorations.mp4" poster="/images/pm/heart-explorations.jpg" muted loop playsinline preload="metadata" aria-label="A wall of 28 hearts: blank shapes get sketched faces, then finished faces, then colour, and in the end only the eyes stay"></video>
-    <div class="pm-wall full" role="img" aria-label="Rows of heart explorations: hand-drawn sketches with noses and legs, dark hearts with faces, coloured faces, and hearts with only eyes">
-      {[16, 29, 28, 28].map((n, i) => <div style={`animation-duration:${n * 3.2}s${i % 2 ? ';animation-direction:reverse' : ''}`}>{[0, 1].map(() => <img src={`/images/pm/hearts-${i + 1}.webp`} width={n * 300} height="300" alt="" loading="lazy" />)}</div>)}
-    </div>
+    <div class="pm-hearts full" data-lens role="img" aria-label="More than a hundred heart explorations on one board: hand-drawn sketches with noses and legs, dark hearts with faces, coloured faces, and hearts with only eyes. A lens enlarges them one by one"><canvas></canvas></div>
     <p class="cs-k">This was all handcrafted, before AI.</p>
     <p class="cs-gap">In the end, the team chose the heart with the eyes. It captured the fresh, playful and slightly tongue-in-cheek character they wanted their brand to embody.</p>
     <video class="cs-img full" data-inview src="/images/pm/logo-boards.mp4?v=2" poster="/images/pm/logo-boards.jpg?v=2" muted loop playsinline preload="metadata" aria-label="The final Pure Melt logo, switching between the light and the dark version"></video>
@@ -102,6 +100,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <p>The site we launched is clean, warm and human, and it runs like butter.</p>
     <img class="cs-img full" src="/images/pm/laptop.jpg?v=2" alt="The Pure Melt website on a laptop, showing the Drinking Chocolate section" loading="lazy" />
     <img class="cs-img full pm-short" src="/images/pm/phone.jpg?v=2" alt="The Love Bites page on a phone" loading="lazy" />
+    <h3 class="cs-h3">A complete user flow</h3>
     <p>The entire website is built around one flow. Four quick decisions take you from browsing to entering your card details.</p>
     <ol class="pm-flow full" data-flow>
       {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
@@ -147,11 +146,6 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   @keyframes pmf3 { 0%, 43% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } 52%, 84% { background: #2b2b2b; border-color: #454545; color: var(--text); } 95%, 100% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } }
   @keyframes pma3 { 0%, 38% { opacity: .15; } 45%, 84% { opacity: 1; } 95%, 100% { opacity: .15; } }
   @media (max-width: 760px) { .pm-flow { grid-template-columns: 1fr; gap: 26px; } .pm-flow li { flex-direction: row-reverse; justify-content: space-between; } .pm-flow li + li::after { content: '↓'; left: 0; width: 100%; top: -13px; } }
-  .pm-wall { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: rgb(239 217 197); padding: 2.4% 0; box-sizing: border-box; }
-  .pm-wall > div { height: 25%; display: flex; width: max-content; animation: pmwall 60s linear infinite; will-change: transform; }
-  .pm-wall img { height: 100%; width: auto; max-width: none; flex: none; display: block; opacity: 1 !important; }
-  @keyframes pmwall { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .pm-wall > div { animation: none; } }
   .pm-hearts { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #eed9c6; }
   .pm-hearts canvas { display: block; width: 100%; height: 100%; }
   @media (max-width: 760px) { .pm-say { font-size: 19px; line-height: 25px; } }
