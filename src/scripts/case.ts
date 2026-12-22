@@ -231,4 +231,12 @@ export function initCase() {
     const f = (now: number) => { const k = Math.min(1, (now - t0) / dur), upto = Math.round(n * (1 - Math.pow(1 - k, 3))); for (; done < upto; done++) cells[done].classList.add('on'); if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }, 0.4));
+
+  // story videos: play from the start each time they come into view
+  $$('video[data-inview]').forEach((el) => {
+    const v = el as unknown as HTMLVideoElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+    new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting;
+      if (on && v.paused) { v.currentTime = 0; v.play().catch(() => { v.controls = true; }); } else if (!on) v.pause(); }, { threshold: 0.4 }).observe(v);
+  });
 }
