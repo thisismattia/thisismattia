@@ -20,19 +20,19 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
 
   <PureMeltLogo slot="logo" />
 
-  <Chapter label="In short" kind="outline" title="From Byron Bay markets to a brand ready for Australia." chip="In short">
+  <Chapter label="In short" kind="outline" title="From Byron Bay markets to a brand ready for Australia" chip="In short">
     <p>Pure Melt makes organic, vegan, gluten-free chocolate by hand: a drinking chocolate and a heart-shaped treat called Love Bites. Sarah Wheeler founded it in 2011. In April 2024 I started working with her, her son and the investors to scale the business. The full rebrand was built on deep strategy work, identity, packaging, a subscription model and a new store.</p>
     <img class="cs-img full pm-short" src="/images/pm/range.jpg?v=2" alt="A smiling woman holding pouches of Ginger, Mint and Pure drinking chocolate" />
   </Chapter>
 
-  <Chapter label="The problem" kind="outline" from={2024} title="People who knew Pure Melt adored it, everyone else was oblivious." chip="The problem">
+  <Chapter label="The problem" kind="outline" from={2024} title="People who knew Pure Melt adored it, everyone else was oblivious" chip="The problem">
     <p>Pure Melt was known for quality and taste. Unfortunately, as is often the case, the brand evolved organically through the years into a patchwork of kraft bags with a sticker, tubes with a pattern of their own and a multicolour logo. The brand simply didn’t do justice to its products.</p>
     <img class="cs-img full" src="/images/pm/before-range.jpg?v=2" alt="The old drinking chocolate range: kraft bags with a brown sticker and a multicolour logo" loading="lazy" />
     <img class="cs-img full" src="/images/pm/before-kitchen.jpg?v=2" alt="The old packaging: a kraft bag of drinking chocolate next to cardboard tubes of Love Bites" loading="lazy" />
     <p class="cs-k">Drinking Chocolate and Love Bites before the rebrand.</p>
   </Chapter>
 
-  <Chapter label="Strategy" from={2024} title="The brand and its stakeholders needed alignment, before any logo or visuals." chip="Strategy">
+  <Chapter label="Strategy" from={2024} title="The brand and its stakeholders needed alignment, before any logos or visuals" chip="Strategy">
     <p>I led a series of strategy workshops with the founders, the investors and the team, covering purpose, vision, mission, values, audience and positioning. Each person set out their own view of the brand and its next phase. We then worked those views into one shared direction.</p>
     <video class="cs-img full" data-inview src="/images/pm/strategy-workshop.mp4?v=5" poster="/images/pm/strategy-workshop.jpg?v=5" muted loop playsinline preload="metadata" aria-label="Animation of the brand workshop: sticky notes gather around each question, the team votes on values, four remain, and they become Pause. Melt. Bliss."></video>
     <div class="cs-bento full">
@@ -44,18 +44,21 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <p>We spent a disproportionate amount of time on strategy to align all stakeholders, but it meant everyone owned the outcome and the decisions.</p>
   </Chapter>
 
-  <Chapter label="Brand" from={2024} title="We went wide and large, only to come back to the origins." chip="Brand">
+  <Chapter label="Brand" from={2024} title="We went wide and large, only to come back to the origins" chip="Brand">
     <p>Once the strategy was locked and we had a clear idea of the vision, we started exploring various takes on the brand, from a meditating monk to a monkey and a more typographic approach.</p>
     <video class="cs-img full" data-inview src="/images/pm/logo-journey.mp4?v=3" poster="/images/pm/logo-journey.jpg?v=3" muted loop playsinline preload="metadata" aria-label="Quick run through the logo explorations: monkeys, monks and typographic logos"></video>
     <p>The founders, however, had a strong attachment to the heart as the symbol of their brand. We focused the next phase on a clear challenge: turning one of the most overused visual elements into something new and distinctive.</p>
     <video class="cs-img full" data-inview src="/images/pm/heart-explorations.mp4" poster="/images/pm/heart-explorations.jpg" muted loop playsinline preload="metadata" aria-label="A wall of 28 hearts: blank shapes get sketched faces, then finished faces, then colour, and in the end only the eyes stay"></video>
+    <div class="pm-wall full" role="img" aria-label="Rows of heart explorations: hand-drawn sketches with noses and legs, dark hearts with faces, coloured faces, and hearts with only eyes">
+      {[16, 29, 28, 28].map((n, i) => <div style={`animation-duration:${n * 3.2}s${i % 2 ? ';animation-direction:reverse' : ''}`}>{[0, 1].map(() => <img src={`/images/pm/hearts-${i + 1}.webp`} width={n * 300} height="300" alt="" loading="lazy" />)}</div>)}
+    </div>
     <p class="cs-k">This was all handcrafted, before AI.</p>
     <p class="cs-gap">In the end, the team chose the heart with the eyes. It captured the fresh, playful and slightly tongue-in-cheek character they wanted their brand to embody.</p>
-    <video class="cs-img full" data-inview src="/images/pm/logo-boards.mp4" poster="/images/pm/logo-boards.jpg" muted loop playsinline preload="metadata" aria-label="The final Pure Melt logo, switching between the light and the dark version"></video>
+    <video class="cs-img full" data-inview src="/images/pm/logo-boards.mp4?v=2" poster="/images/pm/logo-boards.jpg?v=2" muted loop playsinline preload="metadata" aria-label="The final Pure Melt logo, switching between the light and the dark version"></video>
     <div class="cs-ba full"><img src="/images/pm/logo-old.jpg?v=2" alt="Old logo: puremelt chocolate in multicolour typewriter letters" loading="lazy" /><span aria-hidden="true">→</span><img src="/images/pm/logo-new.jpg?v=2" alt="New logo: pure melt in a soft serif, with a chocolate heart with eyes between the words" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="System" from={2024} to={2025} title="From a logo to a system." chip="System">
+  <Chapter label="System" from={2024} to={2025} title="From a logo to a system" chip="System">
     <p>For Pure Melt, we took the logo further and turned it into a functional, dynamic system that works across their products and flavours.</p>
     <p>Each flavour has its own colour, the same on the pack and online. The eyes move to convey emotion and humour. And the heart goes beyond the logo: it’s also the stamp on the pack and the tick box on the website.</p>
     <div class="pm-car full" data-car role="img" aria-label="The drinking chocolate pouches, one heart and one colour per flavour: Mint, Orange, Pure, Dark and Ginger">
@@ -65,7 +68,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <div class="pm-hearts full" data-hearts role="img" aria-label="Hearts in the brand colours drop in, pile up and look around"><canvas></canvas></div>
   </Chapter>
 
-  <Chapter label="Packaging" from={2024} to={2025} title="From there, the packaging was written on the wall." chip="Packaging">
+  <Chapter label="Packaging" from={2024} to={2025} title="From there, the packaging was written on the wall" chip="Packaging">
     <p>The packaging is where the design system started to shine. Each drinking chocolate is the same dark pouch with the same heart. Only the colour and the direction of its gaze change, so you can find your flavour at a glance, and a new one can be added without a redesign.</p>
     <img class="cs-img full pm-short" src="/images/pm/pure.jpg?v=2" alt="Hands holding the Pure drinking chocolate pouch" loading="lazy" />
     <div class="pm-acc full" data-pop role="img" aria-label="Six drinking chocolate pouches: Pure, Orange, Nuts, Ginger, Mint and Dark">
@@ -88,13 +91,13 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <img class="cs-img full" src="/images/pm/dieline.jpg?v=2" alt="The Love Bites box laid flat, with all its printed sides" loading="lazy" />
   </Chapter>
 
-  <Chapter label="Subscriptions" from={2025} title="Turning a treat into a habit." chip="Subscriptions">
+  <Chapter label="Subscriptions" from={2025} title="Turning a treat into a habit" chip="Subscriptions">
     <p>2025 being 2025, Pure Melt wanted their own subscription model. We designed it as one simple flow: pick how many pouches you want, fill the box with your flavours, then subscribe or buy just once.</p>
     <p>Every step rewards coming back. The more you stock up, the less each pouch costs, and subscribing takes another 5% off. None of this comes standard with Shopify, so we designed and built a fully custom store to make it work.</p>
     <video class="cs-img full" data-inview src="/images/pm/shop-flow.mp4" poster="/images/pm/shop-flow.jpg" muted loop playsinline preload="metadata" aria-label="Ordering on the Pure Melt store: choosing 8 pouches, filling the box with five flavours, then subscribing with 5% off and delivery every 4 weeks"></video>
   </Chapter>
 
-  <Chapter label="The store" from={2025} title="An e-commerce built to scale." chip="The store">
+  <Chapter label="The store" from={2025} title="An e-commerce built to scale" chip="The store">
     <p>Once the brand and packaging were ready, we dove into art direction and web design. We spent a month designing an experience and a website you want to bite.</p>
     <p>The site we launched is clean, warm and human, and it runs like butter.</p>
     <img class="cs-img full" src="/images/pm/laptop.jpg?v=2" alt="The Pure Melt website on a laptop, showing the Drinking Chocolate section" loading="lazy" />
@@ -103,15 +106,15 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <ol class="pm-flow full" data-flow>
       {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
     </ol>
-    <video class="cs-img full" data-inview src="/images/pm/home-flow.mp4?v=2" poster="/images/pm/home-flow.jpg?v=2" muted loop playsinline preload="metadata" aria-label="The Pure Melt homepage, from Drinking Chocolate to Love Bites, then choosing Bites in the menu, 20 Love Bites, the flavours, a subscription and add to cart"></video>
+    <video class="cs-img full" data-inview src="/images/pm/home-flow.mp4?v=3" poster="/images/pm/home-flow.jpg?v=3" muted loop playsinline preload="metadata" aria-label="The Pure Melt homepage, from Drinking Chocolate to Love Bites, then choosing Bites in the menu, 20 Love Bites, the flavours, a subscription and add to cart"></video>
   </Chapter>
 
-  <Chapter label="Impact" kind="outline" from={2025} title="An evolution enjoyed by founders and customers." chip="Impact">
+  <Chapter label="Impact" kind="outline" from={2025} title="An evolution enjoyed by founders and customers" chip="Impact">
     <p>The new Pure Melt went live in August 2025. Within the first few months, the store’s conversion rate was steadily at 8%.</p>
     <div class="cs-big"><b>↗ 8%</b><span>Conversion rate</span></div>
   </Chapter>
 
-  <Fragment slot="close"><Quote text="He is calm under pressure, collaborative, and brings a rare mix of artistry and strategy." name="Sarah Wheeler" role="Founder of Pure Melt" img="/images/client_sarah.webp" /></Fragment>
+  <Fragment slot="close"><Quote text="He is calm under pressure, collaborative, and brings a rare mix of artistry and strategy." name="Sarah Wheeler" role="Founder of Pure Melt" img="/images/clients/sarah-shop.jpg" /></Fragment>
 </CaseLayout>
 
 <style is:global>
@@ -144,6 +147,11 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   @keyframes pmf3 { 0%, 43% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } 52%, 84% { background: #2b2b2b; border-color: #454545; color: var(--text); } 95%, 100% { background: #0e0e0e; border-color: #1a1a1a; color: #474747; } }
   @keyframes pma3 { 0%, 38% { opacity: .15; } 45%, 84% { opacity: 1; } 95%, 100% { opacity: .15; } }
   @media (max-width: 760px) { .pm-flow { grid-template-columns: 1fr; gap: 26px; } .pm-flow li { flex-direction: row-reverse; justify-content: space-between; } .pm-flow li + li::after { content: '↓'; left: 0; width: 100%; top: -13px; } }
+  .pm-wall { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: rgb(239 217 197); padding: 2.4% 0; box-sizing: border-box; }
+  .pm-wall > div { height: 25%; display: flex; width: max-content; animation: pmwall 60s linear infinite; will-change: transform; }
+  .pm-wall img { height: 100%; width: auto; max-width: none; flex: none; display: block; opacity: 1 !important; }
+  @keyframes pmwall { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .pm-wall > div { animation: none; } }
   .pm-hearts { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #eed9c6; }
   .pm-hearts canvas { display: block; width: 100%; height: 100%; }
   @media (max-width: 760px) { .pm-say { font-size: 19px; line-height: 25px; } }

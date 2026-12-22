@@ -39,7 +39,7 @@ export function initCase() {
   let q: HTMLElement[] = [], qt = 0;
   const flush = () => { qt = 0; q.sort((x, y) => { const a = x.getBoundingClientRect(), b = y.getBoundingClientRect(); return Math.abs(a.top - b.top) > 40 ? a.top - b.top : a.left - b.left; }); q.forEach((el, i) => { el.style.transitionDelay = `${i * 140}ms`; el.classList.add('in'); setTimeout(() => { el.style.transitionDelay = ''; }, i * 140 + 1300); }); q = []; };
   const mio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { q.push(e.target as HTMLElement); mio.unobserve(e.target); if (!qt) qt = requestAnimationFrame(flush); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img, .cs-cards--v .cs-card').filter((el) => !el.closest('.cs-gal, .cs-browser, .cs-marquee, .cs-card__img, .cs-card__t, .cs-press, .cs-box, .cs-left, .cs-ba')).forEach((el) => { el.classList.add('cs-fi'); mio.observe(el); });
+  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img, .cs-cards--v .cs-card').filter((el) => !el.closest('.cs-gal, .cs-browser, .cs-marquee, .cs-card__img, .cs-card__t, .cs-press, .cs-box, .cs-left, .cs-ba, .pm-wall')).forEach((el) => { el.classList.add('cs-fi'); mio.observe(el); });
 
   // chapter chip + progress (standalone page)
   const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');

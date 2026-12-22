@@ -454,11 +454,11 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-q img { display: block; object-fit: cover; }
 .cs-q figcaption b, .cs-q figcaption i { display: block; font-style: normal; font-weight: 500; font-size: 16px; line-height: 22px; color: var(--text); }
 .cs-q figcaption i { font-weight: 400; color: var(--text-3); }
-.cs-q--top figure > img { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 28px; }
+.cs-q--top figure > img { width: 112px; height: 112px; border-radius: 3px; margin: 0 auto 28px; }
 .cs-q--top figcaption { margin-top: 24px; }
 .cs-q--line figure > img { display: none; }
 .cs-q--line figcaption { margin-top: 28px; display: inline-flex; align-items: center; gap: 14px; text-align: left; }
-.cs-q--line figcaption img { width: 48px; height: 48px; border-radius: 50%; }
+.cs-q--line figcaption img { width: 48px; height: 48px; border-radius: 3px; }
 .cs-q--side figure { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; text-align: left; max-width: 800px; }
 .cs-q--side figure > img { width: 100%; aspect-ratio: 1; border-radius: 6px; }
 .cs-q--side figcaption { margin-top: 24px; }
