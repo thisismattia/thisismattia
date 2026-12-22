@@ -24,7 +24,7 @@ export function hearts(el: HTMLElement) {
   // the walls sit just outside the frame, so the crowd bleeds over its edges
   const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: 0 });
   Composite.add(engine.world, [wall(W / 2, -PAD - 200, W * 2, 400), wall(W / 2, H + PAD + 200, W * 2, 400), wall(-PAD - 200, H / 2, 400, H * 2), wall(W + PAD + 200, H / 2, 400, H * 2)]);
-  const list: Heart[] = []; let t = 0, made = 0, nextBorn = 200, nextFight = 0, fights = 0, bag: string[] = [], star: Heart | null = null, ptr: { x: number; y: number } | null = null;
+  const list: Heart[] = []; let t = 0, made = 0, nextBorn = 0, nextFight = 0, fights = 0, bag: string[] = [], star: Heart | null = null, ptr: { x: number; y: number } | null = null;
 
   // the emptiest spot: far from every heart, measured from its edge
   const gap = () => { let best = { x: W / 2, y: H / 2 }, top = -1e9;
@@ -42,7 +42,7 @@ export function hearts(el: HTMLElement) {
   const step = () => {
     t += 1000 / 60;
     // one, then another, then faster and faster
-    if (made < N && t > nextBorn) { born(); nextBorn = t + 90 + 780 * Math.pow(1 - made / N, 2.4); if (made === N) nextFight = t + 1300; }
+    if (made < N && t > nextBorn) { born(); nextBorn = t + 40 + 210 * Math.pow(1 - made / N, 2); if (made === N) nextFight = t + 700; }
     if (nextFight && t > nextFight) {
       const alive = list.filter((h) => !h.dying && h.boost === 1), h = alive[Math.floor(rand() * alive.length)]; fights++;
       if (h) { if (fights % 3 === 0) { h.dying = true; h.boost = 0; } else swell(h, h.base > 1.1 ? 1.7 : 2.5, 1500); }
@@ -53,7 +53,7 @@ export function hearts(el: HTMLElement) {
     const k = Math.sqrt((COVER * (W + PAD * 2) * (H + PAD * 2)) / (area * Math.max(sum, .01)));
     for (let i = list.length - 1; i >= 0; i--) {
       const h = list[i], goal = Math.min(h.base * h.boost * k, MAX / HEART);
-      h.v += (goal - h.s) * .017; h.v *= .84; // springy growth
+      h.v += (goal - h.s) * (nextFight ? .017 : .04); h.v *= nextFight ? .84 : .79; // springy growth
       const s = Math.max(.015, h.s + h.v), q = s / h.s; Body.scale(h.b, q, q); h.s = s;
       if (h.dying && s < .05) { Composite.remove(engine.world, h.b); list.splice(i, 1); if (star === h) star = null; made--; nextBorn = t; continue; }
       const a = h.b.angle; Body.setAngularVelocity(h.b, h.b.angularVelocity * .94 - Math.sin(a) * .004);
