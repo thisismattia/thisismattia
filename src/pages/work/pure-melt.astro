@@ -49,7 +49,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     resp={['Brand exploration', 'Logo and brand identity']}
     wins={['A new logo', 'One character for the whole range']}>
     <p>Once the strategy was locked and we had a clear idea of the vision, we started exploring various takes on the brand, from a meditating monk to a monkey and a more typographic approach.</p>
-    <video class="cs-img full" data-inview src="/images/pm/logo-journey.mp4?v=2" poster="/images/pm/logo-journey.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Quick run through the logo explorations: monkeys, monks and typographic logos"></video>
+    <video class="cs-img full" data-inview src="/images/pm/logo-journey.mp4?v=3" poster="/images/pm/logo-journey.jpg?v=3" muted loop playsinline preload="metadata" aria-label="Quick run through the logo explorations: monkeys, monks and typographic logos"></video>
     <p>The founders, however, had a strong attachment to the heart as the symbol of their brand. We focused the next phase on a clear challenge: turning one of the most overused visual elements into something new and distinctive.</p>
     <video class="cs-img full" data-inview src="/images/pm/heart-explorations.mp4" poster="/images/pm/heart-explorations.jpg" muted loop playsinline preload="metadata" aria-label="A wall of 28 hearts: blank shapes get sketched faces, then finished faces, then colour, and in the end only the eyes stay"></video>
     <p class="cs-k">This was all handcrafted, before AI.</p>
@@ -67,19 +67,8 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <div class="pm-car full" data-car role="img" aria-label="The drinking chocolate pouches, one heart and one colour per flavour: Mint, Orange, Pure, Dark and Ginger">
       {['mint', 'orange', 'pure', 'dark', 'ginger'].map((f) => <img src={`/images/pm/pouch-${f}.webp`} alt="" />)}
     </div>
-    <div class="pm-mas full">
-      <div>
-        <img src="/images/pm/sys-eyes.jpg" alt="Large overlapping hearts in different colours, their eyes looking in different directions" loading="lazy" />
-        <img src="/images/pm/sys-taste.jpg" alt="The flavour colours: Pure, Ginger, Dark, Mint, Orange and Nuts" loading="lazy" />
-        <img src="/images/pm/voice.jpg?v=2" alt="The money-back promise on the website, surrounded by heart characters" loading="lazy" />
-        <img src="/images/pm/sys-dark.jpg" alt="The Pure Melt logo in cream on dark brown" loading="lazy" />
-      </div>
-      <div>
-        <img src="/images/pm/sys-marks.jpg" alt="The heart in 21 colour and gaze combinations" loading="lazy" />
-        <img src="/images/pm/sys-avatar.jpg" alt="The heart as a square and a round social avatar" loading="lazy" />
-        <img src="/images/pm/sys-type.jpg" alt="Typography on red, yellow and green cards: Arboria, Aesthet Nova Bold and Gaya" loading="lazy" />
-      </div>
-    </div>
+    <img class="cs-img full" src="/images/pm/sys-taste.jpg?v=2" alt="The flavour colours: Pure red, Ginger yellow, Dark cream, Mint green, Orange and Nuts blue" loading="lazy" />
+    <div class="pm-hearts full" data-hearts role="img" aria-label="Hearts in the brand colours drop in, pile up and look around"><canvas></canvas></div>
   </Chapter>
 
   <Chapter label="Packaging" from={2024} to={2025} title="One pack, one heart, one colour per flavour." chip="Packaging"
@@ -150,13 +139,10 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   .pm-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .pm-say--s { font-size: 17px; line-height: 23px; }
   .pm-tall img, .pm-short { aspect-ratio: 4/5; object-fit: cover; }
-  .pm-car { position: relative; aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #fbeee1; }
-  .pm-car img { position: absolute; left: 50%; top: 50%; width: 33%; margin: -24.52% 0 0 -16.5%; will-change: transform; }
-  .pm-mas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; margin-top: -4px; }
-  .pm-mas > div { display: flex; flex-direction: column; gap: 12px; }
-  .pm-mas img { display: block; width: 100%; border-radius: 6px; object-fit: cover; }
-  .pm-mas > div:last-child img:first-child { flex: 1 0 auto; } /* evens out the two columns */
-  @media (max-width: 760px) { .pm-mas, .pm-mas > div { gap: 8px; } }
+  .pm-car { position: relative; aspect-ratio: 100/56; overflow: hidden; --m: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+  .pm-car img { position: absolute; left: 50%; top: 50%; width: 36%; margin: -26.75% 0 0 -18%; will-change: transform; }
+  .pm-hearts { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #eed9c6; }
+  .pm-hearts canvas { display: block; width: 100%; height: 100%; }
   .pm-shot { display: block; width: 100%; }
   @media (max-width: 760px) { .pm-say { font-size: 19px; line-height: 25px; } }
 </style>

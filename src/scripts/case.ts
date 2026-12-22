@@ -260,4 +260,10 @@ export function initCase() {
     new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting;
       if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: 0.2 }).observe(el);
   });
+
+  // pile of hearts: the physics loads only when the block gets close
+  $$('[data-hearts]').forEach((el) => {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); import('./hearts').then((m) => m.hearts(el)); } }, { rootMargin: '600px' });
+    io.observe(el);
+  });
 }
