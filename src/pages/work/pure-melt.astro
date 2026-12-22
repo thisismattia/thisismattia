@@ -113,22 +113,21 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <img class="cs-img full" src="/images/pm/bundle.jpg?v=2" alt="The Chocolate Bundle on the website: what you receive monthly, with prices and free delivery" loading="lazy" />
   </Chapter>
 
-  <Chapter label="The store" from={2025} title="A shop that works like a good market stall." chip="The store"
+  <Chapter label="The store" from={2025} title="An e-commerce built to scale." chip="The store"
     position="Creative Director"
     team="With Jeroen Klaver, UI design, and a small dev team"
     resp={['Creative direction', 'UX and UI', 'Leading the Shopify build']}
     wins={['New store launched, August 2025', '↑ 8% conversion rate']}>
-    <p>We designed the e-commerce from scratch and built it on Shopify. It says hello, shows the chocolate, answers the obvious questions, then makes it easy to take some home.</p>
+    <p>We designed the new store from scratch and built it on Shopify. It’s clean, warm and human, and it runs like butter.</p>
+    <p>The entire website is built around one flow. Four quick decisions take you from craving to checkout, and every new product or flavour fits right in.</p>
+    <ol class="pm-flow full">
+      {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
+    </ol>
     <img class="cs-img full" src="/images/pm/laptop.jpg?v=2" alt="The Pure Melt website on a laptop, showing the Drinking Chocolate section" loading="lazy" />
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>puremeltchocolate.com</span></div>
       <img class="pm-shot" src="/images/pm/site-hero.jpg?v=2" alt="The top of the Pure Melt homepage: the logo over a cup of drinking chocolate" loading="lazy" />
     </div>
-    <ul class="cs-ul">
-      <li>Two products, not a catalogue: Drinks and Bites, plus bundles</li>
-      <li>Quantity, flavour and subscription chosen on one page, in that order</li>
-      <li>Money-back guarantee right next to the buy button</li>
-    </ul>
     <div class="cs-pair full pm-tall"><img src="/images/pm/phone.jpg?v=2" alt="The Love Bites page on a phone" loading="lazy" /><img src="/images/pm/hand.jpg?v=2" alt="A hand holding a pouch of Mint drinking chocolate" loading="lazy" /></div>
     <h3 class="cs-h3">Photos you can almost taste</h3>
     <p>For the launch, Elena du Pisanie photographed the new range. Hands, mugs, crumbs and real reactions, because the brand is about the moment more than the pack.</p>
@@ -151,6 +150,12 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   .pm-car img { position: absolute; opacity: 0; transition: none !important; left: 50%; top: 50%; width: 36%; margin: -26.75% 0 0 -18%; will-change: transform; }
   .pm-acc { position: relative; aspect-ratio: 2300/1750; overflow: hidden; border-radius: 6px; background: rgb(246 230 216); }
   .pm-acc img { position: absolute; width: 18.78%; transition: none !important; will-change: transform; }
+  .pm-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px; }
+  .pm-flow li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 16px; margin: 0; background: #121212; border: 1px solid #242424; border-radius: 6px; font-size: 16px; line-height: 21px; font-weight: 500; color: var(--text); text-wrap: balance; }
+  .pm-flow li::before, .pm-flow li::marker { content: none; }
+  .pm-flow li span { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .pm-flow li + li::after { content: '→'; position: absolute; left: -28px; width: 28px; top: 50%; transform: translateY(-50%); text-align: center; color: var(--y); font-weight: 400; }
+  @media (max-width: 760px) { .pm-flow { grid-template-columns: 1fr; gap: 26px; } .pm-flow li { flex-direction: row-reverse; justify-content: space-between; } .pm-flow li + li::after { content: '↓'; left: 0; width: 100%; top: -13px; } }
   .pm-hearts { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #eed9c6; }
   .pm-hearts canvas { display: block; width: 100%; height: 100%; }
   .pm-shot { display: block; width: 100%; }
