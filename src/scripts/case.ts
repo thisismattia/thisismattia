@@ -281,6 +281,13 @@ export function initCase() {
       if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: .25 }).observe(el);
   });
 
+  // steps light up one after the other when they come into view
+  $$('[data-flow]').forEach((el) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('is-anim');
+    new IntersectionObserver((es) => { const e = es[es.length - 1]; if (e.intersectionRatio >= .6) el.classList.add('is-on'); else if (!e.isIntersecting) el.classList.remove('is-on'); }, { threshold: [0, .6] }).observe(el);
+  });
+
   // pile of hearts: the physics loads only when the block gets close
   $$('[data-hearts]').forEach((el) => {
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); import('./hearts').then((m) => m.hearts(el)); } }, { rootMargin: '600px' });

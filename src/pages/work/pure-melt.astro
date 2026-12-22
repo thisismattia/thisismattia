@@ -4,8 +4,6 @@ import Chapter from '../../components/case/Chapter.astro';
 import { next } from '../../data/cases';
 // Pure Melt case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/pure-melt-data.md.
-// price per pouch (AUD) in the live shop, one-time purchase
-const tiers: [string, string, string][] = [['1 pouch', '$25.00', ''], ['2 pouches', '$23.75', '5% off'], ['4 pouches', '$21.25', '15% off'], ['8 pouches', '$20.00', '20% off']];
 ---
 <CaseLayout
   title="Pure Melt"
@@ -73,7 +71,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
 
   <Chapter label="Packaging" from={2024} to={2025} title="From there, the packaging was written on the wall." chip="Packaging"
     position="Creative Director"
-    team="With Asli Dane, brand and packaging"
+    team="With Asli Dane, brand and packaging, and Elena du Pisanie, photography"
     resp={['Creative direction', 'Packaging system', 'Pouches, sachets and boxes']}
     wins={['Drinking Chocolate and Love Bites in one system']}>
     <p>The packaging is where the design system started to shine. Each drinking chocolate is the same dark pouch with the same heart. Only the colour and the direction of its gaze change, so you can find your flavour at a glance, and a new one can be added without a redesign.</p>
@@ -86,6 +84,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
         <img src="/images/pm/pack-mint.webp" alt="" style="left:40.61%;top:53.20%" loading="lazy" />
         <img src="/images/pm/pack-dark.webp" alt="" style="left:70.17%;top:53.20%" loading="lazy" />
     </div>
+    <video class="cs-img full" data-inview src="/images/pm/hand-loop.mp4" poster="/images/pm/hand-loop.jpg" muted loop playsinline preload="metadata" aria-label="A hand holding a drinking chocolate pouch that keeps changing flavour: Mint, Pure and Ginger"></video>
     <img class="cs-img full" src="/images/pm/box.jpg" alt="A table with a mug of drinking chocolate, a plate of Love Bites and a box with pouches and Love Bites packs" loading="lazy" />
     <h3 class="cs-h3">Love Bites, <span style="white-space:nowrap">not-not</span> a cookie</h3>
     <p>Love Bites are the second product line. They’re not a cookie. But also <span style="white-space:nowrap">not-not</span> a cookie. Of course, they needed to belong to the same family while still standing on their own.</p>
@@ -104,13 +103,6 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <p>2025 being 2025, Pure Melt wanted their own subscription model. We designed it as one simple flow: pick how many pouches you want, fill the box with your flavours, then subscribe or buy just once.</p>
     <p>Every step rewards coming back. The more you stock up, the less each pouch costs, and subscribing takes another 5% off. None of this comes standard with Shopify, so we designed and built a fully custom store to make it work.</p>
     <video class="cs-img full" data-inview src="/images/pm/shop-flow.mp4" poster="/images/pm/shop-flow.jpg" muted loop playsinline preload="metadata" aria-label="Ordering on the Pure Melt store: choosing 8 pouches, filling the box with five flavours, then subscribing with 5% off and delivery every 4 weeks"></video>
-    <div class="cs-box full">
-      <div class="cs-stats cs-stats--4">{tiers.map(([n, p, d]) => <div><b>{p}</b><span>each, for {n}{d && <><br />{d}</>}</span></div>)}</div>
-      <span class="cs-legend">Drinking Chocolate, one-time price per pouch in Australian dollars. Subscribers save an extra 5%.</span>
-    </div>
-    <h3 class="cs-h3">The monthly bundle</h3>
-    <p>For anyone who doesn’t want to choose, a bundle brings both products together. It spells out what arrives each month and what you save, and delivery is free.</p>
-    <img class="cs-img full" src="/images/pm/bundle.jpg?v=2" alt="The Chocolate Bundle on the website: what you receive monthly, with prices and free delivery" loading="lazy" />
   </Chapter>
 
   <Chapter label="The store" from={2025} title="An e-commerce built to scale." chip="The store"
@@ -118,22 +110,26 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     team="With Jeroen Klaver, UI design, and a small dev team"
     resp={['Creative direction', 'UX and UI', 'Leading the Shopify build']}
     wins={['New store launched, August 2025', '↑ 8% conversion rate']}>
-    <p>We designed the new store from scratch and built it on Shopify. It’s clean, warm and human, and it runs like butter.</p>
-    <p>The entire website is built around one flow. Four quick decisions take you from craving to checkout, and every new product or flavour fits right in.</p>
-    <ol class="pm-flow full">
-      {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
-    </ol>
+    <p>Once the brand and packaging were ready, we dove into art direction and web design. We spent a month designing an experience and a website you want to bite.</p>
+    <p>The site we launched is clean, warm and human, and it runs like butter.</p>
     <img class="cs-img full" src="/images/pm/laptop.jpg?v=2" alt="The Pure Melt website on a laptop, showing the Drinking Chocolate section" loading="lazy" />
-    <div class="cs-browser full">
-      <div class="cs-browser__bar"><i></i><i></i><i></i><span>puremeltchocolate.com</span></div>
-      <img class="pm-shot" src="/images/pm/site-hero.jpg?v=2" alt="The top of the Pure Melt homepage: the logo over a cup of drinking chocolate" loading="lazy" />
+    <img class="cs-img full pm-short" src="/images/pm/phone.jpg?v=2" alt="The Love Bites page on a phone" loading="lazy" />
+    <p>The entire website is built around one flow. Four quick decisions take you from browsing to entering your card details.</p>
+    <ol class="pm-flow full" data-flow>
+      {['Drink or bite', 'How much', 'Pick flavours', 'Subscribe or one-off'].map((t, i) => <li style={`--i:${i}`}><span>{i + 1}</span>{t}</li>)}
+    </ol>
+    <video class="cs-img full" data-inview src="/images/pm/home-flow.mp4" poster="/images/pm/home-flow.jpg" muted loop playsinline preload="metadata" aria-label="Ordering from the Pure Melt homepage: choosing Love Bites over Drinking Chocolate, then 20 Love Bites, the flavours, a subscription and add to cart"></video>
+  </Chapter>
+
+  <Chapter label="Impact" kind="outline" from={2025} title="One brand, two products, one store." chip="Impact">
+    <p>The new Pure Melt went live in August 2025. Drinks and bites now share one identity, one packaging system and one store, with subscriptions built in.</p>
+    <div class="cs-box full">
+      <div class="cs-stats" style="border-top:0">
+        <div class="y"><b>↑ 8%</b><span>conversion rate, after the new store launched</span></div>
+        <div><b>2</b><span>product lines, in one packaging system</span></div>
+        <div><b>3</b><span>ways to subscribe: drinks, bites and bundles</span></div>
+      </div>
     </div>
-    <div class="cs-pair full pm-tall"><img src="/images/pm/phone.jpg?v=2" alt="The Love Bites page on a phone" loading="lazy" /><img src="/images/pm/hand.jpg?v=2" alt="A hand holding a pouch of Mint drinking chocolate" loading="lazy" /></div>
-    <h3 class="cs-h3">Photos you can almost taste</h3>
-    <p>For the launch, Elena du Pisanie photographed the new range. Hands, mugs, crumbs and real reactions, because the brand is about the moment more than the pack.</p>
-    <img class="cs-img full" src="/images/pm/tasting.jpg?v=2" alt="Three portraits of a man biting into a Love Bite, eyes closing in delight" loading="lazy" />
-    <div class="cs-pair full"><img src="/images/pm/share.jpg?v=2" alt="Sharing Love Bites and drinking chocolate" loading="lazy" /><img src="/images/pm/plate.jpg?v=2" alt="Reaching for a Love Bite, between two mugs of drinking chocolate" loading="lazy" /></div>
-    <p class="cs-gap">The new Pure Melt went live in August 2025. The result: conversion rate up <b class="cs-hl">8%</b>.</p>
   </Chapter>
 
   <section class="cs-close">
@@ -155,9 +151,13 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   .pm-flow li::before, .pm-flow li::marker { content: none; }
   .pm-flow li span { font-size: 13px; font-weight: 400; color: var(--muted); }
   .pm-flow li + li::after { content: '→'; position: absolute; left: -28px; width: 28px; top: 50%; transform: translateY(-50%); text-align: center; color: var(--y); font-weight: 400; }
+  .pm-flow.is-anim li > *, .pm-flow.is-anim li { transition: opacity 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s), color 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s), border-color 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s); }
+  .pm-flow.is-anim li::after { transition: opacity 1s cubic-bezier(.45,0,.25,1) calc(var(--i) * .55s - .2s); }
+  .pm-flow.is-anim:not(.is-on) li { color: #4a4a4a; border-color: #1a1a1a; transition: none; }
+  .pm-flow.is-anim:not(.is-on) li > span { opacity: .3; transition: none; }
+  .pm-flow.is-anim:not(.is-on) li::after { opacity: .15; transition: none; }
   @media (max-width: 760px) { .pm-flow { grid-template-columns: 1fr; gap: 26px; } .pm-flow li { flex-direction: row-reverse; justify-content: space-between; } .pm-flow li + li::after { content: '↓'; left: 0; width: 100%; top: -13px; } }
   .pm-hearts { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: #eed9c6; }
   .pm-hearts canvas { display: block; width: 100%; height: 100%; }
-  .pm-shot { display: block; width: 100%; }
   @media (max-width: 760px) { .pm-say { font-size: 19px; line-height: 25px; } }
 </style>
