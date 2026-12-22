@@ -262,20 +262,21 @@ export function initCase() {
       if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: 0.2 }).observe(el);
   });
 
-  // accordion: one item after the other grows by 10%, left to right, and its neighbours in the row make room
-  $$('[data-acc]').forEach((el) => {
-    const it = $$('img', el), cols = +el.dataset.acc!, STEP = 620, GROW = 620, REST = 700, CYCLE = it.length * STEP + GROW + REST;
-    const ease = (x: number) => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2; }; // slow, fast, soft
-    const draw = (t: number) => {
-      const w = it[0].offsetWidth, amt = it.map((_, i) => ease((t - i * STEP) / GROW) - ease((t - (i + 1) * STEP) / GROW));
-      it.forEach((e, i) => {
-        let x = 0; amt.forEach((a, j) => { if (j !== i && Math.floor(j / cols) === Math.floor(i / cols)) x += Math.sign(i - j) * a * w * .1; });
-        e.style.transform = `translate3d(${x}px,0,0) scale(${1 + .1 * amt[i]})`;
-      });
-    };
+  // pop: one item after the other jumps to 110% and springs back, left to right; hovering one pops it too
+  $$('[data-pop]').forEach((el) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0, t = -300, last = 0;
-    const loop = (now: number) => { t += Math.min(now - last, 50); last = now; if (t > CYCLE) t -= CYCLE; draw(t); raf = requestAnimationFrame(loop); };
+    const it = $$('img', el), STEP = 150, UP = 110, REST = 1100, CYCLE = it.length * STEP + REST, at = it.map(() => -1e9);
+    const draw = (now: number) => it.forEach((e, i) => {
+      const u = now - at[i]; if (u > 1400) { e.style.transform = ''; e.style.zIndex = ''; return; }
+      const v = (u - UP) / 1000, k = u < UP ? 1 - (1 - u / UP) ** 3 : Math.exp(-7.5 * v) * Math.cos(17 * v); // fast up, springy way back
+      const r = (i % 2 ? 1 : -1) * 3.2 * Math.exp(-6 * (u / 1000)) * Math.sin(20 * (u / 1000));
+      e.style.zIndex = u < 300 ? '1' : ''; e.style.transform = `scale(${1 + .1 * k}) rotate(${r}deg)`;
+    });
+    let raf = 0, t = 0, last = 0, next = 0;
+    const loop = (now: number) => { t += Math.min(now - last, 50); last = now;
+      while (t >= next) { const n = Math.round((next % CYCLE) / STEP); if (n < it.length) at[n] = t; next += n < it.length - 1 ? STEP : CYCLE - (it.length - 1) * STEP; }
+      draw(t); raf = requestAnimationFrame(loop); };
+    it.forEach((e, i) => e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse' && t - at[i] > 350) at[i] = t; }));
     new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting;
       if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: .25 }).observe(el);
   });
