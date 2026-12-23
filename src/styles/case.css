@@ -449,7 +449,10 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-big span { display: block; margin-top: 16px; font-size: 16px; line-height: 21px; color: var(--text-2); }
 
 /* closing quote with a photo */
-.cs-q figure { margin: 0 auto; max-width: 640px; }
+.cs-q { text-align: left; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; padding: 120px var(--pad) 0 var(--rail); max-width: calc(var(--max) + var(--pad) + var(--rail)); }
+html:not(.embed) .cs-q { max-width: var(--max); margin-inline: auto; }
+.cs-q > figure { grid-column: 2; }
+.cs-q figure { margin: 0; padding: 40px; box-sizing: border-box; background: #121212; border: 1px solid #242424; border-radius: 6px; }
 .cs-q blockquote { margin: 0; font-weight: 500; font-size: 30px; line-height: 1.25; color: var(--text); text-wrap: balance; }
 .cs-q img { display: block; object-fit: cover; }
 .cs-q figcaption b, .cs-q figcaption i { display: block; font-style: normal; font-weight: 500; font-size: 16px; line-height: 22px; color: var(--text); }
@@ -457,9 +460,10 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-q--top figure > img { width: 112px; height: 112px; border-radius: 3px; margin: 0 auto 28px; }
 .cs-q--top figcaption { margin-top: 24px; }
 .cs-q--line figure > img { display: none; }
-.cs-q--line figcaption { margin-top: 28px; display: inline-flex; align-items: center; gap: 14px; text-align: left; }
-.cs-q--line figcaption img { width: 48px; height: 48px; border-radius: 3px; }
+.cs-q--line figcaption { margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; text-align: left; }
+.cs-q--line figcaption img { width: 59px; height: 59px; border-radius: 3px; }
 .cs-q--side figure { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; text-align: left; max-width: 800px; }
 .cs-q--side figure > img { width: 100%; aspect-ratio: 1; border-radius: 6px; }
 .cs-q--side figcaption { margin-top: 24px; }
 @media (max-width: 760px) { .cs-q--side figure { grid-template-columns: 1fr; gap: 24px; } .cs-q--side figure > img { width: 160px; } }
+@media (max-width: 760px) { .cs-q { grid-template-columns: 1fr; padding: 88px var(--pad) 0; } .cs-q > figure { grid-column: 1; padding: 28px 24px; } .cs-q blockquote { font-size: 24px; } }

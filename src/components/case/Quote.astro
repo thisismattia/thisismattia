@@ -1,7 +1,7 @@
 ---
-// Closing client quote with a photo. Three layouts: 'top' (default), 'line' and 'side'.
+// Closing client quote in a box, with a photo. Three layouts: 'line' (default), 'top' and 'side'.
 interface Props { text: string; name: string; role: string; img: string; variant?: 'top' | 'line' | 'side' }
-const { text, name, role, img, variant = 'top' } = Astro.props;
+const { text, name, role, img, variant = 'line' } = Astro.props;
 const by = { alt: name, loading: 'lazy' as const };
 ---
 <section class:list={['cs-close', 'cs-q', `cs-q--${variant}`]}>
