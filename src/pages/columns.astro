@@ -134,9 +134,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         {shipped.map(([year, items]) => (
           <>
             <div class="year">{year}</div>
-            {items.map(({ name, url, what, info, img }, i) => {
+            {items.map(({ name, url, what, info, place, img }, i) => {
               const last = i === items.length - 1 ? ' last' : '';
-              const tip = what ? { 'data-tip': `${what}|${info}`, 'data-tip-img': img } : {};
+              const tip = { 'data-tip': [what, info, place].map((t) => t || '').join('|'), 'data-tip-img': img };
               return url
                 ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" {...tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
                 : <div class={`ship${last}`} {...tip}><span>{name}</span></div>;
@@ -159,7 +159,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             <div class="stars" role="img" aria-label="5 out of 5 stars"><Fragment set:html={star.repeat(5)} /></div>
             <blockquote>“{q.text}”</blockquote>
             <figcaption>
-              <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="32" height="32" loading="lazy" />
+              <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="40" height="40" loading="lazy" />
               <span class="who"><span>{q.who}</span><span>{q.role}</span></span>
             </figcaption>
           </figure>

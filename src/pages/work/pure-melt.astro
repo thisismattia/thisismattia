@@ -3,7 +3,7 @@ import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Quote from '../../components/case/Quote.astro';
 import PureMeltLogo from '../../components/case/PureMeltLogo.astro';
-import { next } from '../../data/cases';
+import { next, INTROS } from '../../data/cases';
 // Pure Melt case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/pure-melt-data.md.
 ---
@@ -11,9 +11,7 @@ import { next } from '../../data/cases';
   title="Pure Melt"
   metaTitle="Pure Melt — Mattia Bernini"
   description="Rebranding an Australian chocolate brand to go nationwide: strategy, logo, packaging, subscriptions and a Shopify store."
-  intro="Taking a Byron Bay chocolate brand nationwide.
-As Creative Director, I guided the founders from idea to launch.
-The full rebrand included strategy, identity, packaging, subscriptions and a new Shopify store."
+  intro={INTROS['pure-melt']}
   years={[2024, 2025]}
   tone="#583522" video="/videos/puremelt-cover.mp4?v=2" poster="/images/puremelt-cover-poster.jpg?v=2" next={next('pure-melt')}
   side={{ title: 'Pure Melt Rebrand', position: 'Creative Director', resp: ['Strategy', 'Creative direction', 'Packaging', 'Ecommerce'], wins: ['New brand', 'New store', '↗ 8% conversion rate'] }}>
@@ -21,7 +19,8 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   <PureMeltLogo slot="logo" />
 
   <Chapter label="In short" kind="outline" title="From Byron Bay markets to a brand ready for Australia" chip="In short">
-    <p>Pure Melt makes organic, vegan, gluten-free chocolate by hand: a drinking chocolate and a heart-shaped treat called Love Bites. Sarah Wheeler founded it in 2011. In April 2024 I started working with her, her son and the investors to scale the business. The full rebrand was built on deep strategy work, identity, packaging, a subscription model and a new store.</p>
+    <p>Pure Melt makes organic, vegan, gluten-free chocolate by hand: a drinking chocolate and a heart-shaped treat called Love Bites. Sarah Wheeler founded it in 2011. In April 2024 I started working with her, her son and the investors to scale the business nationwide.</p>
+    <p>The full rebrand was built on deep strategy work, identity, packaging, a subscription model and a new store.</p>
     <img class="cs-img full pm-short" src="/images/pm/range.jpg?v=2" alt="A smiling woman holding pouches of Ginger, Mint and Pure drinking chocolate" />
   </Chapter>
 
@@ -33,7 +32,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   </Chapter>
 
   <Chapter label="Strategy" from={2024} title="The brand and its stakeholders needed alignment, before any logos or visuals" chip="Strategy">
-    <p>I led a series of strategy workshops with the founders, the investors and the team, covering purpose, vision, mission, values, audience and positioning. Each person set out their own view of the brand and its next phase. We then worked those views into one shared direction.</p>
+    <p>I led a series of strategy exercises and workshops with the founders, the investors and the team, covering purpose, vision, mission, values, audience and positioning. Each person set out their own view of the brand and its next phase. We then worked those views into one shared direction.</p>
     <video class="cs-img full" data-inview src="/images/pm/strategy-workshop.mp4?v=5" poster="/images/pm/strategy-workshop.jpg?v=5" muted loop playsinline preload="metadata" aria-label="Animation of the brand workshop: sticky notes gather around each question, the team votes on values, four remain, and they become Pause. Melt. Bliss."></video>
     <div class="cs-bento full">
       <div class="cs-tile cs-tile--w"><span>Purpose</span><p class="pm-say">Craft the tastiest, healthiest, allergy-friendly chocolate treats and habits to spread happiness.</p></div>
@@ -45,24 +44,24 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   </Chapter>
 
   <Chapter label="Brand" from={2024} title="We went wide and large, only to come back to the origins" chip="Brand">
-    <p>Once the strategy was locked and we had a clear idea of the vision, we started exploring various takes on the brand, from a meditating monk to a monkey and a more typographic approach.</p>
+    <p>Once the strategy was locked in and we had a clear idea of the vision, we started exploring various directions for the brand, from a meditating monk to a cheeky monkey and more typographic approaches.</p>
     <video class="cs-img full" data-inview src="/images/pm/logo-journey.mp4?v=3" poster="/images/pm/logo-journey.jpg?v=3" muted loop playsinline preload="metadata" aria-label="Quick run through the logo explorations: monkeys, monks and typographic logos"></video>
-    <p>The founders, however, had a strong attachment to the heart as the symbol of their brand. We focused the next phase on a clear challenge: turning one of the most overused visual elements into something new and distinctive.</p>
+    <p>The founders, however, had a strong attachment to the heart as the symbol of their brand. We focused the next phase on a clear challenge: turning one of the most overused visual elements into something new and distinctive that could serve as the mark for the brand.</p>
     <video class="cs-img full" data-inview src="/images/pm/heart-explorations.mp4" poster="/images/pm/heart-explorations.jpg" muted loop playsinline preload="metadata" aria-label="A wall of 28 hearts: blank shapes get sketched faces, then finished faces, then colour, and in the end only the eyes stay"></video>
     <video class="cs-img full" data-inview src="/images/pm/hearts-zoom.mp4" poster="/images/pm/hearts-zoom.jpg" muted loop playsinline preload="metadata" aria-label="An endless zoom out: one heart turns out to be part of a crowd of hearts, the crowd forms a bigger heart, and that heart is part of the next crowd. First sketches, then dark faces, coloured faces, and hearts with only eyes"></video>
     <p class="cs-k">This was all handcrafted, before AI.</p>
-    <p class="cs-gap">In the end, the team chose the heart with the eyes. It captured the fresh, playful and slightly tongue-in-cheek character they wanted their brand to embody.</p>
+    <p class="cs-gap">The heart with the eyes proved to be the right mark for Pure Melt. It builds on the symbol at the core of the brand, turns it into something distinctive and ownable, and carries the fresh, playful and slightly tongue-in-cheek character the brand needed to stand out.</p>
     <video class="cs-img full" data-inview src="/images/pm/logo-boards.mp4?v=2" poster="/images/pm/logo-boards.jpg?v=2" muted loop playsinline preload="metadata" aria-label="The final Pure Melt logo, switching between the light and the dark version"></video>
     <div class="cs-ba full"><img src="/images/pm/logo-old.jpg?v=2" alt="Old logo: puremelt chocolate in multicolour typewriter letters" loading="lazy" /><span aria-hidden="true">→</span><img src="/images/pm/logo-new.jpg?v=2" alt="New logo: pure melt in a soft serif, with a chocolate heart with eyes between the words" loading="lazy" /></div>
   </Chapter>
 
   <Chapter label="System" from={2024} to={2025} title="From a logo to a system" chip="System">
     <p>For Pure Melt, we took the logo further and turned it into a functional, dynamic system that works across their products and flavours.</p>
-    <p>Each flavour has its own colour, the same on the pack and online. The eyes move to convey emotion and humour. And the heart goes beyond the logo: it’s also the stamp on the pack and the tick box on the website.</p>
+    <p>Each flavour has its own colour, the same on the pack and online. The eyes move to convey emotion and humour. And the heart is the glue that holds it all together, online and offline, for one cohesive brand across every touchpoint.</p>
     <div class="pm-car full" data-car role="img" aria-label="The drinking chocolate pouches, one heart and one colour per flavour: Mint, Orange, Pure, Dark and Ginger">
       {['mint', 'orange', 'pure', 'dark', 'ginger'].map((f) => <img src={`/images/pm/pouch-${f}.webp`} alt="" />)}
     </div>
-    <img class="cs-img full" src="/images/pm/sys-taste.jpg?v=2" alt="The flavour colours: Pure red, Ginger yellow, Dark cream, Mint green, Orange and Nuts blue" loading="lazy" />
+    <img class="cs-img full" src="/images/pm/sys-taste.jpg?v=3" alt="The flavour colours: Pure red, Ginger yellow, Dark cream, Mint green, Orange and Nuts blue" loading="lazy" />
     <div class="pm-hearts full" data-hearts role="img" aria-label="Hearts in the brand colours drop in, pile up and look around"><canvas></canvas></div>
   </Chapter>
 
@@ -90,8 +89,10 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
   </Chapter>
 
   <Chapter label="Subscriptions" from={2025} title="Turning a treat into a habit" chip="Subscriptions">
-    <p>2025 being 2025, Pure Melt wanted their own subscription model. We designed it as one simple flow: pick how many pouches you want, fill the box with your flavours, then subscribe or buy just once.</p>
-    <p>Every step rewards coming back. The more you stock up, the less each pouch costs, and subscribing takes another 5% off. None of this comes standard with Shopify, so we designed and built a fully custom store to make it work.</p>
+    <p>2025 being 2025, Pure Melt wanted their own subscription model. Drinking chocolate is a small daily ritual, so we built the subscription around never running out.</p>
+    <p>The pricing rewards the habit. You can take one, two, four or eight pouches, and the more you take, the less each one costs: from $25 for a single pouch down to $20 each for eight, plus another 5% off for subscribers. The price per pouch is always on display, so the saving is clear at a glance.</p>
+    <p>We also designed a jar to go with the first order, so every pouch after that is a refill. For people who want both products, a monthly bundle combines drinks and bites with free delivery. And you can pause, skip or cancel at any time.</p>
+    <p>None of this comes standard with Shopify, so we designed and built a fully custom store to make it work.</p>
     <video class="cs-img full" data-inview src="/images/pm/shop-flow.mp4" poster="/images/pm/shop-flow.jpg" muted loop playsinline preload="metadata" aria-label="Ordering on the Pure Melt store: choosing 8 pouches, filling the box with five flavours, then subscribing with 5% off and delivery every 4 weeks"></video>
   </Chapter>
 
@@ -113,7 +114,7 @@ The full rebrand included strategy, identity, packaging, subscriptions and a new
     <div class="cs-big"><b>↗ 8%</b><span>Conversion rate</span></div>
   </Chapter>
 
-  <Fragment slot="close"><Quote text="He is calm under pressure, collaborative, and brings a rare mix of artistry and strategy." name="Sarah Wheeler" role="Founder of Pure Melt" img="/images/clients/sarah.jpg" /></Fragment>
+  <Fragment slot="close"><Quote text="Mattia is calm under pressure, collaborative, and brings a rare mix of artistry and strategy." name="Sarah Wheeler" role="Founder of Pure Melt" img="/images/clients/sarah.jpg" /></Fragment>
 </CaseLayout>
 
 <style is:global>

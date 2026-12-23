@@ -2,7 +2,7 @@
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Quote from '../../components/case/Quote.astro';
-import { next } from '../../data/cases';
+import { next, INTROS } from '../../data/cases';
 // Genki Greens case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/genki-greens-data.md.
 // Health claims on the client's page are theirs: we never repeat them as facts here.
@@ -13,8 +13,7 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   title="Genki Greens"
   metaTitle="Genki Greens — Mattia Bernini"
   description="Taking a Dutch microgreens grower from shops and restaurants to people’s front doors: offer, subscription model, landing page and launch."
-  intro="Genki grows microgreens in Alkmaar, in the Netherlands, and sold them to restaurants and shops. The next step was to bring them straight to people’s homes, every week.
-I helped shape the offer, the subscription and the landing page that launched it."
+  intro={INTROS['genki-greens']}
   years={[2025, 2025]}
   tone="#ebfbe0" video="/videos/genki-cover.mp4" poster="/images/genki-cover-poster.jpg" next={next('genki-greens')}
   side={{ title: 'Genki Greens Launch', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'Landing page', 'Launch campaign'], wins: ['New subscription', 'New landing page', '↗ 6% conversion rate'] }}>

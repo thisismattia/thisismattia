@@ -134,7 +134,7 @@ a.ship:hover { color: var(--text); }
 .stars { display: flex; gap: 3px; margin-bottom: 10px; }
 .quote blockquote { color: var(--text-2); }
 .quote figcaption { margin-top: 16px; display: flex; align-items: center; gap: 10px; color: var(--dim); }
-.quote figcaption img { width: 32px; height: 32px; border-radius: 999px; object-fit: cover; }
+.quote figcaption img { width: 40px; height: 40px; border-radius: 3px; object-fit: cover; }
 .who { display: flex; flex-direction: column; }
 .who span:first-child { font-size: 13px; line-height: 18px; }
 .who span:last-child { font-size: 12px; line-height: 16px; }
@@ -556,11 +556,13 @@ a.ship:hover { color: var(--text); }
 
 /* Tooltip thumbnail on the right */
 .ship-tip { display: flex; gap: 12px; align-items: center; }
-.ship-tip.has-img { max-width: 330px; }
-.ship-tip img { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.ship-tip { max-width: 360px; }
+.ship-tip img, .ship-tip__ph { flex: none; width: 112px; height: 84px; object-fit: cover; border-radius: 3px; }
+.ship-tip__ph { display: grid; place-items: center; background: #222; color: #6a6a6a; font-size: 20px; }
+.ship-tip i { display: block; margin-top: 4px; font-style: normal; color: #6a6a6a; }
 .ship-tip__t { min-width: 0; }
 
-.avatar-initials { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: #262626; color: var(--text-3); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.avatar-initials { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 3px; background: #262626; color: var(--text-3); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
 
 /* Lab: column takeover case panel (?takeover) */
 .take { position: fixed; z-index: 30; background: var(--bg); overflow: hidden auto; scrollbar-width: none; border-left: 1px solid var(--line-col); border-right: 1px solid var(--line-col); }

@@ -2,7 +2,7 @@
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Quote from '../../components/case/Quote.astro';
-import { next } from '../../data/cases';
+import { next, INTROS } from '../../data/cases';
 // Maggese + Chef Marino case study, on the shared case template (components/case).
 // Sources for every fact and number: project doc claude/maggese-data.md.
 const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81%', 'of the page read, on average'], ['1 min +', 'spent reading it'], ['No. 2', 'most visited page on the site']];
@@ -11,8 +11,7 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   title="Maggese"
   metaTitle="Maggese and Chef Marino — Mattia Bernini"
   description="One chef, two brands: splitting a vegetarian fine-dining restaurant in Tuscany from the name of the chef behind it, with a website for each."
-  intro="Fabrizio Marino has cooked vegetarian food since 1997. In 2019 he went back home to San Miniato, in Tuscany, and opened Maggese.
-I helped him turn one blurred brand into two clear ones: the restaurant, and the chef."
+  intro={INTROS['maggese']}
   years={[2026, 2026]}
   tone="#0c2416" video="/videos/maggese-cover.mp4" poster="/images/maggese-cover-poster.jpg" next={next('maggese')}
   side={{ title: 'Maggese and Chef Marino', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'UX and UI', 'Website build'], wins: ['Two clear brands', 'Two new websites', '↗ 26% booking conversion'] }}>

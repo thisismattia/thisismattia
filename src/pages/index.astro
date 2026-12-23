@@ -137,9 +137,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         {shipped.map(([year, items]) => (
           <>
             <div class="year">{year}</div>
-            {items.map(({ name, url, what, info, img }, i) => {
+            {items.map(({ name, url, what, info, place, img }, i) => {
               const last = i === items.length - 1 ? ' last' : '';
-              const tip = what ? { 'data-tip': `${what}|${info}`, 'data-tip-img': img } : {};
+              const tip = { 'data-tip': [what, info, place].map((t) => t || '').join('|'), 'data-tip-img': img };
               return url
                 ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" {...tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
                 : <div class={`ship${last}`} {...tip}><span>{name}</span></div>;
@@ -169,7 +169,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
                 <blockquote>“{q.text}”</blockquote>
                 <figcaption>
                   {q.img
-                    ? <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="32" height="32" loading="lazy" />
+                    ? <img src={`/images/avatars/${q.img}.webp`} alt={q.who} width="40" height="40" loading="lazy" />
                     : <span class="avatar-initials" aria-hidden="true">{q.who.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
                   <span class="who"><span>{q.who}</span><span>{q.role}</span></span>
                 </figcaption>
@@ -399,10 +399,11 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     let raf = 0;
     document.querySelectorAll<HTMLElement>('[data-tip]').forEach((row) => {
       row.addEventListener('mouseenter', () => {
-        const [h, d] = row.dataset.tip!.split('|');
+        const [h, d, pl] = row.dataset.tip!.split('|');
+        const ini = (row.querySelector('span')?.textContent || '').split(' ').map((w) => w[0]).slice(0, 2).join('');
         const im = row.dataset.tipImg;
-        tip.innerHTML = `<span class="ship-tip__t"><b>${h}</b>${d}</span>` + (im ? `<img src="${im}" alt="" />` : '');
-        tip.classList.toggle('has-img', !!im); tip.classList.add('is-on');
+        tip.innerHTML = `<span class="ship-tip__t">${h ? `<b>${h}</b>` : ''}${d}${pl ? `<i>${pl}</i>` : ''}</span>` + (im ? `<img src="${im}" alt="" />` : `<span class="ship-tip__ph">${ini}</span>`);
+        tip.classList.add('is-on');
       });
       row.addEventListener('mouseleave', () => tip.classList.remove('is-on'));
       row.addEventListener('mousemove', (e) => {

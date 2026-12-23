@@ -1,12 +1,11 @@
 import { gsap } from 'gsap';
+import { INTROS, NAMES } from '../data/cases';
 
 // "Column takeover" case transition (on by default; desktop only). Cases with a STORY page load it
 // inside the expanded column once the opening animation has finished.
 // Motion follows the rest of the site: expo.inOut for column moves (like the opening accordion),
 // short stepped beats for UI chrome (like the form opening).
-const INTRO: Record<string, string> = {
-  'Precious Plastic': 'Nine years building an open-source recycling movement worldwide.\nI joined as the first designer and left as Director, helping turn an idea into a new recycling economy.',
-};
+const INTRO: Record<string, string> = Object.fromEntries(Object.entries(NAMES).map(([slug, name]) => [name, INTROS[slug]]));
 const LOGO: Record<string, string> = { 'Precious Plastic': '/images/pp/logo-final.svg', 'Pure Melt': '/images/pm/logo-heart.svg' };
 const STORY: Record<string, string> = { 'Precious Plastic': '/work/precious-plastic', 'Pure Melt': '/work/pure-melt', 'Genki Greens': '/work/genki-greens', Maggese: '/work/maggese' };
 const TONES: Record<string, string> = {
