@@ -6,7 +6,7 @@ const yt = 'https://www.youtube.com/watch?v=', oa = 'https://www.onearmy.earth/n
 export const shipped: [string, Shipped[]][] = [
   ['2026', [
     { name: 'Maggese', url: 'https://www.ristorantemaggese.it/', what: 'Strategy · Brand · Website', info: 'Vegetarian fine dining. A site that leads with the food and fills slow nights.', place: 'Italy', img: '/images/shipped/maggese-home.webp' },
-    { name: 'Marino', what: 'Strategy · Brand · Website', info: 'Chef Fabrizio Marino’s own brand for consultancy, teaching and events.', place: 'Italy', img: '/images/shipped/marino-loader.webp' },
+    { name: 'Marino', url: 'https://chefmarino.it/', what: 'Strategy · Brand · Website', info: 'Chef Fabrizio Marino’s own brand for consultancy, teaching and events.', place: 'Italy', img: '/images/shipped/marino-loader.webp' },
     { name: 'Galigai', what: 'Brand', info: 'Brand identity for a new leather label: outerwear, gilets and bags, in numbered editions.', place: 'Italy', img: '/images/shipped/galigai.webp' },
     { name: 'Tea Meditations', url: 'https://teameditation.jp/', what: 'Strategy · Web design', info: 'A guided tea meditation in the browser: 20 minutes, your favourite cup and three audio steps.', place: 'Japan', img: '/images/shipped/tea.webp' },
     { name: 'SoR', url: 'https://seedsofrenaissance.org/', what: 'Strategy', info: 'Defined how Seeds of Renaissance, a cultural movement, can build a European community around its mission.', place: 'France', img: '/images/shipped/sor.webp?v=2' },
@@ -18,10 +18,10 @@ export const shipped: [string, Shipped[]][] = [
     { name: 'Publika', what: 'Founder', info: 'My own venture: a social sauna and ice bath club with a café, planned for Florence.', place: 'Italy', img: '/images/shipped/publika.webp' },
   ]],
   ['2025', [
-    { name: 'Genki Greens', what: 'Go-to-market · Website', info: 'Subscription launch for a microgreens start-up, built in Webflow.', place: 'Netherlands', img: '/images/shipped/genki.webp' },
-    { name: 'Pure Melt', url: 'https://puremeltchocolate.com/', what: 'Brand · Packaging · Website', info: 'Full rebrand for a small chocolate maker: logo, packaging and site.', place: 'Australia', img: '/images/shipped/puremelt.webp' },
-    { name: 'Zeoform', info: 'A strong new material made only from plant fibre and water.', place: 'Australia', img: '/images/shipped/zeoform.webp' },
-    { name: 'Sweep', what: 'UX/UI', info: 'Platform that matches companies with candidates.', place: 'Netherlands' },
+    { name: 'Genki Greens', url: 'https://genkigreens.nl/', what: 'Go-to-market · Website', info: 'Subscription launch for a microgreens start-up, built in Webflow.', place: 'Netherlands', img: '/images/shipped/genki.webp' },
+    { name: 'Pure Melt', url: 'https://puremeltchocolate.com/', what: 'Brand · Packaging · Website', info: 'Full rebrand for a small chocolate maker: logo, packaging and site.', place: 'Australia', img: '/images/shipped/puremelt-logo.webp' },
+    { name: 'Zeoform', url: 'https://zeoform.com/', info: 'A strong new material made only from plant fibre and water.', place: 'Australia', img: '/images/shipped/zeoform-lamp.webp' },
+    { name: 'Sweep', url: 'https://sweepapp.nl/', what: 'UX/UI', info: 'Platform that matches companies with candidates.', place: 'Netherlands', img: '/images/shipped/sweep.webp' },
   ]],
   ['2024', [
     { name: 'CGS', what: 'Naming · Brand strategy', info: 'Naming and brand essence.', place: 'Italy' },

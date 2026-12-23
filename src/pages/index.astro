@@ -402,7 +402,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const [h, d, pl] = row.dataset.tip!.split('|');
         const ini = (row.querySelector('span')?.textContent || '').split(' ').map((w) => w[0]).slice(0, 2).join('');
         const im = row.dataset.tipImg;
-        tip.innerHTML = `<span class="ship-tip__t">${h ? `<b>${h}</b>` : ''}${d}${pl ? `<i>${pl}</i>` : ''}</span>` + (im ? `<img src="${im}" alt="" />` : `<span class="ship-tip__ph">${ini}</span>`);
+        tip.innerHTML = `<span class="ship-tip__t">${h ? `<b>${h}</b>` : ''}<span class="ship-tip__d">${d}</span>${pl ? `<i>${pl}</i>` : ''}</span>` + (im ? `<img src="${im}" alt="" />` : `<span class="ship-tip__ph">${ini}</span>`);
         tip.classList.add('is-on');
       });
       row.addEventListener('mouseleave', () => tip.classList.remove('is-on'));
