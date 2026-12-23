@@ -19,27 +19,25 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   tone="#ebfbe0" video="/videos/genki-cover.mp4" poster="/images/genki-cover-poster.jpg" next={next('genki-greens')}
   side={{ title: 'Genki Greens Launch', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'Landing page', 'Launch campaign'], wins: ['New subscription', 'New landing page', '↗ 8.6% conversion rate'] }}>
 
-  <Chapter label="In short" kind="outline" title="From restaurants and shops to people’s front doors" chip="In short">
-    <p>From February to August 2025 I partnered with founder Annemarie de Graaff on both strategy and design. We refined the campaign strategy first, then moved into storytelling and user experience through an intensive sprint with everyone involved.</p>
-    <p>From there, I directed the look of the page and oversaw the Webflow build, working closely with designers and developers.</p>
-    <img class="cs-img full" src="/images/gg/team.jpg" alt="Three women from the Genki team holding trays of microgreens in front of their building" />
+  <Chapter label="In short" kind="outline" title="From restaurants to people’s front doors, every Monday" chip="In short">
+    <p>I partnered with Genki Greens founder Annemarie de Graaff on both strategy and design. I helped her understand what she wanted and we defined the right strategy together. Then we moved into storytelling and user experience, through to launch, in an intensive 4-week sprint.</p>
+    <img class="cs-img full" src="/images/gg/team.jpg?v=2" alt="Three women from the Genki team holding trays of microgreens in front of their building" />
   </Chapter>
 
-  <Chapter label="The problem" kind="outline" from={2025} title="“But are we solving a real problem?”" chip="The problem">
-    <p>When we started, Annemarie wasn’t sure what she was really selling. A sustainable food? A healthier salad? A secret ingredient to raise healthier kids?</p>
+  <Chapter label="The problem" kind="outline" from={2025} title="“What problem are we solving?”" chip="The problem">
+    <p>As is often the case, the founder wasn’t fully clear on the core problem she was trying to solve for her customers. A sustainable food? A healthier salad? A secret ingredient to raise healthier kids?</p>
     <p>In our positioning sessions she found the reason she had started in the first place: to make her community healthier. That’s a mission, not a problem. But a mission always points to one, if you dig one level deeper.</p>
-    <div class="cs-box full gg-dig">
-      <div><span>Mission</span><b>Make the community healthier through microgreens</b></div>
-      <i aria-hidden="true">→</i>
-      <div><span>Problem</span><b>People don’t eat enough greens</b></div>
+    <div class="gg-dig full">
+      <div class="cs-box"><span>Mission</span><b>Make the community healthier</b></div>
+      <div class="cs-box"><span>Problem</span><b>People don’t eat enough greens</b></div>
     </div>
-    <p>Simple and clear. Everything that came after followed from that one line.</p>
-    <div class="cs-pair full gg-tall"><img src="/images/gg/box.jpg" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /><img src="/images/gg/spar.jpg" alt="A Genki team member delivering a crate of microgreens to a supermarket" loading="lazy" /></div>
+    <video class="cs-img full" data-inview src="/images/gg/workshop.mp4" poster="/images/gg/workshop.jpg" muted loop playsinline preload="metadata" aria-label="Animation: the question What problem are we solving, three first answers, the mission behind them, the problem one level deeper, and the headline it became: You are not eating enough greens!"></video>
+    <div class="cs-pair full gg-tall"><img src="/images/gg/box.jpg?v=2" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /><img src="/images/gg/spar.jpg?v=2" alt="A Genki team member delivering a crate of microgreens to a supermarket" loading="lazy" /></div>
   </Chapter>
 
   <Chapter label="The process" from={2025} title="The founder asked for a new page. It was the last thing we made" chip="The process">
     <p>We turned the usual process around. First the offer, on paper. Then an Instagram ad with a strong hook. Only then the landing page. It kept the story tight, from the first scroll to the checkout.</p>
-    <div class="gg-steps full">{steps.map(([t, a], i) => <figure><img src={`/images/gg/step-p${i + 1}.jpg`} alt={a} loading="lazy" /><figcaption><b>{i + 1}</b>{t}</figcaption></figure>)}</div>
+    <div class="gg-steps full">{steps.map(([t, a], i) => <figure><img src={`/images/gg/step-p${i + 1}.jpg?v=2`} alt={a} loading="lazy" /><figcaption><b>{i + 1}</b>{t}</figcaption></figure>)}</div>
     <h3 class="cs-h3">The offer</h3>
     <p>More than half of the project went into the offer. We wrote it as a poster and tried nine headlines before landing on “Get your daily greens”. The product stayed the same, but the story moved from the plant to the habit: one subscription, with no plans to compare.</p>
     <div class="cs-box full">
@@ -56,7 +54,7 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
     </div>
     <h3 class="cs-h3">Polite or shouty?</h3>
     <p>I presented two directions: one clean and more mature, one energetic and a bit shouty. Genki went for shouty.</p>
-    <div class="cs-pair full gg-dir"><figure><img src="/images/gg/dir-polite.jpg" alt="The clean and more mature direction: white background, deep green type, calm layout" loading="lazy" /><figcaption>Polite</figcaption></figure><figure><img src="/images/gg/dir-shouty.jpg" alt="The energetic direction: fresh green background, tilted labels and big type" loading="lazy" /><figcaption>Shouty, the one we built</figcaption></figure></div>
+    <div class="cs-pair full gg-dir"><figure><img src="/images/gg/dir-polite.jpg?v=2" alt="The clean and more mature direction: white background, deep green type, calm layout" loading="lazy" /><figcaption>Polite</figcaption></figure><figure><img src="/images/gg/dir-shouty.jpg?v=2" alt="The energetic direction: fresh green background, tilted labels and big type" loading="lazy" /><figcaption>Shouty, the one we built</figcaption></figure></div>
     <h3 class="cs-h3">One message, one action</h3>
     <p>How it works, what’s in the box, what it costs. Every section answers one question and leads to the same button.</p>
     <img class="cs-img full" src="/images/gg/how.jpg" alt="Landing page section: How does it work? We grow your greens in our production area" loading="lazy" />
@@ -66,17 +64,17 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
 
   <Chapter label="The launch" from={2025} title="First Alkmaar, then the rest of the Netherlands" chip="The launch">
     <p>The mission was local, so the launch was too: a flyer with a personal letter from Annemarie, and ads that each tried one angle.</p>
-    <img class="cs-img full" src="/images/gg/flyer.jpg" alt="Two sides of the flyer: a personal letter from Annemarie with customer reviews, and the subscription offer with a QR code" loading="lazy" />
-    <div class="gg-ads full">{ads.map(([f, a]) => <img src={`/images/gg/${f}.jpg`} alt={a} loading="lazy" />)}</div>
+    <img class="cs-img full" src="/images/gg/flyer.jpg?v=2" alt="Two sides of the flyer: a personal letter from Annemarie with customer reviews, and the subscription offer with a QR code" loading="lazy" />
+    <div class="gg-ads full">{ads.map(([f, a]) => <img src={`/images/gg/${f}.jpg?v=2`} alt={a} loading="lazy" />)}</div>
     <p>With the first box, new customers got a small guide on how to eat, cut and keep their greens, and a postcard.</p>
-    <div class="cs-pair full"><img src="/images/gg/leaflet.jpg" alt="The folded welcome leaflet: Small habit, big impact" loading="lazy" /><img src="/images/gg/postcard.jpg" alt="The Genki postcard, a table seen from above with people sharing a meal" loading="lazy" /></div>
+    <div class="cs-pair full"><img src="/images/gg/leaflet.jpg?v=2" alt="The folded welcome leaflet: Small habit, big impact" loading="lazy" /><img src="/images/gg/postcard.jpg?v=2" alt="The Genki postcard, a table seen from above with people sharing a meal" loading="lazy" /></div>
   </Chapter>
 
   <Chapter label="The split test" from={2025} title="Then the polished design lost" chip="The split test">
     <p>We had followed every best practice. We liked the page, the stakeholders loved it, and it didn’t convert enough. So we redesigned the opening from scratch, with rougher choices on purpose: a person from Genki talking on video, a plain list and a price per week. Then we tested one against the other.</p>
     <div class="gg-ab full">
       <figure><img src="/images/gg/hero.jpg" alt="Version A: the polished opening with the two boxes and a price per day" loading="lazy" /><figcaption><span>A. Polished</span><b>5.9%</b></figcaption></figure>
-      <figure class="on"><img src="/images/gg/hero-2.jpg" alt="Version B: the rougher opening in Dutch with a video from Genki, a price per week and a list of what you get" loading="lazy" /><figcaption><span>B. Rough and real</span><b class="cs-hl">↗ 8.6%</b></figcaption></figure>
+      <figure class="on"><img src="/images/gg/hero-2.jpg?v=2" alt="Version B: the rougher opening in Dutch with a video from Genki, a price per week and a list of what you get" loading="lazy" /><figcaption><span>B. Rough and real</span><b class="cs-hl">↗ 8.6%</b></figcaption></figure>
     </div>
     <p class="cs-k">Conversion rate over 463 sessions. Version B had an 86% chance to beat the original.</p>
     <h3 class="cs-h3">What we learned</h3>
@@ -97,10 +95,10 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   .gg-shot { display: block; width: 100%; }
   .gg-ads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .gg-ads img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
-  .gg-dig { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; }
+  .gg-dig { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .gg-dig .cs-box { margin: 0; }
   .gg-dig span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  .gg-dig b { font-weight: 500; font-size: 20px; line-height: 26px; color: var(--text); }
-  .gg-dig i { font-style: normal; font-size: 24px; color: var(--y); }
+  .gg-dig b { display: block; font-weight: 500; font-size: 20px; line-height: 26px; color: var(--text); }
   .gg-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .gg-steps figure, .gg-ab figure { margin: 0; }
   .gg-steps img { display: block; width: 100%; border-radius: 6px; }
@@ -114,5 +112,5 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   .gg-ab span { display: block; font-size: 14px; color: var(--text-3); }
   .gg-ab b { display: block; margin-top: 6px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -.03em; white-space: nowrap; color: var(--text-3); }
   .gg-ab b.cs-hl { color: var(--y); }
-  @media (max-width: 760px) { .gg-ads { gap: 8px; } .gg-dig { grid-template-columns: 1fr; gap: 14px; } .gg-dig i { rotate: 90deg; width: 24px; } .gg-steps { gap: 8px; } .gg-ab { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .gg-ads { gap: 8px; } .gg-dig { grid-template-columns: 1fr; gap: 8px; } .gg-steps { gap: 8px; } .gg-ab { grid-template-columns: 1fr; } }
 </style>
