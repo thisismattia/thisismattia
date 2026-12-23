@@ -11,7 +11,6 @@ As Creative Director, I guided the founders from idea to launch.
 The full rebrand included strategy, identity, packaging, subscriptions and a new Shopify store.`,
   'genki-greens': `I guided Genki Greens in their transition from B2B to DTC, selling microgreens as a subscription.
 I helped shape the offer, the subscription and the landing page that launched it.`,
-  'maggese': `Fabrizio Marino has cooked vegetarian food since 1997. In 2019 he went back home to San Miniato, in Tuscany, and opened Maggese.
-I helped him turn one blurred brand into two clear ones: the restaurant, and the chef.`,
+  'maggese': `Chef Marino came to me with a vague brief. Together we understood his needs and rebuilt his brand from the ground up, splitting his personal chef work from the restaurant itself.`,
 };
 export const next = (slug: string): [string, string] => { const s = ORDER[(ORDER.indexOf(slug) + 1) % ORDER.length]; return [NAMES[s], `/work/${s}`]; };

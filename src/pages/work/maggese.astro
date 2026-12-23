@@ -16,9 +16,9 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   tone="#0c2416" video="/videos/maggese-cover.mp4" poster="/images/maggese-cover-poster.jpg" next={next('maggese')}
   side={{ title: 'Maggese and Chef Marino', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'UX and UI', 'Website build'], wins: ['Two clear brands', 'Two new websites', '↗ 26% booking conversion'] }}>
 
-  <Chapter label="In short" kind="outline" title="One chef, two brands, two front doors" chip="In short">
-    <p>Maggese is a vegetarian fine-dining restaurant with twenty-five seats in San Miniato, a medieval town in Tuscany. Fabrizio came to me for a new restaurant website. We ended up with two brands: Maggese for the table, Chef Marino for everything he does beyond it. Each has its own site, and its own job.</p>
-    <img class="cs-img full" src="/images/mg/restaurant.jpg?v=2" alt="The Maggese website: a dark dining room with fresh flowers on every table" />
+  <Chapter label="In short" kind="outline" title="Michelin-level chef, with a pizzeria brand" chip="In short">
+    <p>Chef Marino came to me trying to fill his slow nights. We ended up rethinking his digital strategy from the ground up. We brought deep clarity to his business by splitting his chef work from the restaurant, both rooted in clean, emotional design.</p>
+    <video class="cs-img full" src="/images/mg/split.mp4" poster="/images/mg/split.jpg" data-inview muted loop playsinline preload="none" aria-label="Left, the Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen. Right, the Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes"></video>
   </Chapter>
 
   <Chapter label="The problem" kind="outline" from={2026} title="Everything came in through the restaurant" chip="The problem">
@@ -69,15 +69,19 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
     <p>The restaurant is mostly fully booked, and Fabrizio still chose to invest in his own name. We led with the one everybody already calls him by: Chef Marino, as brand and as domain.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
-      <video class="mg-shot" src="/images/mg/marino.mp4" poster="/images/mg/marino.jpg?v=2" data-inview muted loop playsinline preload="none" aria-label="Scrolling through chefmarino.it: Fabrizio in his kitchen, his introduction, the four services, a gallery of dishes and the contact form"></video>
+      <video class="mg-shot" src="/images/mg/marino-home.mp4" poster="/images/mg/marino-home.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the new Chef Marino homepage: Fabrizio in his kitchen, a fan of dishes, the welcome, the four services tied together by a line of ink, and the footer"></video>
     </div>
     <p>Where Maggese is quiet and dark, this one is warm and personal. His signature is the logo. The first paragraph says what you can do here: book a table, ask for advice, organise an event, or invite him to teach.</p>
     <h3 class="cs-h3">Four ways to work with a chef</h3>
-    <p>His services come front and centre, as a stack of cards, to make it clear he’s more than a restaurateur. Maggese is one of the four. Now it’s part of his story, instead of the other way around.</p>
-    <div class="cs-pair full mg-pair"><img src="/images/mg/marino-services.jpg?v=2" alt="Service card for consultancy, for restaurants and hotels" loading="lazy" /><img src="/images/mg/marino-maggese.jpg?v=2" alt="Service card for the Maggese restaurant, the fourth of four" loading="lazy" /></div>
+    <p>His services come front and centre, as four chapters tied together by one line of ink, to make it clear he’s more than a restaurateur. Maggese is one of the four. Now it’s part of his story, instead of the other way around.</p>
+    <p>Consultancy is the first one with a page of its own. It starts from the problem, how hard it is to keep a restaurant open, before it says how he can help.</p>
+    <div class="cs-browser full">
+      <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it/consulenza</span></div>
+      <video class="mg-shot" src="/images/mg/marino-consulenza.mp4" poster="/images/mg/marino-consulenza.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the consultancy page: two hand-drawn restaurants, one of them closed, then who he helps, how he works and the single services"></video>
+    </div>
     <h3 class="cs-h3">The right question first</h3>
-    <p>The contact form starts by asking how he can help: consultancy, event or training. And if all you want is a table, it sends you straight to Maggese.</p>
-    <img class="cs-img full" src="/images/mg/marino-form.jpg?v=2" alt="The contact form: How can I help you? Consultancy, event or training, with a link to book a table at Maggese" loading="lazy" />
+    <p>The contact form is a chat with Fabrizio. He asks your name, then how he can help: consultancy, event or training. And if all you want is a table, it sends you straight to Maggese.</p>
+    <video class="cs-img full" src="/images/mg/marino-chat.mp4" poster="/images/mg/marino-chat.jpg" data-inview muted loop playsinline preload="none" aria-label="The contact form as a chat: Fabrizio asks for a name, then offers consultancy, event or training"></video>
   </Chapter>
 
   <Fragment slot="close"><Quote text="From the day we relaunched we all felt a wave of new customers walking in the restaurant." name="Fabrizio Marino" role="Chef and founder of Maggese" img="/images/clients/fabrizio.jpg" /></Fragment>
@@ -87,6 +91,5 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   .mg-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .mg-say--s { font-size: 17px; line-height: 23px; }
   .mg-shot { display: block; width: 100%; }
-  .mg-pair img { aspect-ratio: 2020/960; }
   @media (max-width: 760px) { .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
