@@ -121,9 +121,9 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 
 /* browser mockup */
 .cs-browser { border: 1px solid #2a2a2a; border-radius: 8px; overflow: hidden; }
-.cs-browser__bar { display: flex; align-items: center; gap: 8px; background: #e4e8ea; padding: 10px 14px; }
-.cs-browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c4c9cc; }
-.cs-browser__bar span { background: #fff; border-radius: 4px; padding: 1px 10px; font-size: 12px; color: #6f6f6f; }
+.cs-browser__bar { display: flex; align-items: center; gap: 8px; background: #1c1c1c; border-bottom: 1px solid #2a2a2a; padding: 10px 14px; }
+.cs-browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+.cs-browser__bar span { background: #2a2a2a; border-radius: 4px; padding: 1px 10px; font-size: 12px; color: #9a9a9a; }
 
 /* upload */
 .cs-up { text-align: center; padding: 40px 24px; }

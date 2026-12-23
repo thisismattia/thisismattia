@@ -18,13 +18,13 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 
   <Chapter label="In short" kind="outline" title="One chef, two brands, two front doors" chip="In short">
     <p>Maggese is a vegetarian fine-dining restaurant with twenty-five seats in San Miniato, a medieval town in Tuscany. Fabrizio came to me for a new restaurant website. We ended up with two brands: Maggese for the table, Chef Marino for everything he does beyond it. Each has its own site, and its own job.</p>
-    <img class="cs-img full" src="/images/mg/restaurant.jpg" alt="The Maggese website: a dark dining room with fresh flowers on every table" />
+    <img class="cs-img full" src="/images/mg/restaurant.jpg?v=2" alt="The Maggese website: a dark dining room with fresh flowers on every table" />
   </Chapter>
 
   <Chapter label="The problem" kind="outline" from={2026} title="Everything came in through the restaurant" chip="The problem">
     <p>Consultancy came in through the restaurant. So did teaching gigs. And guests tried to book a table through the chef. Maggese and Marino were blended into one brand, when they really had to be two.</p>
     <p>The website didn’t help either. It no longer reflected the quality of the kitchen, and it wasn’t turning enough visitors into guests.</p>
-    <img class="cs-img full" src="/images/mg/chef.jpg" alt="Fabrizio Marino plating a dish, on the chef page of the Maggese website" loading="lazy" />
+    <img class="cs-img full" src="/images/mg/chef.jpg?v=2" alt="Fabrizio Marino plating a dish, on the chef page of the Maggese website" loading="lazy" />
   </Chapter>
 
   <Chapter label="Strategy" from={2026} title="Split the chef from the restaurant" chip="Strategy">
@@ -42,22 +42,22 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
     <p>Maggese is no ordinary restaurant, so I broke the rule. One screen, no scroll. Small glimpses of the food instead of one big photo, with the same avant-garde character as the kitchen.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>ristorantemaggese.it</span></div>
-      <img class="mg-shot" src="/images/mg/home.jpg" alt="The Maggese homepage: photos of dishes floating over the line Cucina. Agricola. Spontanea." loading="lazy" />
+      <video class="mg-shot" src="/images/mg/home.mp4" poster="/images/mg/home.jpg?v=2" data-inview muted loop playsinline preload="none" aria-label="The Maggese homepage: the line Cucina. Agricola. Spontanea. appears word by word, then photos of dishes float over it"></video>
     </div>
     <h3 class="cs-h3">The restaurant’s first room</h3>
     <p>I think of the website as the first room of the restaurant. The evening starts there, before you walk through the door. So the inner pages turn the lights down: dark, quiet, and close to what you’ll find when you arrive.</p>
-    <img class="cs-img full" src="/images/mg/producers.jpg" alt="The producers page: ripe tomatoes on dark linen, with a line about local growers" loading="lazy" />
+    <img class="cs-img full" src="/images/mg/producers.jpg?v=2" alt="The producers page: ripe tomatoes on dark linen, with a line about local growers" loading="lazy" />
     <h3 class="cs-h3">Unusual, but never in the way</h3>
     <p>Breaking a rule on purpose means keeping the others. The booking button stays in the same corner on every page, and the menu is a plain list of words.</p>
-    <img class="cs-img full" src="/images/mg/nav.jpg" alt="The open navigation menu: Ristorante, Chef, Brigata, Produttori, Contatti, FAQ, Menu" loading="lazy" />
+    <img class="cs-img full" src="/images/mg/nav.jpg?v=2" alt="The open navigation menu: Ristorante, Chef, Brigata, Produttori, Contatti, FAQ, Menu" loading="lazy" />
     <p class="cs-gap">The result: <b class="cs-hl">26%</b> of visitors click through to book a table.</p>
   </Chapter>
 
   <Chapter label="The menu" from={2026} title="From a PDF behind a button to the second most visited page" chip="The menu">
     <p>The menu used to be a PDF behind a button. Guests hate reading a PDF on their phone, and AI hates it even more. As more people ask an assistant where to eat, that’s a problem: it can’t recommend what it can’t read.</p>
     <p>So we rebuilt it as a real page. Every dish, every price, in plain text.</p>
-    <img class="cs-img full" src="/images/mg/menu.jpg" alt="The menu page: a grid of dishes above the title Menù L’Incontro" loading="lazy" />
-    <img class="cs-img full" src="/images/mg/menu-list.jpg" alt="The menu as plain text, with dish names, descriptions and prices" loading="lazy" />
+    <img class="cs-img full" src="/images/mg/menu.jpg?v=2" alt="The menu page: a grid of dishes above the title Menù L’Incontro" loading="lazy" />
+    <img class="cs-img full" src="/images/mg/menu-list.jpg?v=2" alt="The menu as plain text, with dish names, descriptions and prices" loading="lazy" />
     <p>I did it mostly for Google and AI. The side effect surprised me: people actually read it.</p>
     <div class="cs-box full">
       <div class="cs-stats cs-stats--4">{menu.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div>
@@ -69,17 +69,15 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
     <p>The restaurant is mostly fully booked, and Fabrizio still chose to invest in his own name. We led with the one everybody already calls him by: Chef Marino, as brand and as domain.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
-      <img class="mg-shot" src="/images/mg/marino-hero.jpg" alt="The Chef Marino homepage: Fabrizio smiling in his kitchen, with his signature as the logo" loading="lazy" />
+      <video class="mg-shot" src="/images/mg/marino.mp4" poster="/images/mg/marino.jpg?v=2" data-inview muted loop playsinline preload="none" aria-label="Scrolling through chefmarino.it: Fabrizio in his kitchen, his introduction, the four services, a gallery of dishes and the contact form"></video>
     </div>
     <p>Where Maggese is quiet and dark, this one is warm and personal. His signature is the logo. The first paragraph says what you can do here: book a table, ask for advice, organise an event, or invite him to teach.</p>
-    <img class="cs-img full" src="/images/mg/marino-intro.jpg" alt="The introduction on chefmarino.it, with links to restaurant, consultancy, events and teaching" loading="lazy" />
     <h3 class="cs-h3">Four ways to work with a chef</h3>
     <p>His services come front and centre, as a stack of cards, to make it clear he’s more than a restaurateur. Maggese is one of the four. Now it’s part of his story, instead of the other way around.</p>
-    <div class="cs-pair full mg-pair"><img src="/images/mg/marino-services.jpg" alt="Service cards for consultancy and events" loading="lazy" /><img src="/images/mg/marino-maggese.jpg" alt="Service cards for training and for the Maggese restaurant" loading="lazy" /></div>
-    <img class="cs-img full" src="/images/mg/marino-dishes.jpg" alt="A gallery of dishes created over the years, labelled by season" loading="lazy" />
+    <div class="cs-pair full mg-pair"><img src="/images/mg/marino-services.jpg?v=2" alt="Service card for consultancy, for restaurants and hotels" loading="lazy" /><img src="/images/mg/marino-maggese.jpg?v=2" alt="Service card for the Maggese restaurant, the fourth of four" loading="lazy" /></div>
     <h3 class="cs-h3">The right question first</h3>
     <p>The contact form starts by asking how he can help: consultancy, event or training. And if all you want is a table, it sends you straight to Maggese.</p>
-    <img class="cs-img full" src="/images/mg/marino-form.jpg" alt="The contact form: How can I help you? Consultancy, event or training, with a link to book a table at Maggese" loading="lazy" />
+    <img class="cs-img full" src="/images/mg/marino-form.jpg?v=2" alt="The contact form: How can I help you? Consultancy, event or training, with a link to book a table at Maggese" loading="lazy" />
   </Chapter>
 
   <Fragment slot="close"><Quote text="From the day we relaunched we all felt a wave of new customers walking in the restaurant." name="Fabrizio Marino" role="Chef and founder of Maggese" img="/images/clients/fabrizio.jpg" /></Fragment>
@@ -89,6 +87,6 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   .mg-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .mg-say--s { font-size: 17px; line-height: 23px; }
   .mg-shot { display: block; width: 100%; }
-  .mg-pair img { aspect-ratio: 1270/699; }
+  .mg-pair img { aspect-ratio: 2020/960; }
   @media (max-width: 760px) { .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
