@@ -44,44 +44,39 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
     </div>
   </Chapter>
 
-  <Chapter label="Landing page" from={2025} title="One long page that takes you from “micro what?” to “okay, I’m in”" chip="Landing page">
-    <p>A chef knows what to do with a box of microgreens. At home, it raises questions. So the page tells you off, gently, explains what microgreens are, and then makes it easy to do something about it.</p>
+  <Chapter label="The message" from={2025} title="The whole campaign as one message" chip="The message">
+    <p>Starting from the problem, we shaped the whole campaign around a single message: “Get your daily greens”. We bought the domain getyourdailygreens.com and designed the whole page and campaign around it.</p>
+    <video class="cs-img full" data-inview src="/images/gg/message.mp4" poster="/images/gg/message.jpg" muted loop playsinline preload="metadata" aria-label="The opening of the landing page: Get your daily (micro) greens, two boxes a week, €2,50 a day, free delivery"></video>
+  </Chapter>
+
+  <Chapter label="Landing page" from={2025} title="A funnel designed as a long story that takes you from “micro what?” to “I need to try it”" chip="Landing page">
+    <p>Building on the problem we identified in the strategy session, we built the page as a story. It explains the problem and the science behind it, and how it could be solved with Genki Greens’ microgreens subscription.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>Get your daily greens</span></div>
       <video class="gg-shot" src="/images/gg/page.mp4" poster="/images/gg/page.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the landing page: the offer, the problem, what microgreens are and how they compare to vegetables"></video>
     </div>
-    <h3 class="cs-h3">Polite or shouty?</h3>
-    <p>I presented two directions: one clean and more mature, one energetic and a bit shouty. Genki went for shouty.</p>
-    <div class="cs-pair full gg-dir"><figure><img src="/images/gg/dir-polite.jpg?v=2" alt="The clean and more mature direction: white background, deep green type, calm layout" loading="lazy" /><figcaption>Polite</figcaption></figure><figure><img src="/images/gg/dir-shouty.jpg?v=2" alt="The energetic direction: fresh green background, tilted labels and big type" loading="lazy" /><figcaption>Shouty, the one we built</figcaption></figure></div>
-    <h3 class="cs-h3">One message, one action</h3>
-    <p>How it works, what’s in the box, what it costs. Every section answers one question and leads to the same button.</p>
-    <img class="cs-img full" src="/images/gg/how.jpg" alt="Landing page section: How does it work? We grow your greens in our production area" loading="lazy" />
-    <img class="cs-img full" src="/images/gg/flavours.jpg" alt="Landing page section: the three flavours in the box, broccoli, radish and vulcano" loading="lazy" />
-    <img class="cs-img full" src="/images/gg/dark.jpg" alt="The offer repeated further down the page on a dark green background" loading="lazy" />
   </Chapter>
 
   <Chapter label="The launch" from={2025} title="First Alkmaar, then the rest of the Netherlands" chip="The launch">
-    <p>The mission was local, so the launch was too: a flyer with a personal letter from Annemarie, and ads that each tried one angle.</p>
+    <p>The mission was local, so the MVP was local too. We launched in Alkmaar first and tested small to validate the idea.</p>
     <img class="cs-img full" src="/images/gg/flyer.jpg?v=2" alt="Two sides of the flyer: a personal letter from Annemarie with customer reviews, and the subscription offer with a QR code" loading="lazy" />
     <div class="gg-ads full">{ads.map(([f, a]) => <img src={`/images/gg/${f}.jpg?v=2`} alt={a} loading="lazy" />)}</div>
-    <p>With the first box, new customers got a small guide on how to eat, cut and keep their greens, and a postcard.</p>
-    <div class="cs-pair full"><img src="/images/gg/leaflet.jpg?v=2" alt="The folded welcome leaflet: Small habit, big impact" loading="lazy" /><img src="/images/gg/postcard.jpg?v=2" alt="The Genki postcard, a table seen from above with people sharing a meal" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="The split test" from={2025} title="Then the polished design lost" chip="The split test">
-    <p>We had followed every best practice. We liked the page, the stakeholders loved it, and it didn’t convert enough. So we redesigned the opening from scratch, with rougher choices on purpose: a person from Genki talking on video, a plain list and a price per week. Then we tested one against the other.</p>
+  <Chapter label="A/B test" from={2025} title="The polished design that wasn’t performing" chip="A/B test">
+    <p>We had followed every best practice. We liked the page, the stakeholders loved it, and yet it didn’t convert enough. So we redesigned the hero from scratch, with rougher choices on purpose: a person from Genki talking on video, a plain list and a price per week. Then we tested one against the other.</p>
     <div class="gg-ab full">
       <figure><img src="/images/gg/hero.jpg" alt="Version A: the polished opening with the two boxes and a price per day" loading="lazy" /><figcaption><span>A. Polished</span><b>5.9%</b></figcaption></figure>
       <figure class="on"><img src="/images/gg/hero-2.jpg?v=2" alt="Version B: the rougher opening in Dutch with a video from Genki, a price per week and a list of what you get" loading="lazy" /><figcaption><span>B. Rough and real</span><b class="cs-hl">↗ 8.6%</b></figcaption></figure>
     </div>
-    <p class="cs-k">Conversion rate over 463 sessions. Version B had an 86% chance to beat the original.</p>
+    <p class="cs-k">Version B had an 86% chance to beat the original.</p>
     <h3 class="cs-h3">What we learned</h3>
     <ul class="cs-ul">
       <li>People read a very polished design as fake</li>
       <li>A rougher design feels real and human</li>
       <li>Video and faces connect with people</li>
     </ul>
-    <p class="cs-gap">I still like the first version better. But conversion matters more than taste.</p>
+    <p class="cs-gap">I still prefer the first version, but conversion beats liking, every day.</p>
   </Chapter>
 
   <Fragment slot="close"><Quote text="Fast, reliable, and easy to work with. He gets things done (!) without overcomplicating." name="Annemarie de Graaff" role="Founder of Genki Greens" img="/images/clients/anne.jpg" /></Fragment>
@@ -89,7 +84,6 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
 
 <style is:global>
   .gg-tall img { aspect-ratio: 4/5; }
-  .gg-dir img { aspect-ratio: 344/432; }
   .gg-shot { display: block; width: 100%; }
   .gg-ads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .gg-ads img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
@@ -104,7 +98,6 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   .gg-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .gg-ab figure { border: 1px solid #242424; border-radius: 6px; overflow: hidden; background: #121212; }
   .gg-ab img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-  .gg-ab figure:not(.on) img { opacity: .55; }
   .gg-ab figcaption { padding: 16px 18px 18px; }
   .gg-ab span { display: block; font-size: 14px; color: var(--text-3); }
   .gg-ab b { display: block; margin-top: 6px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -.03em; white-space: nowrap; color: var(--text-3); }
