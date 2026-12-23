@@ -30,24 +30,24 @@ export const shipped: [string, Shipped[]][] = [
   ['2023', [
     { name: 'Precious Plastic YouTube channel', what: 'Filmmaking · Storytelling', info: 'Films about the people and workspaces of the Precious Plastic community.', place: 'Worldwide', img: '/images/shipped/youtube.webp' },
     { name: 'Forden Studio', url: 'https://www.fordenstudio.com/', what: 'UX/UI · Webflow', info: 'Portfolio website for a design studio.', place: 'USA', img: '/images/shipped/forden.webp' },
-    { name: 'My Pod Journey', what: 'Webflow', info: 'Website, designed and built in Webflow.', place: 'Australia' },
+    { name: 'My Pod Journey', what: 'Webflow', info: 'Website, designed and built in Webflow.', place: 'Australia', img: '/images/shipped/mypod.webp' },
   ]],
   ['2022', [
     { name: 'Lighea', url: 'https://www.ligheamiele.com/', what: 'UX/UI · Webflow', info: 'Website for a honey maker.', place: 'Italy', img: '/images/shipped/lighea.webp' },
     { name: 'Ultimo Mercante', url: 'https://ultimomercante.com/', what: 'UX/UI · Webflow', info: 'Website for a merchant of fossils and minerals from the Sahara.', place: 'Italy', img: '/images/shipped/mercante.webp' },
     { name: 'Precious Plastic Collabs', what: 'Strategy · UX/UI · Webflow', info: 'Recycling projects around the world, made with partners.', place: 'Worldwide', img: '/images/shipped/collabs.webp' },
-    { name: 'Keep Company', url: 'https://keepcompany.fr/', what: 'Branding · UX/UI · Webflow', info: 'Brand and website for a circus and performing arts company.', place: 'Italy', img: '/images/shipped/keep.webp' },
+    { name: 'Keep Company', url: 'https://keepcompany.fr/', what: 'Branding · UX/UI · Webflow', info: 'Brand and website for a circus and performing arts company.', place: 'France', img: '/images/shipped/keep.webp' },
   ]],
   ['2021', [
-    { name: 'Sera Thomsen', what: 'UX/UI · Webflow', info: 'Website, designed and built in Webflow.', place: 'Italy' },
-    { name: 'Francesca Ferraiolo', what: 'UX/UI · Webflow', info: 'Website for a makeup artist.', place: 'Italy' },
+    { name: 'Sera Thomsen', what: 'UX/UI · Webflow', info: 'Website, designed and built in Webflow.', place: 'Italy', img: '/images/shipped/sera.webp' },
+    { name: 'Francesca Ferraiolo', what: 'UX/UI · Webflow', info: 'Website for a makeup artist.', place: 'Italy', img: '/images/shipped/ferraiolo.webp' },
     { name: 'Fixing Fashion', url: 'https://fixing.fashion/', what: 'UX/UI · Webflow', info: 'One Army project that helps people repair, care for and upgrade their clothes.', place: 'Portugal', img: '/images/shipped/fixing.webp' },
     { name: 'Life as a Krishna monk', url: yt + 'UaI1vAgV6bU', what: 'Filmmaking', info: 'Short film about life inside a Krishna temple.', place: 'Portugal', img: '/images/shipped/krishna.webp' },
   ]],
   ['2020', [
     { name: 'One Army', url: 'https://www.onearmy.earth/', what: 'Strategy · Branding · UX/UI · Webflow', info: 'The organisation behind Precious Plastic, Fixing Fashion and Project Kamp.', place: 'Portugal', img: '/images/shipped/onearmy.webp' },
-    { name: 'Amazon Shave Club charity', url: 'https://www.instagram.com/amazonshaveclub/', what: 'Branding · UX/UI · Webflow', info: 'Charity campaign for the Amazon rainforest.', place: 'Italy' },
-    { name: 'Precious Plastic V4', url: 'https://preciousplastic.com/', what: 'Vision · Strategy · PM · UX/UI · Webflow', info: 'New machines, products and a year of research, all open source.', place: 'Cambodia', img: '/images/shipped/v4.webp' },
+    { name: 'Amazon Shave Club charity', url: 'https://www.instagram.com/amazonshaveclub/', what: 'Branding · UX/UI · Webflow', info: 'Charity campaign for the Amazon rainforest.', place: 'Italy', img: '/images/shipped/amazon-shave.webp' },
+    { name: 'Precious Plastic V4', url: 'https://preciousplastic.com/', what: 'Vision · Strategy · PM · UX/UI · Webflow', info: 'New machines, products and a year of research, all open source.', place: 'Cambodia', img: '/images/shipped/v4-machines.webp' },
   ]],
   ['2019', [
     { name: 'Dutch Design Week 2019', url: oa + 'v4-offline-exhibition-online-7th-january', what: 'Curation · Design', info: 'Our biggest exhibition: the V4 machines, the products and the research.', place: 'Netherlands', img: '/images/shipped/ddw-2019.webp' },
@@ -74,8 +74,8 @@ export const shipped: [string, Shipped[]][] = [
   ['2016', [
     { name: 'SPACE10', url: 'https://space10.com/', what: 'Research', info: 'IKEA’s research and design lab.', place: 'Denmark', img: '/images/shipped/space10.webp' },
     { name: 'Made @ EU, Precious Plastic', url: 'https://madeat.eu/mattia-bernini', what: 'Research · Design', info: 'Residency to develop the Precious Plastic extrusion machine.', place: 'France', img: '/images/shipped/made.webp' },
-    { name: 'Made Again Challenge with SPACE10', what: 'Design · Concept', info: 'Design challenge, together with SPACE10.', place: 'Spain' },
-    { name: '1000 days without flying', what: 'Sustainability', info: 'Travelling around Europe without taking a plane.', place: 'Europe' },
+    { name: 'Made Again Challenge with SPACE10', url: 'https://space10.com/projects/made-again', what: 'Design · Concept', info: 'Design challenge, together with SPACE10.', place: 'Spain', img: '/images/shipped/made-again.webp' },
+    { name: '1000 days without flying', url: 'https://web.archive.org/web/20190718064541/https://www.thearthunters.com/one-year-without-flying/', what: 'Sustainability', info: 'Travelling around Europe without taking a plane.', place: 'Europe' },
     { name: 'Precious Plastic at OSCEdays', url: 'https://oscedays.org/', what: 'Exhibition', info: 'Exhibition at the Open Source Circular Economy Days.', place: 'Germany', img: '/images/shipped/osce.webp' },
     { name: 'Precious Plastic at Fab City', url: 'https://fab.city/', what: 'Exhibition', info: 'Exhibition at Fab City.', place: 'Netherlands', img: '/images/shipped/fabcity.webp' },
     { name: 'Precious Plastic at OuiShare', url: 'https://www.ouishare.net/', what: 'Exhibition', info: 'Exhibition at OuiShare, on the collaborative economy.', place: 'France', img: '/images/shipped/ouishare.webp' },
