@@ -20,7 +20,7 @@ const RECAP: Record<string, [string, string][]> = {
   'Precious Plastic': [['Client', 'Precious Plastic'], ['Location', 'Eindhoven, Netherlands'], ['Field', 'Circular economy / Open source'], ['Role', 'Design Director'], ['Services', 'Brand, website, community platform, fundraising'], ['Years', '2015 – 2024'], ['Link', 'preciousplastic.com']],
   'Pure Melt': [['Client', 'Pure Melt'], ['Location', 'Byron Bay, Australia'], ['Field', 'Food & Bev / Chocolate'], ['Role', 'Creative director'], ['Services', 'Strategy, rebrand, packaging, subscriptions, Shopify e-commerce'], ['Years', '2024 – 2025'], ['Link', 'puremeltchocolate.com']],
   'Genki Greens': [['Client', 'Genki Greens'], ['Location', 'Alkmaar, Netherlands'], ['Field', 'Food & Bev / Microgreens'], ['Role', 'Design partner'], ['Services', 'Go-to-market, subscription model, Webflow build'], ['Year', '2025']],
-  Maggese: [['Client', 'Ristorante Maggese, Chef Marino'], ['Location', 'San Miniato, Italy'], ['Field', 'Hospitality / Fine dining'], ['Role', 'Design partner'], ['Services', 'Positioning, brand split, digital strategy, two websites'], ['Year', '2026'], ['Link', 'ristorantemaggese.it']],
+  Maggese: [['Client', 'Ristorante Maggese, Chef Marino'], ['Location', 'San Miniato, Italy'], ['Field', 'Hospitality / Fine dining'], ['Role', 'Design partner'], ['Services', 'Positioning, brand split, digital strategy, two websites'], ['Year', '2026'], ['Link', 'chefmarino.it, ristorantemaggese.it']],
 };
 
 export function initTakeover() {
@@ -78,7 +78,7 @@ export function initTakeover() {
     const rest = document.createElement('aside'); rest.className = 'take-rest'; rest.setAttribute('aria-label', 'Project recap');
     const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 5H4.5a3 3 0 000 6h2M9.5 5h2a3 3 0 010 6h-2M5.5 8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const rows = (RECAP[title] || []).map(([k, v]) => k === 'Link'
-      ? `<dt>${k}</dt><dd><a class="take-link" href="https://${v}" target="_blank" rel="noopener"><span>${v}</span>${linkIcon}</a></dd>`
+      ? `<dt>${k}</dt><dd>${v.split(', ').map((u) => `<a class="take-link" href="https://${u}" target="_blank" rel="noopener"><span>${u}</span>${linkIcon}</a>`).join('<br>')}</dd>`
       : `<dt>${k}</dt><dd>${v}</dd>`).join('');
     // a card can carry its own results for the panel (data-results); otherwise reuse the metrics on the card
     const own = card.querySelector<HTMLElement>('.impact')?.dataset.results;
