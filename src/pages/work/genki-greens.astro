@@ -7,7 +7,6 @@ import { next, INTROS } from '../../data/cases';
 // Sources for every fact and number: project doc claude/genki-greens-data.md.
 // Health claims on the client's page are theirs: we never repeat them as facts here.
 const offer: [string, string][] = [['2 boxes', 'a week, three flavours in each'], ['6 portions', 'one a day, Monday to Saturday'], ['€2.50 a day', '€1.50 with the launch discount'], ['Every Monday', 'delivered to your door for free']];
-const steps: [string, string][] = [['The offer', 'The offer as a poster: Get your daily greens, subscribe for €1,50 a day'], ['The ad', 'The Instagram ad that brings the offer to people in Alkmaar'], ['The page', 'The landing page, with the same message at the top']];
 const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating easy for yourself, two Genki boxes for €9 a week'], ['ad-green', 'Ad: start your day with food that fuels'], ['ad-red', 'Ad: fresh from farm to fridge'], ['ad-kids', 'Ad: veggies your kids will actually eat, an easy win for busy parents']];
 ---
 <CaseLayout
@@ -20,27 +19,26 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   side={{ title: 'Genki Greens Launch', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'Landing page', 'Launch campaign'], wins: ['New subscription', 'New landing page', '↗ 8.6% conversion rate'] }}>
 
   <Chapter label="In short" kind="outline" title="From restaurants to people’s front doors, every Monday" chip="In short">
-    <p>I partnered with Genki Greens founder Annemarie de Graaff on both strategy and design. I helped her understand what she wanted and we defined the right strategy together. Then we moved into storytelling and user experience, through to launch, in an intensive 4-week sprint.</p>
+    <p>I partnered with Genki Greens’ founder Annemarie de Graaff on both strategy and design. I helped her understand what she wanted and we defined the right strategy together. Then we moved into storytelling and user experience, through to launch, in an intensive 4-week sprint.</p>
     <img class="cs-img full" src="/images/gg/team.jpg?v=2" alt="Three women from the Genki team holding trays of microgreens in front of their building" />
   </Chapter>
 
   <Chapter label="The problem" kind="outline" from={2025} title="“What problem are we solving?”" chip="The problem">
     <p>As is often the case, the founder wasn’t fully clear on the core problem she was trying to solve for her customers. A sustainable food? A healthier salad? A secret ingredient to raise healthier kids?</p>
-    <p>In our positioning sessions she found the reason she had started in the first place: to make her community healthier. That’s a mission, not a problem. But a mission always points to one, if you dig one level deeper.</p>
+    <p>In our positioning sessions she found the reason she had started in the first place: to make her community healthier. That’s a mission, not a problem. But the problem is simply a step deeper: people are not eating enough greens.</p>
     <div class="gg-dig full">
       <div class="cs-box"><span>Mission</span><b>Make the community healthier</b></div>
       <div class="cs-box"><span>Problem</span><b>People don’t eat enough greens</b></div>
     </div>
-    <video class="cs-img full" data-inview src="/images/gg/workshop.mp4?v=2" poster="/images/gg/workshop.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Animation: the question What problem are we solving, three first answers, the mission behind them, the problem one level deeper, and the headline it became: You are not eating enough greens!"></video>
+    <video class="cs-img full" data-inview src="/images/gg/workshop.mp4?v=3" poster="/images/gg/workshop.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Animation: the question What problem are we solving, three first answers, the mission behind them, the problem one step deeper, and the headline it became: You are not eating enough greens!"></video>
     <div class="cs-pair full gg-tall"><img src="/images/gg/box.jpg?v=2" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /><img src="/images/gg/spar.jpg?v=2" alt="A Genki team member delivering a crate of microgreens to a supermarket" loading="lazy" /></div>
   </Chapter>
 
-  <Chapter label="The process" from={2025} title="The founder asked for a new page. It was the last thing we made" chip="The process">
-    <p>We turned the usual process around. First the offer, on paper. Then an Instagram ad with a strong hook. Only then the landing page. It kept the story tight, from the first scroll to the checkout.</p>
-    <div class="gg-steps full">{steps.map(([t, a], i) => <figure><img src={`/images/gg/step-p${i + 1}.jpg?v=2`} alt={a} loading="lazy" /><figcaption><b>{i + 1}</b>{t}</figcaption></figure>)}</div>
-    <h3 class="cs-h3">The offer</h3>
-    <p>More than half of the project went into the offer. We wrote it as a poster and tried nine headlines before landing on “Get your daily greens”. The product stayed the same, but the story moved from the plant to the habit: one subscription, with no plans to compare.</p>
-    <div class="cs-box full">
+  <Chapter label="The offer" from={2025} title="Finding the simplest unit of daily greens" chip="The offer">
+    <p>A large part of the project went into defining the offer. Monthly, weekly or daily? We tested the main variables: box format, grams per portion, delivery cadence and how to frame the price. We landed on the most basic unit: the greens you need for one day.</p>
+    <p>We first wrote the offer as a poster, to see if it held up on a single page. Then we tried it across ads, funnels and the full customer journey, before locking the final go-to-market offer.</p>
+    <div class="cs-box full gg-offer">
+      <img src="/images/gg/offer-box.jpg" alt="A white Genki box full of red and green microgreens" loading="lazy" />
       <div class="cs-stats cs-stats--4">{offer.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div>
       <span class="cs-legend">The Genki subscription at launch, billed monthly. Change, pause or cancel at any time.</span>
     </div>
@@ -99,11 +97,10 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   .gg-dig .cs-box { margin: 0; }
   .gg-dig span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
   .gg-dig b { display: block; font-weight: 500; font-size: 20px; line-height: 26px; color: var(--text); }
-  .gg-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .gg-steps figure, .gg-ab figure { margin: 0; }
-  .gg-steps img { display: block; width: 100%; border-radius: 6px; }
-  .gg-steps figcaption { display: flex; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--text-2); }
-  .gg-steps figcaption b { font-weight: 500; color: var(--y); }
+  .gg-offer { overflow: hidden; }
+  @media (min-width: 761px) { .gg-offer .cs-stats--4 { grid-template-columns: 1fr 1fr 1.1fr 1.26fr; } }
+  .gg-offer > img { display: block; width: calc(100% + 48px); max-width: none; margin: -24px -24px 24px; aspect-ratio: 2000/1130; object-fit: cover; }
+  .gg-ab figure { margin: 0; }
   .gg-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .gg-ab figure { border: 1px solid #242424; border-radius: 6px; overflow: hidden; background: #121212; }
   .gg-ab img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
@@ -112,5 +109,5 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   .gg-ab span { display: block; font-size: 14px; color: var(--text-3); }
   .gg-ab b { display: block; margin-top: 6px; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -.03em; white-space: nowrap; color: var(--text-3); }
   .gg-ab b.cs-hl { color: var(--y); }
-  @media (max-width: 760px) { .gg-ads { gap: 8px; } .gg-dig { grid-template-columns: 1fr; gap: 8px; } .gg-steps { gap: 8px; } .gg-ab { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .gg-ads { gap: 8px; } .gg-dig { grid-template-columns: 1fr; gap: 8px; } .gg-ab { grid-template-columns: 1fr; } }
 </style>
