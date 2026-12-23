@@ -18,13 +18,14 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 
   <Chapter label="In short" kind="outline" title="Michelin-level chef, with a pizzeria brand" chip="In short">
     <p>Chef Marino came to me trying to fill his slow nights. We ended up rethinking his digital strategy from the ground up. We brought deep clarity to his business by splitting his chef work from the restaurant, both rooted in clean, emotional design.</p>
-    <video class="cs-img full" src="/images/mg/split.mp4" poster="/images/mg/split.jpg" data-inview muted loop playsinline preload="none" aria-label="Left, the Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen. Right, the Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes"></video>
+    <div class="mg-two full"><video src="/images/mg/short-marino.mp4" poster="/images/mg/short-marino.jpg" data-inview muted loop playsinline preload="none" aria-label="The Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen"></video><video src="/images/mg/short-maggese.mp4" poster="/images/mg/short-maggese.jpg" data-inview muted loop playsinline preload="none" aria-label="The Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes float over it"></video></div>
   </Chapter>
 
-  <Chapter label="The problem" kind="outline" from={2026} title="Everything came in through the restaurant" chip="The problem">
+  <Chapter label="The problem" kind="outline" from={2026} title="A career built in the kitchen, digital as the last thought" chip="The problem">
+    <p>Being a chef and a restaurateur is a tough business. It’s very time-consuming, with thousands of tasks at once. Digital naturally fell through the cracks, and 30 years down the line his digital presence was scattered and messy.</p>
+    <img class="cs-img full" src="/images/mg/kitchen.jpg" alt="Fabrizio plating a dish in a busy kitchen, pans and bowls all around him" loading="lazy" />
     <p>Consultancy came in through the restaurant. So did teaching gigs. And guests tried to book a table through the chef. Maggese and Marino were blended into one brand, when they really had to be two.</p>
-    <p>The website didn’t help either. It no longer reflected the quality of the kitchen, and it wasn’t turning enough visitors into guests.</p>
-    <img class="cs-img full" src="/images/mg/chef.jpg?v=2" alt="Fabrizio Marino plating a dish, on the chef page of the Maggese website" loading="lazy" />
+    <p>The website didn’t help either. It didn’t reflect the quality of the kitchen, and it wasn’t turning enough visitors into guests.</p>
   </Chapter>
 
   <Chapter label="Strategy" from={2026} title="Split the chef from the restaurant" chip="Strategy">
@@ -90,6 +91,8 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 <style is:global>
   .mg-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .mg-say--s { font-size: 17px; line-height: 23px; }
+  .mg-two { display: grid; gap: 16px; }
+  .mg-two video { display: block; width: 100%; aspect-ratio: 16/10; border-radius: 6px; }
   .mg-shot { display: block; width: 100%; }
   @media (max-width: 760px) { .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
