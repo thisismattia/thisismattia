@@ -18,7 +18,7 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 
   <Chapter label="In short" kind="outline" title="Michelin-level chef, with a pizzeria brand" chip="In short">
     <p>Chef Marino came to me trying to fill his slow nights. We ended up rethinking his digital strategy from the ground up. We brought deep clarity to his business by splitting his chef work from the restaurant, both rooted in clean, emotional design.</p>
-    <div class="mg-two full"><video src="/images/mg/short-marino.mp4" poster="/images/mg/short-marino.jpg" data-inview muted loop playsinline preload="none" aria-label="The Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen"></video><video src="/images/mg/short-maggese.mp4" poster="/images/mg/short-maggese.jpg" data-inview muted loop playsinline preload="none" aria-label="The Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes float over it"></video></div>
+    <div class="mg-two full"><video src="/images/mg/short-marino.mp4" poster="/images/mg/short-marino.jpg" data-inview muted loop playsinline preload="none" aria-label="The Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen"></video><video src="/images/mg/short-maggese.mp4?v=3" poster="/images/mg/short-maggese.jpg?v=3" data-inview muted loop playsinline preload="none" aria-label="The Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes float over it"></video></div>
   </Chapter>
 
   <Chapter label="The problem" kind="outline" from={2026} title="A career built in the kitchen, digital as the last thought" chip="The problem">
@@ -30,6 +30,7 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 
   <Chapter label="Strategy" from={2026} title="One foundational choice, split the chef from the restaurant" chip="Strategy">
     <p>Restaurants change. Pandemics hit. Investors buy. Your name as a chef is the only thing that comes with you every time. So we gave Fabrizio’s name a home of its own, next to the restaurant instead of inside it.</p>
+    <div class="mg-ws full"><video src="/images/mg/workshop.mp4" poster="/images/mg/workshop.jpg" data-inview muted loop playsinline preload="none" aria-label="Fabrizio and Mattia on a video call during the first workshop, moving sticky notes around a board called Major events and milestones in your life"></video></div>
     <img class="cs-img full" src="/images/mg/strategy-map.jpg" alt="Mind map from the strategy sessions: Fabrizio in the middle, with branches for Maggese, consultancy, events, education, trips and products" loading="lazy" />
     <div class="cs-bento full">
       <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant. Come and eat.</p></div>
@@ -44,7 +45,7 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
     <p>Maggese is no ordinary restaurant, so I broke the rule. One screen, no scroll. Small glimpses of the food instead of one big photo, with the same avant-garde character as the kitchen.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>ristorantemaggese.it</span></div>
-      <video class="mg-shot" src="/images/mg/home.mp4" poster="/images/mg/home.jpg?v=2" data-inview muted loop playsinline preload="none" aria-label="The Maggese homepage: the line Cucina. Agricola. Spontanea. appears word by word, then photos of dishes float over it"></video>
+      <video class="mg-shot" src="/images/mg/home.mp4?v=3" poster="/images/mg/home.jpg?v=3" data-inview muted loop playsinline preload="none" aria-label="The Maggese homepage: the line Cucina. Agricola. Spontanea. appears word by word, then photos of dishes float over it"></video>
     </div>
     <h3 class="cs-h3">The restaurant’s first room</h3>
     <p>I think of the website as the first room of the restaurant. The evening starts there, before you walk through the door. So the inner pages turn the lights down: dark, quiet, and close to what you’ll find when you arrive.</p>
@@ -94,6 +95,8 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   .mg-say--s { font-size: 17px; line-height: 23px; }
   .mg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .mg-two video { display: block; width: 100%; aspect-ratio: 16/10; border-radius: 6px; }
+  .mg-ws { display: flex; justify-content: center; padding: 32px; border-radius: 6px; background: #181818; }
+  .mg-ws video { display: block; width: min(400px, 100%); aspect-ratio: 532/774; border-radius: 10px; }
   .mg-shot { display: block; width: 100%; }
-  @media (max-width: 760px) { .mg-two { grid-template-columns: 1fr; gap: 8px; } .mg-say { font-size: 19px; line-height: 25px; } }
+  @media (max-width: 760px) { .mg-ws { padding: 20px; } .mg-two { grid-template-columns: 1fr; gap: 8px; } .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
