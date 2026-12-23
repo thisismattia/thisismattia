@@ -28,8 +28,9 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
     <p>The website didn’t help either. It didn’t reflect the quality of the kitchen, and it wasn’t turning enough visitors into guests.</p>
   </Chapter>
 
-  <Chapter label="Strategy" from={2026} title="Split the chef from the restaurant" chip="Strategy">
-    <p>Restaurants change. Pandemics hit. Investors buy. Your name is the only thing that comes with you every time. So we gave Fabrizio’s name a home of its own, next to the restaurant instead of inside it.</p>
+  <Chapter label="Strategy" from={2026} title="One foundational choice, split the chef from the restaurant" chip="Strategy">
+    <p>Restaurants change. Pandemics hit. Investors buy. Your name as a chef is the only thing that comes with you every time. So we gave Fabrizio’s name a home of its own, next to the restaurant instead of inside it.</p>
+    <img class="cs-img full" src="/images/mg/strategy-map.jpg" alt="Mind map from the strategy sessions: Fabrizio in the middle, with branches for Maggese, consultancy, events, education, trips and products" loading="lazy" />
     <div class="cs-bento full">
       <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant. Come and eat.</p></div>
       <div class="cs-tile"><span>Chef Marino</span><p class="mg-say">Consultancy, events and teaching. Work with the chef.</p></div>
@@ -91,8 +92,8 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 <style is:global>
   .mg-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .mg-say--s { font-size: 17px; line-height: 23px; }
-  .mg-two { display: grid; gap: 16px; }
+  .mg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .mg-two video { display: block; width: 100%; aspect-ratio: 16/10; border-radius: 6px; }
   .mg-shot { display: block; width: 100%; }
-  @media (max-width: 760px) { .mg-say { font-size: 19px; line-height: 25px; } }
+  @media (max-width: 760px) { .mg-two { grid-template-columns: 1fr; gap: 8px; } .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
