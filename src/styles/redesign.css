@@ -555,12 +555,12 @@ a.ship:hover { color: var(--text); }
 .card-media + .card-body, .card-body { border-top: 0; margin-top: -1px; }
 
 /* Tooltip thumbnail on the right */
-.ship-tip { display: flex; gap: 12px; align-items: center; }
+.ship-tip { display: flex; gap: 14px; align-items: stretch; }
 .ship-tip { max-width: 420px; }
 .ship-tip img, .ship-tip__ph { flex: none; width: 160px; height: 120px; object-fit: cover; border-radius: 3px; }
 .ship-tip__ph { display: grid; place-items: center; background: #222; color: #6a6a6a; font-size: 20px; }
-.ship-tip i { display: block; margin-top: 4px; font-style: normal; color: #6a6a6a; }
-.ship-tip__t { min-width: 0; }
+.ship-tip i { display: block; margin-top: auto; padding-top: 6px; font-style: normal; color: #6a6a6a; }
+.ship-tip__t { min-width: 0; flex: 1; display: flex; flex-direction: column; padding: 2px 0; }
 
 .avatar-initials { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 3px; background: #262626; color: var(--text-3); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
 
