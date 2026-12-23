@@ -10,6 +10,12 @@ export const shipped: [string, Shipped[]][] = [
     { name: 'Galigai', what: 'Brand', info: 'Brand identity for a new leather label: outerwear, gilets and bags, in numbered editions.', place: 'Tuscany, Italy', img: '/images/shipped/galigai.webp' },
     { name: 'Tea Meditations', url: 'https://teameditation.jp/', what: 'Strategy · Web design', info: 'A guided tea meditation in the browser: 20 minutes, your favourite cup and three audio steps.', img: '/images/shipped/tea.webp' },
     { name: 'SoR', what: 'Strategy', info: 'Defined how a cultural movement can build a European community around its mission.', place: 'France', img: '/images/shipped/sor.webp' },
+    { name: 'ASI', url: 'https://www.arcticstabilization.org/', what: 'Web design · UI/UX', info: 'Website for the Arctic Stabilization Initiative, a climate research programme. Made for Paddle Creative.', place: 'USA · UK', img: '/images/shipped/asi.webp' },
+    { name: 'UEL', what: 'Web design · UI/UX', info: 'Website and product pages for a plumbing and heating distributor. Made for Paddle Creative.', place: 'Ireland · UK', img: '/images/shipped/uel.webp' },
+    { name: 'Elementi Festival', url: 'https://www.elementipizza.it/', what: 'Web design · UI/UX', info: 'Website for a pizza and music festival in Milan, designed and built for Digital Paths.', place: 'Italy', img: '/images/shipped/elementi.webp' },
+    { name: 'ThroughLine', url: 'https://www.throughlineapp.com/', what: 'App design · UX', info: 'App that helps people in therapy reflect between sessions and prepare for the next one.', place: 'USA', img: '/images/shipped/throughline.webp' },
+    { name: 'Reframe', what: 'Strategy · Design · Development', info: 'Website for a presentation studio, designed to work like a slide deck.', img: '/images/shipped/reframe.webp' },
+    { name: 'Publika', what: 'Founder', info: 'My own venture: a social sauna and ice bath club with a café, planned for Florence.', place: 'Italy', img: '/images/shipped/publika.webp' },
   ]],
   ['2025', [
     { name: 'Genki Greens', what: 'Go-to-market · Website', info: 'Subscription launch for a microgreens start-up, built in Webflow.', place: 'Netherlands', img: '/images/shipped/genki.webp' },
