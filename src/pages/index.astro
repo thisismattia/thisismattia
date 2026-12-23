@@ -1,4 +1,5 @@
 ---
+import { shipped } from '../data/shipped';
 import Redesign from '../layouts/Redesign.astro';
 import { site } from '../data/site';
 
@@ -45,29 +46,6 @@ const work = [
     alt: 'Ristorante Maggese website, dining room',
     impact: [['Conversion', '↗', '26%']],
   },];
-
-// Placeholder list: years and links still to confirm (see the old "Drops" page).
-const shipped: [string, [string, string?][]][] = [
-  ['2026', [['Ristorante Maggese', 'https://www.ristorantemaggese.it/'], ['Marino'], ['Galigai'], ['Table Grooves']]],
-  ['2025', [['Genki Greens', 'https://www.getyourdailygreens.com/en'], ['Pure Melt', 'https://puremeltchocolate.com/'], ['Zeoform'], ['Sweep']]],
-  ['2024', [['SoR'], ['CGS'], ['Motion']]],
-  ['2015–2024', [['Precious Plastic', 'https://www.preciousplastic.com'], ['Open Source Fund'], ['One Army']]],
-  ['[YEAR]', [['Dandy Diary'], ['Dandy Diner'], ['Anekdot'], ['SPACE10']]],
-];
-
-// Tooltip copy for Shipped rows: [disciplines, one-liner]. Rows without an entry show a placeholder.
-const shipImg: Record<string, string> = {
-  'Ristorante Maggese': '/images/maggese_design-2.jpg',
-  'Genki Greens': '/images/client_2.webp',
-  'Pure Melt': '/images/pm_design_2.webp',
-  'Precious Plastic': '/images/client_4.webp',
-};
-const shipInfo: Record<string, [string, string]> = {
-  'Ristorante Maggese': ['Strategy · Brand · Website', 'Vegetarian fine dining in San Miniato. A site that leads with the food and fills slow nights.'],
-  'Genki Greens': ['Go-to-market · Website', 'Subscription launch for a microgreens start-up, built in Webflow.'],
-  'Pure Melt': ['Brand · Packaging · Website', 'Full rebrand for a small chocolate maker: logo, packaging and site.'],
-  'Precious Plastic': ['Design direction', 'Nine years leading design for the open-source plastic recycling project.'],
-};
 
 const quotes = [
   { text: 'From the day we relaunched we all felt a wave of new customers walking in the restaurant.', who: 'Fabrizio Marino', role: 'Chef & Founder, Maggese' },
@@ -159,13 +137,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         {shipped.map(([year, items]) => (
           <>
             <div class="year">{year}</div>
-            {items.map(([name, url], i) => {
+            {items.map(({ name, url, what, info, img }, i) => {
               const last = i === items.length - 1 ? ' last' : '';
-              const info = shipInfo[name] || ['[Services]', '[One-line description]'];
-              const tip = `${info[0]}|${info[1]}`;
+              const tip = what ? { 'data-tip': `${what}|${info}`, 'data-tip-img': img } : {};
               return url
-                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" data-tip={tip} data-tip-img={shipImg[name]}><span>{name}</span><Fragment set:html={linkIcon} /></a>
-                : <div class={`ship${last}`} data-tip={tip} data-tip-img={shipImg[name]}><span>{name}</span><Fragment set:html={linkIcon} /></div>;
+                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" {...tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
+                : <div class={`ship${last}`} {...tip}><span>{name}</span></div>;
             })}
           </>
         ))}

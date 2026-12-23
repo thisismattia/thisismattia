@@ -1,4 +1,5 @@
 ---
+import { shipped } from '../data/shipped';
 import Redesign from '../layouts/Redesign.astro';
 import { site } from '../data/site';
 
@@ -38,15 +39,6 @@ const work = [
     alt: 'Pure Melt drinking chocolate range',
     impact: [['Conversion', '↗', '8%'], ['Bounce', '↓', '22%'], ['Engagement', '↗', '47%']],
   },
-];
-
-// Placeholder list: years and links still to confirm (see the old "Drops" page).
-const shipped: [string, [string, string?][]][] = [
-  ['2026', [['Ristorante Maggese', 'https://www.ristorantemaggese.it/'], ['Marino'], ['Galigai'], ['Table Grooves']]],
-  ['2025', [['Genki Greens', 'https://www.getyourdailygreens.com/en'], ['Pure Melt', 'https://puremeltchocolate.com/'], ['Zeoform'], ['Sweep']]],
-  ['2024', [['SoR'], ['CGS'], ['Motion']]],
-  ['2015–2024', [['Precious Plastic', 'https://www.preciousplastic.com'], ['Open Source Fund'], ['One Army']]],
-  ['[YEAR]', [['Dandy Diary'], ['Dandy Diner'], ['Anekdot'], ['SPACE10']]],
 ];
 
 const quotes = [
@@ -142,11 +134,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         {shipped.map(([year, items]) => (
           <>
             <div class="year">{year}</div>
-            {items.map(([name, url], i) => {
+            {items.map(({ name, url, what, info, img }, i) => {
               const last = i === items.length - 1 ? ' last' : '';
+              const tip = what ? { 'data-tip': `${what}|${info}`, 'data-tip-img': img } : {};
               return url
-                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener"><span>{name}</span><Fragment set:html={linkIcon} /></a>
-                : <div class={`ship${last}`}><span>{name}</span></div>;
+                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" {...tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
+                : <div class={`ship${last}`} {...tip}><span>{name}</span></div>;
             })}
           </>
         ))}
