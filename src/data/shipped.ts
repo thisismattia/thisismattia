@@ -24,9 +24,8 @@ export const shipped: [string, Shipped[]][] = [
     { name: 'Sweep', url: 'https://sweepapp.nl/', what: 'UX/UI', info: 'Platform that matches companies with candidates.', place: 'Netherlands', img: '/images/shipped/sweep.webp' },
   ]],
   ['2024', [
-    { name: 'CGS', what: 'Naming · Brand strategy', info: 'Naming and brand essence.', place: 'Italy' },
-    { name: 'Motion', info: 'Details to come.' },
     { name: 'Precious Plastic Open Source Fund', url: 'https://pposf.preciousplastic.com/', what: 'Strategy · Fundraising · Campaign · UX/UI · Webflow', info: 'Over €100,000 to fund new open-source solutions to plastic waste.', place: 'Worldwide', img: '/images/shipped/pposf.webp' },
+    { name: 'Italven', url: 'https://www.italvenpelli.it/', what: 'Web design · UI/UX · Webflow', info: 'Website for a maker of luxury exotic leathers for fashion, est. 1987. Made for Gea Factory.', place: 'Italy', img: '/images/shipped/italven.webp' },
   ]],
   ['2023', [
     { name: 'Precious Plastic YouTube channel', what: 'Filmmaking · Storytelling', info: 'Films about the people and workspaces of the Precious Plastic community.', place: 'Worldwide', img: '/images/shipped/youtube.webp' },
