@@ -6,9 +6,10 @@ const yt = 'https://www.youtube.com/watch?v=', oa = 'https://www.onearmy.earth/n
 export const shipped: [string, Shipped[]][] = [
   ['2026', [
     { name: 'Ristorante Maggese', url: 'https://www.ristorantemaggese.it/', what: 'Strategy · Brand · Website', info: 'Vegetarian fine dining. A site that leads with the food and fills slow nights.', place: 'San Miniato, Italy', img: '/images/shipped/maggese-home.webp' },
-    { name: 'Marino', what: 'Strategy · Brand · Website', info: 'Chef Fabrizio Marino’s own brand for consultancy, teaching and events.', place: 'San Miniato, Italy', img: '/images/shipped/marino.webp' },
-    { name: 'Galigai', what: 'Naming · Brand · Website', info: 'In progress.', place: 'Italy' },
-    { name: 'Table Grooves', what: 'Strategy · Design', info: 'Social dining experiences that mix food, drinks, music and scent. In progress.' },
+    { name: 'Marino', what: 'Strategy · Brand · Website', info: 'Chef Fabrizio Marino’s own brand for consultancy, teaching and events.', place: 'San Miniato, Italy', img: '/images/shipped/marino-loader.webp' },
+    { name: 'Galigai', what: 'Brand', info: 'Brand identity for a new leather label: outerwear, gilets and bags, in numbered editions.', place: 'Tuscany, Italy', img: '/images/shipped/galigai.webp' },
+    { name: 'Tea Meditations', url: 'https://teameditation.jp/', what: 'Strategy · Web design', info: 'A guided tea meditation in the browser: 20 minutes, your favourite cup and three audio steps.', img: '/images/shipped/tea.webp' },
+    { name: 'SoR', what: 'Strategy', info: 'Defined how a cultural movement can build a European community around its mission.', place: 'France', img: '/images/shipped/sor.webp' },
   ]],
   ['2025', [
     { name: 'Genki Greens', what: 'Go-to-market · Website', info: 'Subscription launch for a microgreens start-up, built in Webflow.', place: 'Netherlands', img: '/images/shipped/genki.webp' },
@@ -17,7 +18,6 @@ export const shipped: [string, Shipped[]][] = [
     { name: 'Sweep', what: 'UX/UI', info: 'Platform that matches companies with candidates.', place: 'Netherlands' },
   ]],
   ['2024', [
-    { name: 'SoR', what: 'Storytelling · Website', info: 'Narrative and home page.' },
     { name: 'CGS', what: 'Naming · Brand strategy', info: 'Naming and brand essence.', place: 'Italy' },
     { name: 'Motion', info: 'Details to come.' },
     { name: 'Precious Plastic Open Source Fund', url: 'https://pposf.preciousplastic.com/', what: 'Strategy · Fundraising · Campaign · UX/UI · Webflow', info: 'Over €100,000 to fund new open-source solutions to plastic waste.', place: 'Worldwide', img: '/images/shipped/pposf.webp' },
