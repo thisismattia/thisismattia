@@ -11,7 +11,7 @@ export const shipped: [string, Shipped[]][] = [
     { name: 'Table Grooves', what: 'Strategy · Design', info: 'Social dining experiences that mix food, drinks, music and scent. In progress.' },
   ]],
   ['2025', [
-    { name: 'Genki Greens', url: 'https://www.getyourdailygreens.com/en', what: 'Go-to-market · Website', info: 'Subscription launch for a microgreens start-up, built in Webflow.', place: 'Netherlands', img: '/images/shipped/genki.webp' },
+    { name: 'Genki Greens', what: 'Go-to-market · Website', info: 'Subscription launch for a microgreens start-up, built in Webflow.', place: 'Netherlands', img: '/images/shipped/genki.webp' },
     { name: 'Pure Melt', url: 'https://puremeltchocolate.com/', what: 'Brand · Packaging · Website', info: 'Full rebrand for a small chocolate maker: logo, packaging and site.', place: 'Byron Bay, Australia', img: '/images/shipped/puremelt.webp' },
     { name: 'Zeoform', info: 'A strong new material made only from plant fibre and water.', place: 'Byron Bay, Australia', img: '/images/shipped/zeoform.webp' },
     { name: 'Sweep', what: 'UX/UI', info: 'Platform that matches companies with candidates.', place: 'Netherlands' },

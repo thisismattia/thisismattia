@@ -9,7 +9,8 @@ I joined as the first designer and left as Director, helping turn an idea into a
   'pure-melt': `Taking a Byron Bay chocolate brand nationwide.
 As Creative Director, I guided the founders from idea to launch.
 The full rebrand included strategy, identity, packaging, subscriptions and a new Shopify store.`,
-  'genki-greens': `Genki grows microgreens in Alkmaar, in the Netherlands, and sold them to restaurants and shops. The next step was to bring them straight to people’s homes, every week.
+  'genki-greens': `I helped Genki Greens go from B2B to a DTC microgreens subscription.
+Genki grows microgreens in Alkmaar, in the Netherlands, and sold them to restaurants and shops. The next step was to bring them straight to people’s homes, every week.
 I helped shape the offer, the subscription and the landing page that launched it.`,
   'maggese': `Fabrizio Marino has cooked vegetarian food since 1997. In 2019 he went back home to San Miniato, in Tuscany, and opened Maggese.
 I helped him turn one blurred brand into two clear ones: the restaurant, and the chef.`,
