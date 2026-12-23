@@ -18,7 +18,16 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 
   <Chapter label="In short" kind="outline" title="Michelin-level chef, with a pizzeria brand" chip="In short">
     <p>Chef Marino came to me trying to fill his slow nights. We ended up rethinking his digital strategy from the ground up. We brought deep clarity to his business by splitting his chef work from the restaurant, both rooted in clean, emotional design.</p>
-    <div class="mg-two full"><video src="/images/mg/short-marino.mp4" poster="/images/mg/short-marino.jpg" data-inview muted loop playsinline preload="none" aria-label="The Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen"></video><video src="/images/mg/short-maggese.mp4?v=3" poster="/images/mg/short-maggese.jpg?v=3" data-inview muted loop playsinline preload="none" aria-label="The Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes float over it"></video></div>
+    <div class="mg-two full">
+      <div class="cs-browser">
+        <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
+        <video src="/images/mg/short-marino.mp4" poster="/images/mg/short-marino.jpg" data-inview muted loop playsinline preload="none" aria-label="The Chef Marino website: dishes stack up while it loads, then Fabrizio plating in his kitchen"></video>
+      </div>
+      <div class="cs-browser">
+        <div class="cs-browser__bar"><i></i><i></i><i></i><span>ristorantemaggese.it</span></div>
+        <video src="/images/mg/short-maggese.mp4?v=3" poster="/images/mg/short-maggese.jpg?v=3" data-inview muted loop playsinline preload="none" aria-label="The Maggese website: the line Cucina. Agricola. Spontanea., then photos of dishes float over it"></video>
+      </div>
+    </div>
   </Chapter>
 
   <Chapter label="The problem" kind="outline" from={2026} title="A career built in the kitchen, digital as the last thought" chip="The problem">
@@ -30,14 +39,33 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
 
   <Chapter label="Strategy" from={2026} title="One foundational choice, split the chef from the restaurant" chip="Strategy">
     <p>Restaurants change. Pandemics hit. Investors buy. Your name as a chef is the only thing that comes with you every time. So we gave Fabrizio’s name a home of its own, next to the restaurant instead of inside it.</p>
-    <div class="mg-ws full"><video src="/images/mg/workshop.mp4" poster="/images/mg/workshop.jpg" data-inview muted loop playsinline preload="none" aria-label="Fabrizio and Mattia on a video call during the first workshop, moving sticky notes around a board called Major events and milestones in your life"></video></div>
+    <video class="mg-ws full" src="/images/mg/session.mp4" poster="/images/mg/session.jpg" data-inview muted loop playsinline preload="none" aria-label="Mattia and Fabrizio on a video call during a strategy session, going through his extra gigs on a board of sticky notes"></video>
     <img class="cs-img full" src="/images/mg/strategy-map.jpg" alt="Mind map from the strategy sessions: Fabrizio in the middle, with branches for Maggese, consultancy, events, education, trips and products" loading="lazy" />
     <div class="cs-bento full">
-      <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant. Come and eat.</p></div>
       <div class="cs-tile"><span>Chef Marino</span><p class="mg-say">Consultancy, events and teaching. Work with the chef.</p></div>
+      <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant. Come and eat.</p></div>
       <div class="cs-tile cs-tile--w"><span>What they share</span><p class="mg-say mg-say--s">Cucina. Agricola. Spontanea. Vegetarian cooking that follows the land and the seasons.</p></div>
     </div>
-    <p>The two sites point to each other, so nobody gets lost. But a guest looking for a table and a hotel looking for a consultant now walk through different doors.</p>
+    <p>The two sites point to each other, so nobody gets lost. But a guest looking for a table and a hotel looking for a consultant go through different flows.</p>
+  </Chapter>
+
+  <Chapter label="Chef Marino" from={2026} title="A CV tells people where you’ve worked. A name tells them why they should want you" chip="Chef Marino">
+    <p>The restaurant is mostly fully booked, and Fabrizio still chose to invest in his own name. We led with the one everybody already calls him by: Chef Marino, as brand and as domain.</p>
+    <div class="cs-browser full">
+      <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
+      <video class="mg-shot" src="/images/mg/marino-home.mp4" poster="/images/mg/marino-home.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the new Chef Marino homepage: Fabrizio in his kitchen, a fan of dishes, the welcome, the four services tied together by a line of ink, and the footer"></video>
+    </div>
+    <p>Where Maggese is quiet and dark, this one is warm and personal. His signature is the logo. The first paragraph says what you can do here: book a table, ask for advice, organise an event, or invite him to teach.</p>
+    <h3 class="cs-h3">Four ways to work with a chef</h3>
+    <p>His services come front and centre, as four chapters tied together by one line of ink, to make it clear he’s more than a restaurateur. Maggese is one of the four. Now it’s part of his story, instead of the other way around.</p>
+    <p>Consultancy is the first one with a page of its own. It starts from the problem, how hard it is to keep a restaurant open, before it says how he can help.</p>
+    <div class="cs-browser full">
+      <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it/consulenza</span></div>
+      <video class="mg-shot" src="/images/mg/marino-consulenza.mp4" poster="/images/mg/marino-consulenza.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the consultancy page: two hand-drawn restaurants, one of them closed, then who he helps, how he works and the single services"></video>
+    </div>
+    <h3 class="cs-h3">The right question first</h3>
+    <p>The contact form is a chat with Fabrizio. He asks your name, then how he can help: consultancy, event or training. And if all you want is a table, it sends you straight to Maggese.</p>
+    <video class="cs-img full" src="/images/mg/marino-chat.mp4" poster="/images/mg/marino-chat.jpg" data-inview muted loop playsinline preload="none" aria-label="The contact form as a chat: Fabrizio asks for a name, then offers consultancy, event or training"></video>
   </Chapter>
 
   <Chapter label="Maggese" from={2026} title="I broke the most important rule of restaurant websites" chip="Maggese">
@@ -68,25 +96,6 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
     </div>
   </Chapter>
 
-  <Chapter label="Chef Marino" from={2026} title="A CV tells people where you’ve worked. A name tells them why they should want you" chip="Chef Marino">
-    <p>The restaurant is mostly fully booked, and Fabrizio still chose to invest in his own name. We led with the one everybody already calls him by: Chef Marino, as brand and as domain.</p>
-    <div class="cs-browser full">
-      <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
-      <video class="mg-shot" src="/images/mg/marino-home.mp4" poster="/images/mg/marino-home.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the new Chef Marino homepage: Fabrizio in his kitchen, a fan of dishes, the welcome, the four services tied together by a line of ink, and the footer"></video>
-    </div>
-    <p>Where Maggese is quiet and dark, this one is warm and personal. His signature is the logo. The first paragraph says what you can do here: book a table, ask for advice, organise an event, or invite him to teach.</p>
-    <h3 class="cs-h3">Four ways to work with a chef</h3>
-    <p>His services come front and centre, as four chapters tied together by one line of ink, to make it clear he’s more than a restaurateur. Maggese is one of the four. Now it’s part of his story, instead of the other way around.</p>
-    <p>Consultancy is the first one with a page of its own. It starts from the problem, how hard it is to keep a restaurant open, before it says how he can help.</p>
-    <div class="cs-browser full">
-      <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it/consulenza</span></div>
-      <video class="mg-shot" src="/images/mg/marino-consulenza.mp4" poster="/images/mg/marino-consulenza.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the consultancy page: two hand-drawn restaurants, one of them closed, then who he helps, how he works and the single services"></video>
-    </div>
-    <h3 class="cs-h3">The right question first</h3>
-    <p>The contact form is a chat with Fabrizio. He asks your name, then how he can help: consultancy, event or training. And if all you want is a table, it sends you straight to Maggese.</p>
-    <video class="cs-img full" src="/images/mg/marino-chat.mp4" poster="/images/mg/marino-chat.jpg" data-inview muted loop playsinline preload="none" aria-label="The contact form as a chat: Fabrizio asks for a name, then offers consultancy, event or training"></video>
-  </Chapter>
-
   <Fragment slot="close"><Quote text="From the day we relaunched we all felt a wave of new customers walking in the restaurant." name="Fabrizio Marino" role="Chef and founder of Maggese" img="/images/clients/fabrizio.jpg" /></Fragment>
 </CaseLayout>
 
@@ -94,9 +103,11 @@ const menu: [string, string][] = [['1,200', 'visitors in the first month'], ['81
   .mg-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
   .mg-say--s { font-size: 17px; line-height: 23px; }
   .mg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .mg-two video { display: block; width: 100%; aspect-ratio: 16/10; border-radius: 6px; }
-  .mg-ws { display: flex; justify-content: center; padding: 32px; border-radius: 6px; background: #181818; }
-  .mg-ws video { display: block; width: min(400px, 100%); aspect-ratio: 532/774; border-radius: 10px; }
+  .mg-two video { display: block; width: 100%; aspect-ratio: 16/10; }
+  .mg-two .cs-browser__bar { gap: 5px; padding: 7px 10px; }
+  .mg-two .cs-browser__bar i { width: 7px; height: 7px; }
+  .mg-two .cs-browser__bar span { font-size: 11px; line-height: 15px; padding: 0 8px; }
+  .mg-ws { display: block; width: 100%; aspect-ratio: 1600/906; border-radius: 8px; }
   .mg-shot { display: block; width: 100%; }
-  @media (max-width: 760px) { .mg-ws { padding: 20px; } .mg-two { grid-template-columns: 1fr; gap: 8px; } .mg-say { font-size: 19px; line-height: 25px; } }
+  @media (max-width: 760px) { .mg-two { grid-template-columns: 1fr; gap: 8px; } .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
