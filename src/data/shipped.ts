@@ -5,7 +5,7 @@ const yt = 'https://www.youtube.com/watch?v=', oa = 'https://www.onearmy.earth/n
 
 export const shipped: [string, Shipped[]][] = [
   ['2026', [
-    { name: 'Ristorante Maggese', url: 'https://www.ristorantemaggese.it/', what: 'Strategy · Brand · Website', info: 'Vegetarian fine dining. A site that leads with the food and fills slow nights.', place: 'San Miniato, Italy', img: '/images/shipped/maggese.webp' },
+    { name: 'Ristorante Maggese', url: 'https://www.ristorantemaggese.it/', what: 'Strategy · Brand · Website', info: 'Vegetarian fine dining. A site that leads with the food and fills slow nights.', place: 'San Miniato, Italy', img: '/images/shipped/maggese-home.webp' },
     { name: 'Marino', what: 'Strategy · Brand · Website', info: 'Chef Fabrizio Marino’s own brand for consultancy, teaching and events.', place: 'San Miniato, Italy', img: '/images/shipped/marino.webp' },
     { name: 'Galigai', what: 'Naming · Brand · Website', info: 'In progress.', place: 'Italy' },
     { name: 'Table Grooves', what: 'Strategy · Design', info: 'Social dining experiences that mix food, drinks, music and scent. In progress.' },
