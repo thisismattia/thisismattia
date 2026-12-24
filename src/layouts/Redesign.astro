@@ -3,6 +3,7 @@ import '@fontsource/geist-sans/400.css';
 import '@fontsource/geist-sans/500.css';
 import '@fontsource/geist-sans/600.css';
 import '../styles/redesign.css';
+import '../styles/light.css';
 import { site } from '../data/site';
 import schema from '../data/schema.json';
 
@@ -27,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="google-site-verification" content={site.googleSiteVerification} />
-    <meta name="theme-color" content="#0e0e0e" />
+    <meta name="theme-color" content="#fafafa" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/webclip.jpg" />
     <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />

@@ -1,0 +1,6 @@
+/* Light version: what the automatic flip in light-theme.mjs can't work out */
+html:root { --accent: #ec4a0b; color-scheme: light; }
+html .cs-press img { filter: brightness(0); }
+html .cs-marquee img, html .cs-card__t img.cs-card__logo { filter: invert(1); }
+/* Pills that sit on the case covers */
+html .take-pill, html .cs-back { background: rgba(250, 250, 250, .92); }
