@@ -1,7 +1,7 @@
 // Conversational contact: a multistep form that reads like a chat with Mattia.
 // One question at a time: Mattia "types", the line streams in, then the field arrives.
-// Adapted from the Chef Marino form (form-v5). Sends to data-endpoint (Formspree-style);
-// with no endpoint, or ?demo=1, it runs in demo mode and sends nothing.
+// Adapted from the Chef Marino form (form-v5). Sends to data-endpoint (workers/contact in this repo).
+// Only ?demo=1 runs it without sending. If sending fails, the visitor can email the same answers instead.
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
@@ -32,7 +32,7 @@ const ARROW = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-
 const opts = (list: string[]): Opt[] => list.map((v) => ({ v, label: v }));
 
 const STEPS: Record<string, Step> = {
-  name: { type: 'text', key: 'name', ac: 'given-name', ph: 'Your name',
+  name: { type: 'text', key: 'name', label: 'Name', ac: 'given-name', ph: 'Your name',
     lead: () => "Hey, I'm Mattia.", q: () => 'Who am I talking to?' },
   role: { type: 'choice', key: 'role', label: 'You are',
     lead: (a) => `Nice to meet you, ${esc(first(a.name))}.`, q: () => 'Which one sounds most like you?',
@@ -69,12 +69,21 @@ const FLOW = ['name', 'role', 'company', 'why', 'help', 'stage', 'when', 'email'
 export function initChat(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = root) => c.querySelector(s) as T | null;
   const endpoint = root.dataset.endpoint || '';
-  const LIVE = !!endpoint && !/[?&]demo=1/.test(location.search);
+  const DEMO = /[?&]demo=1/.test(location.search);
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const log = $('.chat-log')!, now = $('.chat-now')!, back = $<HTMLButtonElement>('[data-chat-back]')!;
   let st = { a: {} as Answers, hist: [] as string[], cur: 'name', sending: false };
   let tl: gsap.core.Timeline | null = null, split: SplitText | null = null, busy = false, started = false;
   let ans: HTMLElement;
+  let editing = false, began = 0; // editing: one answer is being changed from the summary
+
+  // A reload in the same tab keeps the conversation. Nothing is stored once it is sent.
+  const KEY = 'chat-draft';
+  const save = () => { try { st.cur === 'thanks' ? sessionStorage.removeItem(KEY) : sessionStorage.setItem(KEY, JSON.stringify({ a: st.a, hist: st.hist, cur: st.cur })); } catch {} };
+  try {
+    const d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (d && FLOW.includes(d.cur) && Array.isArray(d.hist) && d.hist.every((h: string) => FLOW.includes(h))) st = { a: d.a || {}, hist: d.hist, cur: d.cur, sending: false };
+  } catch {}
 
   const shown = (id: string) => {
     const s = STEPS[id], v = s.key ? st.a[s.key] : '';
@@ -107,10 +116,10 @@ export function initChat(root: HTMLElement) {
     if (s.type === 'text' || s.type === 'area') {
       const area = s.type === 'area';
       const tag = area
-        ? `<textarea class="chat-input" rows="1" name="${s.key}" placeholder="${esc(s.ph)}">${esc(v)}</textarea>`
-        : `<input class="chat-input" name="${s.key}" type="${s.input || 'text'}" autocomplete="${s.ac || 'off'}" placeholder="${esc(s.ph)}" value="${esc(v)}">`;
-      return `<div class="chat-field">${tag}<button type="button" class="chat-send" data-chat-send aria-label="Send answer"${v || s.optional ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6v5a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"/></svg></button></div>` +
-        `<div class="chat-hint"><span><kbd>Enter</kbd> to send${area ? ' · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line' : ''}</span>${s.optional ? '<button type="button" data-chat-skip>Skip</button>' : ''}<span class="chat-err" role="alert"></span></div>`;
+        ? `<textarea class="chat-input" rows="1" name="${s.key}" maxlength="4000" placeholder="${esc(s.ph)}">${esc(v)}</textarea>`
+        : `<input class="chat-input" name="${s.key}" type="${s.input || 'text'}" maxlength="200" autocomplete="${s.ac || 'off'}" placeholder="${esc(s.ph)}" value="${esc(v)}">`;
+      return `<div class="chat-field">${tag}<button type="button" class="chat-send" data-chat-send aria-label="${editing ? 'Save' : 'Send'} answer"${v || s.optional ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6v5a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"/></svg></button></div>` +
+        `<div class="chat-hint"><span class="chat-keys"><kbd>Enter</kbd> to send${area ? ' · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line' : ''}</span>${s.optional ? '<button type="button" data-chat-skip>Skip</button>' : ''}<span class="chat-err" role="alert"></span></div>`;
     }
     if (s.type === 'choice') {
       const picked = s.multi ? v.split(', ').filter(Boolean) : [v];
@@ -119,12 +128,12 @@ export function initChat(root: HTMLElement) {
         (s.multi ? `<div class="chat-multi"><span class="chat-hint__t">Pick all that apply</span><button type="button" class="cta" data-chat-next${picked[0] ? '' : ' disabled'}>Continue ${ARROW}</button></div>` : '');
     }
     if (s.type === 'review') {
-      const rows = st.hist.filter((h) => h !== 'name').map((h) => `<dt>${STEPS[h].label || h}</dt><dd>${esc(shown(h))}</dd>`).join('');
-      return `<div class="chat-review"><div class="chat-review__head"><b>${esc(a.name)}</b><small>New enquiry</small></div><dl>${rows}</dl></div>` +
+      const rows = st.hist.map((h) => `<div class="chat-row"><dt>${STEPS[h].label || h}</dt><dd>${esc(shown(h))}</dd><button type="button" data-chat-edit="${h}" aria-label="Change ${esc((STEPS[h].label || h).toLowerCase())}">Change</button></div>`).join('');
+      return `<div class="chat-review"><dl>${rows}</dl></div>` +
         `<div class="chat-actions"><button type="button" class="cta" data-chat-submit>Send to Mattia ${ARROW}</button><button type="button" class="chat-btn" data-chat-restart>Start over</button><span class="chat-err" role="alert"></span></div>`;
     }
     if (s.type === 'thanks') {
-      return `<div class="chat-thanks"><p>Got it. My reply will go to <b>${esc(a.email)}</b>.</p>` +
+      return `<div class="chat-thanks"><p>Got it. I'll reply to <b>${esc(a.email)}</b> within 1–2 days.</p>` +
         `<p>Rather talk now? <a href="https://cal.com/mattia-cs92ne/15min" target="_blank" rel="noopener">Book a 15-min call ↗</a></p><span class="chat-sign">Mattia</span></div>`;
     }
     return '';
@@ -132,11 +141,13 @@ export function initChat(root: HTMLElement) {
 
   function paint() {
     counter();
-    back.hidden = !st.hist.length || st.cur === 'thanks';
+    back.hidden = (!st.hist.length && !editing) || st.cur === 'thanks';
     const line = said(st.cur);
     if (split) { split.revert(); split = null; }
     now.innerHTML = `<div class="chat-typing" aria-hidden="true"><i></i><i></i><i></i><span>Mattia is typing</span></div><h3 class="chat-q" id="chat-q">${line}</h3><div class="chat-answer">${answerUI(st.cur)}</div>`;
     ans = $('.chat-answer', now)!;
+    root.classList.toggle('is-review', st.cur === 'review');
+    log.scrollTop = log.scrollHeight; // the answer area just changed height
     return line;
   }
 
@@ -172,11 +183,17 @@ export function initChat(root: HTMLElement) {
   const hurry = () => { if (tl && busy) { tl.progress(1); return true; } return false; };
 
   function go(next: string) {
-    st.hist.push(st.cur); st.cur = next;
+    st.hist.push(st.cur); st.cur = next; save();
     if (REDUCED) return render(1);
     gsap.to(now, { autoAlpha: 0, y: -10, duration: 0.2, ease: 'power1.in', onComplete: () => { gsap.set(now, { clearProps: 'all' }); render(1); } });
   }
-  const advance = () => go(FLOW[FLOW.indexOf(st.cur) + 1] || 'review');
+  const swap = () => { save(); if (REDUCED) return render(-1); gsap.to(now, { autoAlpha: 0, duration: 0.15, onComplete: () => { gsap.set(now, { clearProps: 'all' }); render(-1); } }); };
+  // From the summary: change one answer, then straight back to the summary.
+  function edit(id: string) { if (busy || st.sending) return; busy = true; editing = true; st.hist = FLOW.slice(0, FLOW.indexOf(id)); st.cur = id; swap(); }
+  const advance = () => {
+    if (!editing) return go(FLOW[FLOW.indexOf(st.cur) + 1] || 'review');
+    editing = false; st.hist = FLOW.slice(0, -1); st.cur = 'review'; swap();
+  };
   function answer(v: string) {
     if (busy) return;
     st.a[STEPS[st.cur].key!] = v; busy = true; advance();
@@ -207,20 +224,30 @@ export function initChat(root: HTMLElement) {
     if (v) answer(v);
   }
   function goBack() {
+    if (st.sending) return;
+    if (editing) { tl?.kill(); return advance(); }
     if (!st.hist.length) return;
-    tl?.kill(); busy = false; st.cur = st.hist.pop()!; render(-1);
+    tl?.kill(); busy = false; st.cur = st.hist.pop()!; save(); render(-1);
   }
   function send(btn: HTMLButtonElement) {
     if (st.sending) return;
     st.sending = true; btn.disabled = true; btn.innerHTML = 'Sending…';
     const done = () => { st.sending = false; busy = false; (window as any).gtag?.('event', 'contact_submit', { help: st.a.help, role: st.a.role }); go('thanks'); };
-    if (!LIVE) { console.info('[chat] demo mode, nothing sent', st.a); setTimeout(done, 800); return; }
+    if (DEMO) { console.info('[chat] demo mode, nothing sent', st.a); setTimeout(done, 800); return; }
     const fd = new FormData();
     Object.entries(st.a).forEach(([k, v]) => fd.append(k, v || ''));
-    fd.append('_subject', `New enquiry: ${st.a.help || 'website'} · ${st.a.name}`);
-    fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    fd.append('website', root.querySelector<HTMLInputElement>('[data-chat-trap]')?.value || '');
+    fd.append('_ms', String(began ? Date.now() - began : 60000));
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    // No endpoint yet: fail on purpose, so nobody thinks a message was sent
+    (endpoint ? fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctl.signal }) : Promise.reject())
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); done(); })
-      .catch(() => { st.sending = false; btn.disabled = false; btn.innerHTML = `Try again ${ARROW}`; $('.chat-err', ans)!.textContent = "That didn't go through. Try again, or email hi@thisismattia.com."; });
+      .catch(() => {
+        st.sending = false; btn.disabled = false; btn.innerHTML = `Try again ${ARROW}`;
+        const body = FLOW.slice(0, -1).filter((id) => st.a[STEPS[id].key!]).map((id) => `${STEPS[id].label}: ${st.a[STEPS[id].key!]}`).join('\n');
+        $('.chat-err', ans)!.innerHTML = `That didn't go through. Try again, or <a href="mailto:hi@thisismattia.com?subject=${encodeURIComponent(`New enquiry: ${st.a.name}`)}&body=${encodeURIComponent(body)}">email me your answers</a>.`;
+      })
+      .finally(() => clearTimeout(timer));
   }
 
   root.addEventListener('click', (e) => {
@@ -230,7 +257,8 @@ export function initChat(root: HTMLElement) {
     if (t.hasAttribute('data-chat-send')) return submitText();
     if (t.hasAttribute('data-chat-skip')) { if (busy) return; st.a[STEPS[st.cur].key!] = ''; busy = true; return advance(); }
     if (t.hasAttribute('data-chat-submit')) return send(t as HTMLButtonElement);
-    if (t.hasAttribute('data-chat-restart')) { st = { a: {}, hist: [], cur: 'name', sending: false }; busy = false; return render(1); }
+    if (t.hasAttribute('data-chat-edit')) return edit(t.dataset.chatEdit!);
+    if (t.hasAttribute('data-chat-restart')) { if (st.sending) return; st = { a: {}, hist: [], cur: 'name', sending: false }; busy = false; editing = false; save(); return render(1); }
     if (t.hasAttribute('data-chat-next')) return submitMulti();
     if (t.classList.contains('chat-opt')) { hurry(); return pick(t as HTMLButtonElement); }
   });
@@ -269,7 +297,7 @@ export function initChat(root: HTMLElement) {
       .to({}, { duration: 0.7 });
   };
   // Start the conversation once the panel is in.
-  const start = () => { if (started) return; started = true; render(1); };
+  const start = () => { if (started) return; started = true; if (!st.hist.length) began ||= Date.now(); render(1); };
   if ('IntersectionObserver' in window) {
     if (!REDUCED) gsap.set(root, { autoAlpha: 0 });
     // Replays: once the form has fully left the screen it hides again, so coming back runs the opening once more.

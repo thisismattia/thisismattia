@@ -646,3 +646,30 @@ a.ship:hover { color: var(--text); }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .wall-run { animation: none; } }
 .chat-count { white-space: nowrap; }
+
+/* Contact chat: summary rows can be changed one by one, hidden field for bots, no keyboard hints on touch */
+.chat-review { padding: 6px 16px; }
+.chat-review dl { display: block; font-size: 14px; line-height: 20px; }
+.chat-row { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: baseline; padding: 7px 0; }
+.chat-row + .chat-row { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.chat-row dd { max-height: 60px; overflow-y: auto; scrollbar-width: none; white-space: pre-line; }
+.chat-row button { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--faint); transition: color 0.15s; }
+.chat-row button:hover, .chat-row button:focus-visible { color: var(--accent); outline: 0; }
+.chat-err a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.chat-actions .chat-err { flex-basis: 100%; font-size: 13px; line-height: 19px; }
+.chat-actions .chat-err:empty { display: none; }
+.chat-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (hover: none) { .chat-keys { display: none; } }
+.chat-back { white-space: nowrap; }
+.chat-sign { font-family: 'Bernini Ink', Georgia, serif; }
+@media (max-width: 760px) {
+  /* the summary has the panel to itself, so Send is always on screen */
+  .chat.is-review .chat-log { display: none; }
+  .chat.is-review .chat-now { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-top: 20px; }
+  .chat.is-review .chat-q { margin-bottom: 14px; }
+  .chat-review { padding: 4px 14px; }
+  .chat-review dl { font-size: 13px; line-height: 18px; }
+  .chat-row { grid-template-columns: 70px 1fr auto; gap: 10px; padding: 6px 0; }
+  .chat-row dd { max-height: 36px; }
+  .chat.is-review .chat-actions { position: sticky; bottom: 0; margin-top: 0; padding: 12px 0 2px; background: var(--bg); }
+}

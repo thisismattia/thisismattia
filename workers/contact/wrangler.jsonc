@@ -1,0 +1,8 @@
+// Contact form mailer. Lives next to the site, deployed separately from it (Cloudflare Pages ignores this folder).
+// No secrets: the binding can only send to the one verified address below.
+{
+  "name": "contact-form",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "send_email": [{ "name": "EMAIL", "destination_address": "thisismattia@gmail.com" }]
+}
