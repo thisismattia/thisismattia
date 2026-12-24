@@ -1,5 +1,6 @@
 ---
-// Main CTA. The dashed stroke is an SVG so a brighter stretch (~16% of it) can travel clockwise at a constant speed.
+// Main CTA. The dashed stroke is an SVG so a brighter stretch (~16% of it) can travel clockwise.
+// On hover the words part and Mattia's photo pops up between them.
 interface Props { href: string }
 const { href } = Astro.props;
 ---
@@ -10,5 +11,5 @@ const { href } = Astro.props;
     </mask>
     <rect class="base" /><rect class="lit" mask="url(#cta-run)" />
   </svg>
-  <span>Let's</span><span class="cta-gap"></span><span>talk</span>
+  <span>Let's</span><span class="cta-gap" aria-hidden="true"><span class="cta-pic"><span class="blob"><img src="/images/profile.webp" alt="" width="36" height="36" /></span></span></span><span>talk</span>
 </a>

@@ -390,9 +390,12 @@ a.ship:hover { color: var(--text); }
   100% { stroke-dashoffset: -300px; }
 }
 @media (prefers-reduced-motion: reduce) { .cta-line .lit { display: none; } }
-.cta-gap { width: 8px; transition: width .5s cubic-bezier(.3, 1.8, .5, 1); transition: width .75s linear(0, .55 9%, 1.18 22%, .93 36%, 1.04 50%, .99 66%, 1); }
-.cta--main:hover .cta-gap, .cta--main:focus-visible .cta-gap { width: 40px; }
-@media (prefers-reduced-motion: reduce) { .cta-gap { transition: none; } }
+.cta-gap { position: relative; width: 8px; height: 36px; transition: width .3s cubic-bezier(.3, 0, .2, 1); }
+.cta-pic { position: absolute; left: 50%; top: 0; width: 36px; height: 36px; margin-left: -18px; line-height: 0; transform: scale(0) rotate(-40deg); transition: transform .2s cubic-bezier(.5, 0, .8, .4); }
+.cta-pic .blob { --s: 36px; }
+.cta--main:hover .cta-gap, .cta--main:focus-visible .cta-gap { width: 60px; transition: width .7s linear(0, .5 9%, 1.12 22%, .96 36%, 1.02 50%, 1); }
+.cta--main:hover .cta-pic, .cta--main:focus-visible .cta-pic { transform: none; transition: transform .8s linear(0, .45 10%, 1.05 20%, 1.22 28%, 1.05 40%, .93 50%, .99 62%, 1.03 72%, 1) .06s; }
+@media (prefers-reduced-motion: reduce) { .cta-gap, .cta-pic, .cta--main:hover .cta-gap, .cta--main:hover .cta-pic { transition: none; } }
 
 /* Testimonials: brighten on hover */
 .quote blockquote, .who span { transition: color .35s ease; }
@@ -592,3 +595,4 @@ a.ship:hover { color: var(--text); }
 /* Bolder cut faded in over each letter; same widths, so nothing reflows. Falls back to the same face as the name itself. */
 @font-face { font-family: 'Exposure Local Bold'; src: local('Exposure-40-Regular'), local('Exposure-40 Regular'); font-weight: 400 600; }
 .ltr::after { content: attr(data-c); position: absolute; left: 0; top: 0; font-family: 'Exposure Local Bold', 'Exposure Local', var(--pixel); opacity: var(--bold, 0); }
+.side h1 a { display: inline-block; color: inherit; text-decoration: none; }

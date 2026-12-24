@@ -89,10 +89,10 @@ export function initCursor() {
 }
 
 // Name: the letters breathe apart around the cursor, by a couple of pixels, lift a little
-// and get bolder, all following it slowly.
+// and get bolder, all following it softly.
 export function initSpread(el: HTMLElement) {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const GAP = 2, LIFT = 1.5, WIDTH = 42, FOLLOW = 0.22, FADE = 0.45; // px each side, px up, spread of the wave, seconds to follow the mouse / to fade in and out
+  const GAP = 2, LIFT = 1.5, WIDTH = 42, FOLLOW = 0.09, FADE = 0.16; // px each side, px up, spread of the wave, seconds to follow the mouse / to fade in and out
   document.fonts.ready.then(() => {
     const txt = el.textContent || '', node = el.firstChild!;
     // where the browser puts each letter (with kerning), so splitting them doesn't shift anything
