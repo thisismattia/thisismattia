@@ -354,7 +354,7 @@ a.ship:hover { color: var(--text); }
     linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--arm) no-repeat;
 }
 .cta { color: var(--text-3); transition: color .2s; }
-.cta:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); background: #151515; }
+.cta:hover { color: var(--accent); border-color: rgba(255, 255, 255, 0.22); background: #151515; }
 .cta:focus-visible { outline: 0; --ret: -3px; --c: #9a9a9a; border-color: rgba(255, 255, 255, 0.4); }
 .cta:disabled { opacity: .35; pointer-events: none; }
 
@@ -569,3 +569,9 @@ a.ship:hover { color: var(--text); }
 .take-link:hover { color: var(--text); }
 .take-link:hover svg { color: var(--text-3); }
 .take-story { margin-top: 14px; font-size: 14px; } .take-story a { color: var(--text); }
+
+/* Trial: Exposure -20 (205TF) on titles, the name and the main CTA. Read from the visitor's own machine, never served:
+   the licence doesn't allow the file on the site. Without it, titles stay in Geist and the name/CTA in Geist Pixel. */
+@font-face { font-family: 'Exposure Local'; src: local('Exposure-20-Regular'), local('Exposure-20 Regular'); font-weight: 400 600; }
+.col-head h2, .col-pin, .card-title, .take-title, .chat-q, .cs-title, .cs-h, .cs-h3, .cs-bye { font-family: 'Exposure Local', 'Geist Sans', system-ui, sans-serif; }
+.side h1, .cta--main { font-family: 'Exposure Local', var(--pixel); }
