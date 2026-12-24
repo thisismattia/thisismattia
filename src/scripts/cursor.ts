@@ -88,10 +88,11 @@ export function initCursor() {
   addEventListener('pointerdown', (e) => { if (e.button === 0) burst(e.clientX, e.clientY); });
 }
 
-// Name: the letters breathe apart around the cursor, by a couple of pixels, following it slowly.
+// Name: the letters breathe apart around the cursor, by a couple of pixels, lift a little
+// and get bolder, all following it slowly.
 export function initSpread(el: HTMLElement) {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const GAP = 2, WIDTH = 42, FOLLOW = 0.22, FADE = 0.45; // px each side, spread of the wave, seconds to follow the mouse / to fade in and out
+  const GAP = 2, LIFT = 1.5, WIDTH = 42, FOLLOW = 0.22, FADE = 0.45; // px each side, px up, spread of the wave, seconds to follow the mouse / to fade in and out
   document.fonts.ready.then(() => {
     const txt = el.textContent || '', node = el.firstChild!;
     // where the browser puts each letter (with kerning), so splitting them doesn't shift anything
@@ -99,7 +100,7 @@ export function initSpread(el: HTMLElement) {
     const want = Array.from(txt, (_, i) => { range.setStart(node, i); range.setEnd(node, i + 1); return range.getBoundingClientRect().left - left; });
     el.setAttribute('aria-label', txt);
     el.textContent = '';
-    const ls = Array.from(txt, (c) => { const s = document.createElement('span'); s.textContent = c; s.className = 'ltr'; s.setAttribute('aria-hidden', 'true'); el.append(s); return { s, c: 0 }; });
+    const ls = Array.from(txt, (c) => { const s = document.createElement('span'); s.textContent = c; s.dataset.c = c; s.className = 'ltr'; s.setAttribute('aria-hidden', 'true'); el.append(s); return { s, c: 0 }; });
     ls.forEach((l, i) => { const off = want[i] - (l.s.getBoundingClientRect().left - left); if (Math.abs(off) > 0.01) l.s.style.marginLeft = `${off / em}em`; });
     let raf = 0, last = 0, mouse = 0, m = 0, on = 0, amt = 0;
     const frame = (now: number) => {
@@ -107,8 +108,12 @@ export function initSpread(el: HTMLElement) {
       m += (mouse - m) * (1 - Math.exp(-dt / FOLLOW)); amt += (on - amt) * (1 - Math.exp(-dt / FADE));
       const still = Math.abs(on - amt) < 0.002 && Math.abs(mouse - m) < 0.1;
       if (still) amt = on;
-      // smooth wave: nothing right under the mouse, most at WIDTH either side, then fading out
-      for (const l of ls) { const d = (l.c - m) / WIDTH; l.s.style.transform = amt ? `translateX(${(amt * GAP * d * Math.exp((1 - d * d) / 2)).toFixed(3)}px)` : ''; }
+      // sideways: nothing right under the mouse, most at WIDTH either side; up and bold: most under the mouse
+      for (const l of ls) {
+        const d = (l.c - m) / WIDTH, near = amt * Math.exp((-d * d) / 2);
+        l.s.style.transform = amt ? `translate(${(near * GAP * d * 1.65).toFixed(3)}px, ${(-near * LIFT).toFixed(3)}px)` : '';
+        l.s.style.setProperty('--bold', near.toFixed(3));
+      }
       raf = still ? 0 : requestAnimationFrame(frame); if (!raf) last = 0;
     };
     const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
