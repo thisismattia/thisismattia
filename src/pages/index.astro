@@ -241,6 +241,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         <div class="chat-now"></div>
       </section>
     </div>
+    {[0, 1, 2, 3, 4, 5].map((k) => <i class="snap" style={`left:${k * 100}%`} aria-hidden="true"></i>)}
   </main>
 
 
@@ -333,7 +334,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         bar.scrollTo({ left: tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
       };
       const goTo = (i: number, smooth = true) => stackScroller.scrollTo({ left: i * stackScroller.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
-      stackScroller.addEventListener('scroll', () => { if (phone.matches) mark(Math.round(stackScroller.scrollLeft / stackScroller.clientWidth)); }, { passive: true });
+      stackScroller.addEventListener('scroll', () => {
+        if (!phone.matches) return;
+        const at = stackScroller.scrollLeft / stackScroller.clientWidth;
+        mark(Math.round(at));
+        stackScroller.classList.toggle('is-sliding', Math.abs(at - Math.round(at)) > 0.004);
+      }, { passive: true });
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
         const i = panels.findIndex((p) => '#' + p.id === a.hash);
         if (i < 0) return;
@@ -346,7 +352,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const from = panels.findIndex((p) => '#' + p.id === location.hash);
       if (phone.matches && from > 0) goTo(from, false);
 
-      // Swipe hint: tabs and page bounce left together, so a strip of Work peeks in. Up to three times, until the first swipe or tap on a tab.
+      // Swipe hint: the tabs bounce and Work slides in a little over the home, which stays put. Up to three times, until the first swipe or tap on a tab.
       let hints = 0, timer = 0;
       const learned = () => { try { return sessionStorage.getItem('tm_swiped') === '1'; } catch { return false; } };
       const stop = () => { clearTimeout(timer); hints = 9; try { sessionStorage.setItem('tm_swiped', '1'); } catch {} };
@@ -356,7 +362,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const move = (els: Element[], d: number, delay: number) => els.forEach((el) => el.animate(
           [0, -d, 0, -d * 0.3, 0].map((x, k) => ({ transform: `translateX(${x}px)`, offset: [0, 0.3, 0.6, 0.78, 1][k], easing: k % 2 ? 'cubic-bezier(.5, 0, .75, 0)' : 'cubic-bezier(.2, .8, .3, 1)' })),
           { duration: 1100, delay }));
-        move(tabs, 44, 0); move(panels, 72, 70);
+        move(tabs, 44, 0); move([panels[1]], 84, 70);
+        stackScroller.classList.add('is-sliding'); setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, 1200);
         timer = window.setTimeout(hint, 6000);
       };
       if (phone.matches && from <= 0 && !learned() && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(hint, 1500);
