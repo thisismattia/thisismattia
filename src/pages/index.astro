@@ -93,14 +93,16 @@ const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" ar
 const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="currentColor"/></svg>';
 ---
 <Redesign>
+  <header class="mtop">
+  <a href="#home" class="mtabs-name" aria-current="true">Mattia Bernini</a>
   <nav class="mtabs" aria-label="Sections">
-    <a href="#home" class="mtabs-name" aria-current="true">Mattia Bernini</a>
     <a href="#work">Work</a>
     <a href="#shipped">Shipped</a>
     <a href="#words">Testimonials</a>
     <a href="#resume">Resume</a>
     <a href="#chat">Contact</a>
   </nav>
+  </header>
   <main class="cols stack">
     <canvas class="stack-bg" data-stack-bg aria-hidden="true"></canvas>
     <aside id="home" class="col side" aria-label="About Mattia">
@@ -326,13 +328,13 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     const bar = document.querySelector<HTMLElement>('.mtabs');
     if (bar && stackScroller) {
       const phone = matchMedia('(max-width: 760px)');
-      const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('a')];
+      const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.mtop a')]; // the name (home) first, then the tabs under it
       const panels = tabs.map((t) => document.querySelector<HTMLElement>(t.hash)!);
       let cur = 0;
       const mark = (i: number) => {
         if (i === cur) return; cur = i;
         tabs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
-        bar.scrollTo({ left: tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
+        bar.scrollTo({ left: i ? tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2 : 0, behavior: 'smooth' });
       };
       const goTo = (i: number, smooth = true) => stackScroller.scrollTo({ left: i * stackScroller.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
       stackScroller.addEventListener('scroll', () => {
@@ -363,7 +365,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const hint = () => {
         if (!phone.matches || cur !== 0 || hints >= 3) return;
         const first = hints++ === 0, ms = first ? 1600 : 1200;
-        bounce(tabs, first ? 60 : 40, ms, 0); bounce([panels[1]], first ? 140 : 84, ms, 60);
+        bounce(tabs.slice(1), first ? 60 : 40, ms, 0); bounce([panels[1]], first ? 140 : 84, ms, 60);
         stackScroller.classList.add('is-sliding'); setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, ms + 80);
         timer = window.setTimeout(hint, 5500);
       };

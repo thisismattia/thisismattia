@@ -29,7 +29,7 @@ import { next, INTROS } from '../../data/cases';
     </div>
   </Chapter>
 
-  <Chapter label="The problem" kind="outline" from={2026} title="A career built in the kitchen, digital as the last thought" chip="The problem">
+  <Chapter label="The problem" kind="outline" from={2026} title="A career built in the kitchen, with digital as the last thought" chip="The problem">
     <p>Being a chef and a restaurateur is a tough business. It’s very time-consuming, with thousands of tasks at once. Digital naturally fell through the cracks, and 30 years down the line his digital presence was scattered and messy.</p>
     <img class="cs-img full" src="/images/mg/kitchen.jpg" alt="Fabrizio plating a dish in a busy kitchen, pans and bowls all around him" loading="lazy" />
     <p>Consultancy came in through the restaurant. So did teaching gigs. And guests tried to book a table through the chef. Maggese and Marino were blended into one brand, when they really had to be two.</p>
@@ -41,9 +41,9 @@ import { next, INTROS } from '../../data/cases';
     <video class="mg-ws full" src="/images/mg/session.mp4?v=2" poster="/images/mg/session.jpg?v=2" data-inview muted loop playsinline preload="none" aria-label="Mattia and Fabrizio on a video call during a strategy session, going through his extra gigs on a board of sticky notes"></video>
     <img class="cs-img full" src="/images/mg/strategy-map.jpg?v=2" alt="Mind map from the strategy sessions: Fabrizio in the middle, with branches for Maggese, consultancy, events, education, trips and products. The details under each branch are blurred" loading="lazy" />
     <div class="cs-bento full">
-      <div class="cs-tile"><span>Chef Marino</span><p class="mg-say">Consultancy, events and teaching. Work with the chef.</p></div>
-      <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant. Come and eat.</p></div>
-      <div class="cs-tile cs-tile--w"><span>What they share</span><p class="mg-say mg-say--s">Vegetarian cooking that follows the land and the seasons.</p></div>
+      <div class="cs-tile"><span>Chef Marino</span><p class="mg-say">Consultancy, events and teaching</p></div>
+      <div class="cs-tile"><span>Maggese</span><p class="mg-say">The restaurant</p></div>
+      <div class="cs-tile cs-tile--w"><span>What they share</span><p class="mg-say">Vegetarian cooking that follows the land and the seasons</p></div>
     </div>
     <p>The two sites point to each other, so nobody gets lost. But a guest looking for a table and a hotel looking for a consultant go through different flows.</p>
   </Chapter>
@@ -66,7 +66,7 @@ import { next, INTROS } from '../../data/cases';
     <p>The contact form is a chat with Fabrizio. He asks your name, then how he can help: consultancy, event or training. And if all you want is a table, it sends you straight to Maggese.</p>
     <div class="cs-browser full">
       <div class="cs-browser__bar"><i></i><i></i><i></i><span>chefmarino.it</span></div>
-      <video class="mg-shot" src="/images/mg/marino-chat.mp4" poster="/images/mg/marino-chat.jpg" data-inview muted loop playsinline preload="none" aria-label="The contact form as a chat: Fabrizio asks for a name, then offers consultancy, event or training"></video>
+      <video class="mg-shot" src="/images/mg/marino-chat.mp4?v=2" poster="/images/mg/marino-chat.jpg?v=2" data-inview muted loop playsinline preload="none" aria-label="The contact form as a chat: Fabrizio types, asks for a name, gets the answer, then goes on question by question: what you need, which restaurant, what to change, and where to reply"></video>
     </div>
   </Chapter>
 
@@ -94,6 +94,17 @@ import { next, INTROS } from '../../data/cases';
     <p>I did it mostly for Google and AI. The side effect surprised me: people actually read it.</p>
   </Chapter>
 
+  <Chapter label="Data & analysis" from={2026} title="Rooting the restaurant in data" chip="Data & analysis">
+    <p>A restaurant runs on instinct, and the kitchen should keep doing so. The digital side shouldn’t. I set up Plausible, a cookie-free analytics tool, and built the measurement around the one action that matters most: a guest clicking through to book a table.</p>
+    <p>Bookings, gift dinners and outbound clicks are tracked as goals. Traffic sources and page performance show where guests come from and what they read before they decide.</p>
+    <div class="cs-browser full">
+      <div class="cs-browser__bar"><i></i><i></i><i></i><span>plausible.io</span></div>
+      <img class="mg-shot" src="/images/mg/plausible.jpg" alt="The Maggese analytics dashboard: weekly visitors from October to December 2026, 2.36 views per visit, 29% bounce rate and 1m 49s visit duration. Visitor totals are blurred" loading="lazy" />
+    </div>
+    <h3 class="cs-h3">Decisions based on evidence</h3>
+    <p>Each month closes with a report that Fabrizio and I review together: what changed, why, and what to do next. Moving forward, new pages, campaigns and content start from a clear hypothesis, get measured against bookings, and stay only if the numbers support them.</p>
+  </Chapter>
+
   <Chapter label="Impact" kind="outline" from={2026} title="One in four visitors goes to book a table" chip="Impact">
     <p>In the first quarter since relaunching, 26% of the people who visited the Maggese website clicked through to book a table.</p>
     <div class="cs-big"><b>↗ 26%</b><span>Booking conversion</span></div>
@@ -104,7 +115,6 @@ import { next, INTROS } from '../../data/cases';
 
 <style is:global>
   .mg-say { margin: 6px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; color: var(--text); text-wrap: balance; }
-  .mg-say--s { font-size: 17px; line-height: 23px; }
   .mg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .mg-two video { display: block; width: 100%; aspect-ratio: 16/10; }
   .mg-two .cs-browser__bar { gap: 5px; padding: 7px 10px; }

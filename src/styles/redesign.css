@@ -591,7 +591,8 @@ a.ship:hover { color: var(--text); }
 @font-face { font-family: 'Cardo'; src: url('/fonts/Cardo-Bold.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'Exposure Local'; src: local('Exposure-20-Regular'), local('Exposure-20 Regular'); font-weight: 400 600; }
 .col-head h2, .col-pin, .card-title, .take-title, .chat-q, .cs-title, .cs-h, .cs-h3, .cs-bye { font-family: 'Exposure Local', 'Cardo', Georgia, serif; }
-.side h1, .cta--main { font-family: 'Exposure Local', 'Cardo', Georgia, serif; }
+.side h1, .cta--main, .quote blockquote, .cs-q blockquote { font-family: 'Exposure Local', 'Cardo', Georgia, serif; }
+.cta--main { color: var(--accent); }
 .ltr { position: relative; display: inline-block; white-space: pre; will-change: transform; }
 /* Bolder cut faded in over each letter; same widths, so nothing reflows. Falls back to the same face as the name itself. */
 @font-face { font-family: 'Exposure Local Bold'; src: local('Exposure-40-Regular'), local('Exposure-40 Regular'); font-weight: 400 600; }
@@ -599,19 +600,18 @@ a.ship:hover { color: var(--text); }
 .side h1 a { display: inline-block; color: inherit; text-decoration: none; }
 
 /* Phone: tab bar on top, sections side by side (swipe or tap), home = intro over a drifting wall of work */
-.mtabs, .wall, .snap { display: none; }
+.mtop, .wall, .snap { display: none; }
 @media (max-width: 760px) {
-  :root { --bar: 57px; }
-  .mtabs {
-    position: fixed; inset: 0 0 auto; z-index: 20; height: var(--bar); display: flex; align-items: center; gap: 24px; padding: 0 28px;
-    overflow-x: auto; scrollbar-width: none; background: var(--bg); border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
+  :root { --bar: 93px; }
+  /* name stays top left, the tabs scroll on their own row below it */
+  .mtop { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--bar); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .mtabs { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; gap: 24px; padding: 0 28px; overflow-x: auto; scrollbar-width: none; }
   /* tabs fade out at the right edge: there's more */
   .mtabs { -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); }
   .mtabs::-webkit-scrollbar { display: none; }
   .mtabs a { flex: none; padding: 14px 0; color: var(--muted); text-decoration: none; transition: color .25s; }
   .mtabs a[aria-current='true'] { color: var(--text); }
-  .mtabs-name { font-family: 'Exposure Local', 'Cardo', Georgia, serif; font-size: 18px; }
+  .mtabs-name { flex: none; align-self: flex-start; padding: 16px 28px 4px; font-family: 'Exposure Local', 'Cardo', Georgia, serif; font-size: 20px; line-height: 26px; color: var(--text); text-decoration: none; }
   .mtabs a:last-child { margin-right: 32px; }
 
   .cols { flex-direction: row; height: 100vh; height: 100dvh; padding-top: var(--bar); overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
