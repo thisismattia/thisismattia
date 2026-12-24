@@ -1,6 +1,7 @@
 ---
 import { shipped } from '../data/shipped';
 import Redesign from '../layouts/Redesign.astro';
+import TalkCta from '../components/ui/TalkCta.astro';
 import { site } from '../data/site';
 
 const L = site.links;
@@ -86,7 +87,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     <canvas class="stack-bg" data-stack-bg aria-hidden="true"></canvas>
     <aside class="col side" aria-label="About Mattia">
       <canvas class="side-texture" data-dither aria-hidden="true"></canvas>
-      <h1 data-burst>Mattia Bernini</h1>
+      <h1 data-spread>Mattia Bernini</h1>
       <p>Hola! I'm a senior designer helping founders build brands that convert. Previously, I've been the Design Director at <a href="https://www.preciousplastic.com" target="_blank" rel="noopener">Precious Plastic</a>, having a go at plastic pollution - the open source way.</p>
       <nav class="nav" aria-label="Sections">
         <a href="#work" aria-current="true">Work</a>
@@ -97,7 +98,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       </nav>
       <div class="spacer"></div>
       <p>You can find me on <a href={L.linkedin}>LinkedIn</a>, <a href={L.booking}>book a call</a> or send me an <a href={L.email}>email</a>.</p>
-      <a class="cta cta--main" href="#chat" aria-label="Let's talk">Let's<span class="cta-gap" aria-hidden="true"></span>talk</a>
+      <TalkCta href="#chat" />
       <p class="clock">It's <time data-clock>—</time> in Barichara, Colombia.</p>
     </aside>
 
@@ -220,12 +221,13 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
 
 
   <script>
-    import { initCursor } from '../scripts/cursor';
+    import { initCursor, initSpread } from '../scripts/cursor';
     import { initDither } from '../scripts/dither';
     import { initChat } from '../scripts/chat';
     import { initTakeover } from '../scripts/takeover';
     import { gsap } from 'gsap';
     initCursor();
+    document.querySelectorAll<HTMLElement>('[data-spread]').forEach(initSpread);
 
     // Load: columns start folded behind the intro and open out one after another, like an accordion,
     // so it's clear there's more to the right.

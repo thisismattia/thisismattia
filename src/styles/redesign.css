@@ -266,12 +266,16 @@ a.ship:hover { color: var(--text); }
   .chat-opts--grid { grid-template-columns: 1fr; }
 }
 
-/* Pixel cursor (mouse only; see scripts/cursor.ts): the same arrow everywhere, also over links */
+/* Pixel cursor (mouse only; see scripts/cursor.ts) */
 .px-cursor, .px-cursor * { cursor: none !important; }
 .px-cursor-el { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; opacity: 0; will-change: transform; }
 .px-cursor-el.is-on { opacity: 1; }
 .px-cursor-el svg { position: absolute; top: 0; left: 0; shape-rendering: crispEdges; transition: opacity 0.1s, transform 0.12s; }
 
+.px-hand { left: -6px !important; top: -1px !important; opacity: 0; } /* fingertip is the hotspot */
+.px-cursor-el.is-link .px-arrow { opacity: 0; }
+.px-cursor-el.is-link .px-hand { opacity: 1; }
+.px-cursor-el.is-down .px-hand { transform: translateY(2px); }
 .px-cursor-el.is-down .px-arrow { transform: translate(1px, 1px); }
 .px-ripple { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 99; pointer-events: none; }
 
@@ -336,26 +340,11 @@ a.ship:hover { color: var(--text); }
 .ship:hover .tip, .ship:focus-visible .tip { opacity: 1; transform: none; transition-delay: .12s; }
 @media (hover: none) { .ship-i .tip { display: none; } }
 
-/* Main CTA: square, dashed, with the reticle corners used on cards */
-.cta {
-  position: relative; border-radius: 0; border-color: rgba(255, 255, 255, 0.22); background: #151515; min-height: 46px;
-  --c: #5a5a5a; --arm: 9px; --w: 2px; transition: border-color .2s, background .2s;
-}
-.cta::before {
-  content: ''; position: absolute; inset: var(--ret, -5px); pointer-events: none; transition: inset .35s cubic-bezier(.2,.8,.2,1);
-  background:
-    linear-gradient(var(--c), var(--c)) top left / var(--arm) var(--w) no-repeat,
-    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--arm) no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / var(--arm) var(--w) no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--arm) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / var(--arm) var(--w) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--arm) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / var(--arm) var(--w) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--arm) no-repeat;
-}
+/* CTA: square, dashed, no corner marks (those stay on the resume card and the contact panel) */
+.cta { position: relative; border-radius: 0; border-color: rgba(255, 255, 255, 0.22); background: #151515; min-height: 46px; }
 .cta { color: var(--text-3); transition: color .2s; }
-.cta:hover { color: var(--accent); border-color: rgba(255, 255, 255, 0.22); background: #151515; }
-.cta:focus-visible { outline: 0; --ret: -3px; --c: #9a9a9a; border-color: rgba(255, 255, 255, 0.4); }
+.cta:hover { color: var(--accent); border-color: rgba(255, 255, 255, 0.36); background: #151515; }
+.cta:focus-visible { outline: 0; border-color: rgba(255, 255, 255, 0.5); }
 .cta:disabled { opacity: .35; pointer-events: none; }
 
 /* Chat buttons */
@@ -376,7 +365,18 @@ a.ship:hover { color: var(--text); }
 .chat-btn:focus-visible { outline: 0; border-color: rgba(255,255,255,.5); }
 
 /* Main CTA: two words that pull apart on hover */
-.cta--main { gap: 0; }
+.cta--main { gap: 0; border: 0; }
+.cta-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cta-line rect { x: .5px; y: .5px; width: calc(100% - 1px); height: calc(100% - 1px); fill: none; }
+.cta-line .base, .cta-line .lit { stroke-dasharray: 4 3; stroke: rgba(255, 255, 255, 0.2); transition: stroke .3s; }
+.cta-line .lit { stroke: rgba(255, 255, 255, 0.5); }
+.cta--main:hover .base, .cta--main:focus-visible .base { stroke: rgba(255, 255, 255, 0.36); }
+/* three stacked stretches (16, 11, 6% of the outline) so the light fades in and out at its ends */
+.cta-line .run { stroke: rgba(255, 255, 255, 0.4); stroke-width: 4; stroke-dasharray: 16 84; --o: 0px; animation: cta-run 8s linear infinite; }
+.cta-line .run--2 { stroke-dasharray: 11 89; --o: -2.5px; }
+.cta-line .run--3 { stroke-dasharray: 6 94; --o: -5px; }
+@keyframes cta-run { from { stroke-dashoffset: var(--o); } to { stroke-dashoffset: calc(var(--o) - 100px); } }
+@media (prefers-reduced-motion: reduce) { .cta-line .lit { display: none; } }
 .cta-gap { width: 8px; transition: width .5s cubic-bezier(.3, 1.8, .5, 1); transition: width .75s linear(0, .55 9%, 1.18 22%, .93 36%, 1.04 50%, .99 66%, 1); }
 .cta--main:hover .cta-gap, .cta--main:focus-visible .cta-gap { width: 40px; }
 @media (prefers-reduced-motion: reduce) { .cta-gap { transition: none; } }
@@ -575,3 +575,4 @@ a.ship:hover { color: var(--text); }
 @font-face { font-family: 'Exposure Local'; src: local('Exposure-20-Regular'), local('Exposure-20 Regular'); font-weight: 400 600; }
 .col-head h2, .col-pin, .card-title, .take-title, .chat-q, .cs-title, .cs-h, .cs-h3, .cs-bye { font-family: 'Exposure Local', 'Geist Sans', system-ui, sans-serif; }
 .side h1, .cta--main { font-family: 'Exposure Local', var(--pixel); }
+.ltr { display: inline-block; white-space: pre; will-change: transform; }
