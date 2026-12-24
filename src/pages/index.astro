@@ -352,21 +352,21 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const from = panels.findIndex((p) => '#' + p.id === location.hash);
       if (phone.matches && from > 0) goTo(from, false);
 
-      // Swipe hint: the tabs bounce and Work slides in a little over the home, which stays put. Up to three times, until the first swipe or tap on a tab.
+      // Swipe hint: on every load Work bounces in over the home (which stays put) and the tabs bounce with it.
+      // Two smaller reminders follow, until the first swipe or tap on a tab.
       let hints = 0, timer = 0;
-      const learned = () => { try { return sessionStorage.getItem('tm_swiped') === '1'; } catch { return false; } };
-      const stop = () => { clearTimeout(timer); hints = 9; try { sessionStorage.setItem('tm_swiped', '1'); } catch {} };
+      const stop = () => { clearTimeout(timer); hints = 9; };
+      const bounce = (els: Element[], d: number, ms: number, delay: number) => els.forEach((el) => el.animate(
+        [0, -d, 0, -d * 0.38, 0, -d * 0.12, 0].map((x, k) => ({ transform: `translateX(${x}px)`, offset: [0, 0.26, 0.52, 0.68, 0.82, 0.91, 1][k], easing: k % 2 ? 'cubic-bezier(.5, 0, .8, .4)' : 'cubic-bezier(.2, .7, .4, 1)' })),
+        { duration: ms, delay }));
       const hint = () => {
         if (!phone.matches || cur !== 0 || hints >= 3) return;
-        hints++;
-        const move = (els: Element[], d: number, delay: number) => els.forEach((el) => el.animate(
-          [0, -d, 0, -d * 0.3, 0].map((x, k) => ({ transform: `translateX(${x}px)`, offset: [0, 0.3, 0.6, 0.78, 1][k], easing: k % 2 ? 'cubic-bezier(.5, 0, .75, 0)' : 'cubic-bezier(.2, .8, .3, 1)' })),
-          { duration: 1100, delay }));
-        move(tabs, 44, 0); move([panels[1]], 84, 70);
-        stackScroller.classList.add('is-sliding'); setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, 1200);
-        timer = window.setTimeout(hint, 6000);
+        const first = hints++ === 0, ms = first ? 1600 : 1200;
+        bounce(tabs, first ? 60 : 40, ms, 0); bounce([panels[1]], first ? 140 : 84, ms, 60);
+        stackScroller.classList.add('is-sliding'); setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, ms + 80);
+        timer = window.setTimeout(hint, 5500);
       };
-      if (phone.matches && from <= 0 && !learned() && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(hint, 1500);
+      if (phone.matches && from <= 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(hint, 450);
       stackScroller.addEventListener('scroll', () => { if (phone.matches && stackScroller.scrollLeft > 40) stop(); }, { passive: true });
       bar.addEventListener('scroll', () => { if (bar.scrollLeft > 20) stop(); }, { passive: true });
     }

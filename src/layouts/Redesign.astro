@@ -5,6 +5,12 @@ import '@fontsource/geist-sans/600.css';
 import '../styles/redesign.css';
 import { site } from '../data/site';
 import schema from '../data/schema.json';
+import { existsSync } from 'node:fs';
+
+// Exposure: once the licensed web files are in public/fonts/ (exposure-20.woff2, optional exposure-40.woff2) every device gets it.
+const face = (n: number, family: string) => existsSync(`public/fonts/exposure-${n}.woff2`)
+  ? `@font-face{font-family:'${family}';src:url('/fonts/exposure-${n}.woff2') format('woff2');font-weight:400 600;font-display:swap}` : '';
+const exposure = face(20, 'Exposure Local') + face(40, 'Exposure Local Bold');
 
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
@@ -49,6 +55,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       if (internal) cfg.traffic_type = 'internal';
       gtag('config', gaId, cfg);
     </script>
+    {exposure && <style is:inline set:html={exposure}></style>}
   </head>
   <body>
     <slot />
