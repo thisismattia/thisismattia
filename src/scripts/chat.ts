@@ -265,7 +265,7 @@ export function initChat(root: HTMLElement) {
       .to(root, { scaleY: 1, duration: 0.42, ease: 'steps(7)' }, '+=.12')
       .set(root, { clearProps: 'transform' })
       .to(kids, { autoAlpha: 1, duration: 0.01 }, '+=.25')
-      .from(root.querySelector('.chat-top'), { autoAlpha: 0, y: 6, duration: 0.3, ease: 'steps(4)' }, '<')
+      .fromTo(root.querySelector('.chat-top'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'steps(4)' }, '<')
       .to({}, { duration: 0.7 });
   };
   // Start the conversation once the panel is in.

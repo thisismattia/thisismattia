@@ -466,3 +466,5 @@ html:not(.embed) .cs-q { max-width: var(--max); margin-inline: auto; }
 .cs-q--side figcaption { margin-top: 24px; }
 @media (max-width: 760px) { .cs-q--side figure { grid-template-columns: 1fr; gap: 24px; } .cs-q--side figure > img { width: 160px; } }
 @media (max-width: 760px) { .cs-q { grid-template-columns: 1fr; padding: 88px var(--pad) 0; } .cs-q > figure { grid-column: 1; padding: 28px 24px; } .cs-q blockquote { font-size: 24px; } }
+
+@media (max-width: 760px) { .cs-head { padding-left: var(--pad); } }
