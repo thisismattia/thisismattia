@@ -570,8 +570,8 @@ a.ship:hover { color: var(--text); }
 .take-link:hover svg { color: var(--text-3); }
 .take-story { margin-top: 14px; font-size: 14px; } .take-story a { color: var(--text); }
 
-/* Trial: Exposure -20 (205TF) on titles, the name and the main CTA. Read from the visitor's own machine, never served:
+/* Trial: Exposure -40 (205TF) on titles, the name and the main CTA. Read from the visitor's own machine, never served:
    the licence doesn't allow the file on the site. Without it, titles stay in Geist and the name/CTA in Geist Pixel. */
-@font-face { font-family: 'Exposure Local'; src: local('Exposure-20-Regular'), local('Exposure-20 Regular'); font-weight: 400 600; }
+@font-face { font-family: 'Exposure Local'; src: local('Exposure-40-Regular'), local('Exposure-40 Regular'); font-weight: 400 600; }
 .col-head h2, .col-pin, .card-title, .take-title, .chat-q, .cs-title, .cs-h, .cs-h3, .cs-bye { font-family: 'Exposure Local', 'Geist Sans', system-ui, sans-serif; }
 .side h1, .cta--main { font-family: 'Exposure Local', var(--pixel); }
