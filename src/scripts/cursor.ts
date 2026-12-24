@@ -88,10 +88,10 @@ export function initCursor() {
   addEventListener('pointerdown', (e) => { if (e.button === 0) burst(e.clientX, e.clientY); });
 }
 
-// Name: the letters slide apart around the cursor, so it always sits in a gap and never quite touches one.
+// Name: the letters breathe apart around the cursor, by a couple of pixels, following it slowly.
 export function initSpread(el: HTMLElement) {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const GAP = 20, REACH = 140, K = 190, DAMP = 19; // px each side, falloff, spring
+  const GAP = 2, WIDTH = 42, FOLLOW = 0.22, FADE = 0.45; // px each side, spread of the wave, seconds to follow the mouse / to fade in and out
   document.fonts.ready.then(() => {
     const txt = el.textContent || '', node = el.firstChild!;
     // where the browser puts each letter (with kerning), so splitting them doesn't shift anything
@@ -99,23 +99,21 @@ export function initSpread(el: HTMLElement) {
     const want = Array.from(txt, (_, i) => { range.setStart(node, i); range.setEnd(node, i + 1); return range.getBoundingClientRect().left - left; });
     el.setAttribute('aria-label', txt);
     el.textContent = '';
-    const ls = Array.from(txt, (c) => { const s = document.createElement('span'); s.textContent = c; s.className = 'ltr'; s.setAttribute('aria-hidden', 'true'); el.append(s); return { s, c: 0, x: 0, v: 0 }; });
+    const ls = Array.from(txt, (c) => { const s = document.createElement('span'); s.textContent = c; s.className = 'ltr'; s.setAttribute('aria-hidden', 'true'); el.append(s); return { s, c: 0 }; });
     ls.forEach((l, i) => { const off = want[i] - (l.s.getBoundingClientRect().left - left); if (Math.abs(off) > 0.01) l.s.style.marginLeft = `${off / em}em`; });
-    let raf = 0, last = 0, m: number | null = null;
+    let raf = 0, last = 0, mouse = 0, m = 0, on = 0, amt = 0;
     const frame = (now: number) => {
-      const dt = Math.min(0.032, (now - (last || now)) / 1000); last = now;
-      let moving = false;
-      for (const l of ls) {
-        const d = m === null ? 0 : l.c - m, to = m === null ? 0 : (d < 0 ? -1 : 1) * GAP * Math.exp(-Math.abs(d) / REACH);
-        l.v += (K * (to - l.x) - DAMP * l.v) * dt; l.x += l.v * dt;
-        if (Math.abs(to - l.x) > 0.05 || Math.abs(l.v) > 0.5) moving = true; else { l.x = to; l.v = 0; }
-        l.s.style.transform = l.x ? `translateX(${l.x.toFixed(2)}px)` : '';
-      }
-      raf = moving ? requestAnimationFrame(frame) : 0; if (!raf) last = 0;
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      m += (mouse - m) * (1 - Math.exp(-dt / FOLLOW)); amt += (on - amt) * (1 - Math.exp(-dt / FADE));
+      const still = Math.abs(on - amt) < 0.002 && Math.abs(mouse - m) < 0.1;
+      if (still) amt = on;
+      // smooth wave: nothing right under the mouse, most at WIDTH either side, then fading out
+      for (const l of ls) { const d = (l.c - m) / WIDTH; l.s.style.transform = amt ? `translateX(${(amt * GAP * d * Math.exp((1 - d * d) / 2)).toFixed(3)}px)` : ''; }
+      raf = still ? 0 : requestAnimationFrame(frame); if (!raf) last = 0;
     };
     const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
     el.addEventListener('pointerenter', () => { const l0 = el.getBoundingClientRect().left; ls.forEach((l) => { l.c = l.s.offsetLeft - el.offsetLeft + l0 + l.s.offsetWidth / 2; }); });
-    el.addEventListener('pointermove', (e) => { m = e.clientX + 6; go(); }); // +6: the arrow's body sits right of its tip
-    el.addEventListener('pointerleave', () => { m = null; go(); });
+    el.addEventListener('pointermove', (e) => { mouse = e.clientX; if (amt < 0.01) m = mouse; on = 1; go(); });
+    el.addEventListener('pointerleave', () => { on = 0; go(); });
   });
 }
