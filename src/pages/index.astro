@@ -48,13 +48,14 @@ const work = [
     impact: [['Conversion', '↗', '26%']],
   },];
 
-// Phone home: wall of work under the intro, three columns drifting at their own pace. pp/pm/gg/mg = case.
+// Phone home: wall of work under the intro, three columns drifting at their own pace. Only things Mattia designed: sites, brands, packaging, ads.
+// pp/pm/gg/mg open their case, xx goes to Shipped.
 const wallCase: Record<string, string> = { pp: 'precious-plastic', pm: 'pure-melt', gg: 'genki-greens', mg: 'maggese' };
-const wallH: Record<string, number> = {'gg-green': 360, 'gg-hero': 277, 'gg-red': 360, 'mg-dish1': 360, 'mg-dish13': 424, 'mg-dish5': 424, 'mg-kitchen': 277, 'mg-marino': 257, 'pm-almond': 360, 'pm-heart': 300, 'pm-phone': 450, 'pm-pocket': 424, 'pm-pouches': 327, 'pm-range': 450, 'pp-all': 277, 'pp-bricks': 288, 'pp-chair': 424, 'pp-container': 257, 'pp-diamond': 450, 'pp-flag': 267, 'pp-tiles': 360}; // image heights at 360 wide
+const wallH: Record<string, number> = {'pm-range': 450, 'xx-sor': 270, 'pp-logo': 300, 'gg-red': 360, 'mg-marino': 267, 'pm-dieline': 240, 'xx-asi': 270, 'pp-site': 270, 'pm-phone': 450, 'xx-sweep': 270, 'gg-green': 360, 'pp-bazar': 240, 'pm-logo': 270, 'mg-home': 267, 'gg-site': 270, 'mg-consulenza': 267, 'pm-boxes': 450, 'pp-flag': 267, 'xx-tea': 270, 'pm-faces': 300, 'xx-throughline': 270}; // image heights at 360 wide
 const wall = [
-  ['pm-range', 'pp-bricks', 'mg-dish5', 'gg-hero', 'pp-tiles', 'pm-almond', 'mg-marino'],
-  ['pp-all', 'mg-dish1', 'pm-phone', 'pp-flag', 'gg-green', 'pp-diamond', 'pm-heart'],
-  ['pp-chair', 'gg-red', 'mg-kitchen', 'pm-pocket', 'pp-container', 'mg-dish13', 'pm-pouches'],
+  ['pm-range', 'xx-sor', 'pp-logo', 'gg-red', 'mg-marino', 'pm-dieline', 'xx-asi'],
+  ['pp-site', 'pm-phone', 'xx-sweep', 'gg-green', 'pp-bazar', 'pm-logo', 'mg-home'],
+  ['gg-site', 'mg-consulenza', 'pm-boxes', 'pp-flag', 'xx-tea', 'pm-faces', 'xx-throughline'],
 ];
 
 const quotes = [
@@ -120,7 +121,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       <div class="wall" aria-hidden="true">
         {wall.map((col) => (
           <div class="wall-col"><div class="wall-run">
-            {[...col, ...col].map((n) => <a href={`/work/${wallCase[n.slice(0, 2)]}`} tabindex="-1"><img src={`/images/wall/${n}.webp`} width="360" height={wallH[n]} alt="" loading="lazy" decoding="async" /></a>)}
+            {[...col, ...col].map((n) => <a href={wallCase[n.slice(0, 2)] ? `/work/${wallCase[n.slice(0, 2)]}` : '#shipped'} tabindex="-1"><img src={`/images/wall/${n}.webp`} width="360" height={wallH[n]} alt="" loading="lazy" decoding="async" /></a>)}
           </div></div>
         ))}
       </div>
