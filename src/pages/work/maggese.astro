@@ -95,12 +95,10 @@ import { next, INTROS } from '../../data/cases';
   </Chapter>
 
   <Chapter label="Data & analysis" from={2026} title="Rooting the restaurant in data" chip="Data & analysis">
-    <p>A restaurant runs on instinct, and the kitchen should keep doing so. The digital side shouldn’t. I set up Plausible, a cookie-free analytics tool, and built the measurement around the one action that matters most: a guest clicking through to book a table.</p>
+    <p>A restaurant can run on instinct and be more organic. The digital side shouldn’t. I set up Plausible, a cookie-free analytics tool, and built the measurement around the one action that matters most: a guest clicking through to book a table.</p>
     <p>Bookings, gift dinners and outbound clicks are tracked as goals. Traffic sources and page performance show where guests come from and what they read before they decide.</p>
-    <div class="cs-browser full">
-      <div class="cs-browser__bar"><i></i><i></i><i></i><span>plausible.io</span></div>
-      <img class="mg-shot" src="/images/mg/plausible.jpg?v=2" alt="The Maggese analytics dashboard: weekly visitors from October to December 2026, 2.36 views per visit, 29% bounce rate and 1m 49s visit duration. Visitor totals are hidden" loading="lazy" />
-    </div>
+    <img class="cs-img full mg-data" src="/images/mg/plausible.jpg?v=3" alt="The Maggese analytics dashboard for 1 to 24 December 2026, compared with the previous period: 2.49 views per visit, 26% bounce rate, 2 minutes average visit, and daily visitors as a line. Visitor totals are blurred" loading="lazy" />
+    <img class="cs-img full mg-data" src="/images/mg/plausible-map.jpg" alt="World map of visitors by country: Italy stands out, with visits from the rest of Europe, North America, Colombia, India and Southeast Asia" loading="lazy" />
     <h3 class="cs-h3">Decisions based on evidence</h3>
     <p>Each month closes with a report that Fabrizio and I review together: what changed, why, and what to do next. Moving forward, new pages, campaigns and content start from a clear hypothesis, get measured against bookings, and stay only if the numbers support them.</p>
   </Chapter>
@@ -121,6 +119,7 @@ import { next, INTROS } from '../../data/cases';
   .mg-two .cs-browser__bar i { width: 7px; height: 7px; }
   .mg-two .cs-browser__bar span { font-size: 11px; line-height: 15px; padding: 0 8px; }
   .mg-ws { display: block; width: 100%; aspect-ratio: 1600/906; border-radius: 8px; }
+  .mg-data { border: 1px solid #2a2a2a; }
   .mg-shot { display: block; width: 100%; }
   @media (max-width: 760px) { .mg-two { grid-template-columns: 1fr; gap: 8px; } .mg-say { font-size: 19px; line-height: 25px; } }
 </style>
