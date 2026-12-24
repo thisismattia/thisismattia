@@ -345,6 +345,23 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       });
       const from = panels.findIndex((p) => '#' + p.id === location.hash);
       if (phone.matches && from > 0) goTo(from, false);
+
+      // Swipe hint: tabs and page bounce left together, so a strip of Work peeks in. Up to three times, until the first swipe or tap on a tab.
+      let hints = 0, timer = 0;
+      const learned = () => { try { return sessionStorage.getItem('tm_swiped') === '1'; } catch { return false; } };
+      const stop = () => { clearTimeout(timer); hints = 9; try { sessionStorage.setItem('tm_swiped', '1'); } catch {} };
+      const hint = () => {
+        if (!phone.matches || cur !== 0 || hints >= 3) return;
+        hints++;
+        const move = (els: Element[], d: number, delay: number) => els.forEach((el) => el.animate(
+          [0, -d, 0, -d * 0.3, 0].map((x, k) => ({ transform: `translateX(${x}px)`, offset: [0, 0.3, 0.6, 0.78, 1][k], easing: k % 2 ? 'cubic-bezier(.5, 0, .75, 0)' : 'cubic-bezier(.2, .8, .3, 1)' })),
+          { duration: 1100, delay }));
+        move(tabs, 44, 0); move(panels, 72, 70);
+        timer = window.setTimeout(hint, 6000);
+      };
+      if (phone.matches && from <= 0 && !learned() && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(hint, 1500);
+      stackScroller.addEventListener('scroll', () => { if (phone.matches && stackScroller.scrollLeft > 40) stop(); }, { passive: true });
+      bar.addEventListener('scroll', () => { if (bar.scrollLeft > 20) stop(); }, { passive: true });
     }
 
     // Contact (nav) and the main CTA: slide all the way to the end, where the form opens.
