@@ -648,7 +648,7 @@ a.ship:hover { color: var(--text); }
   @keyframes wall { to { transform: translateY(-50%); } }
 
   /* one image at a time, filling the screen behind the text (scripts/home-reel.ts) */
-  .wall.is-reel { display: block; position: absolute; inset: 0; z-index: 0; margin: 0; touch-action: pan-x; -webkit-mask-image: none; mask-image: none; }
+  .wall.is-reel { display: block; position: absolute; inset: 0; z-index: 0; margin: 0; -webkit-mask-image: none; mask-image: none; }
   .side:has(.is-reel) > p { color: #fff; pointer-events: none; }
   .side:has(.is-reel) > p a { color: #fff; pointer-events: auto; }
   .wall.is-reel .wall-col { display: none; }
