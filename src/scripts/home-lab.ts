@@ -26,7 +26,7 @@ export function initHomeLab(wall: HTMLElement, pick: number, visible: () => bool
   if (pick < 1 || pick > 4) return;
 
   let renderer: Renderer;
-  try { renderer = new Renderer({ alpha: true, antialias: true, dpr: Math.min(2, devicePixelRatio) }); } catch { return; }
+  try { renderer = new Renderer({ alpha: true, antialias: true, dpr: Math.min(2, devicePixelRatio) }); } catch { bar.insertAdjacentHTML('beforeend', '<a>No WebGL in this browser</a>'); return; }
   const gl = renderer.gl; gl.clearColor(0, 0, 0, 0);
   wall.classList.add('is-lab'); wall.append(gl.canvas);
   const load = (src: string) => { const t = new Texture(gl, { generateMipmaps: true, minFilter: gl.LINEAR_MIPMAP_LINEAR, anisotropy: 4 }); const im = new Image(); im.onload = () => { t.image = im; }; im.src = src; return t; };

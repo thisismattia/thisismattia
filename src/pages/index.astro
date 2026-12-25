@@ -368,6 +368,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       // Trying other home walls: ?home=1..4 (scripts/home-lab.ts). Without it the drifting wall stays.
       const lab = new URLSearchParams(location.search).get('home'), wall = document.querySelector<HTMLElement>('.wall');
       if (phone.matches && lab && wall) import('../scripts/home-lab').then((m) => m.initHomeLab(wall, +lab, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98));
+      // On a computer the same link opens the phone version in a phone-sized frame.
+      if (!phone.matches && lab && self === top) {
+        const box = document.createElement('div'); box.className = 'lab-phone';
+        box.innerHTML = `<iframe src="/?home=${+lab}" title="Phone preview"></iframe>`;
+        document.body.append(box);
+      }
 
       // Swipe hint: on every load Work bounces in over the home (which stays put) and the tabs bounce with it.
       // Two smaller reminders follow, until the first swipe or tap on a tab.
