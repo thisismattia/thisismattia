@@ -31,6 +31,8 @@ const first = (s: string) => String(s || '').trim().split(/\s+/)[0];
 const ARROW = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="#ff5b1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const opts = (list: string[]): Opt[] => list.map((v) => ({ v, label: v }));
 
+const solo = (a: Answers) => a.role === 'Just a guy/gal'; // no company to ask about, so it's a project
+
 const STEPS: Record<string, Step> = {
   name: { type: 'text', key: 'name', label: 'Name', ac: 'given-name', ph: 'Your name',
     lead: () => "Hey, I'm Mattia.", q: () => 'Who am I talking to?' },
@@ -39,11 +41,11 @@ const STEPS: Record<string, Step> = {
     options: [
       { v: 'Founder', label: 'Founder', sub: 'Building or growing a brand' },
       { v: 'Agency / studio', label: 'Agency / studio', sub: 'Looking for a senior hand' },
-      { v: 'In-house team', label: 'In-house team', sub: 'Brand, marketing or product' },
+      { v: 'Just a guy/gal', label: 'Just a guy/gal', sub: 'With an idea or a side project' },
       { v: 'Something else', label: 'Something else' },
     ] },
   company: { type: 'text', key: 'company', label: 'Company', ph: 'Brand name, and website if there is one',
-    q: (a) => (a.role === 'Agency / studio' ? "What's the studio called?" : "What's the company called?") },
+    q: (a) => (solo(a) ? "What's the project?" : a.role === 'Agency / studio' ? "What's the studio called?" : "What's the company called?") },
   why: { type: 'choice', key: 'why', label: 'Why now',
     lead: () => 'Good.', q: () => 'What brings you here?',
     options: opts(["My site isn't converting", 'Launching a new brand', 'Redesigning my site', 'I need a senior design partner', 'Something else']) },
@@ -59,8 +61,8 @@ const STEPS: Record<string, Step> = {
   email: { type: 'text', key: 'email', input: 'email', ac: 'email', label: 'Email', ph: 'you@company.com',
     lead: () => 'Two more and we\'re done.', q: () => 'Where should I reply?',
     check: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'That email looks incomplete.') },
-  note: { type: 'area', key: 'note', optional: true, label: 'Notes', ph: 'Links, context, anything that helps me prepare.',
-    q: () => 'Anything else you want to add?' },
+  note: { type: 'area', key: 'note', optional: true, label: 'Details', ph: 'Goals, links, budget, anything that helps me prepare.',
+    q: () => 'Can you give me more details about the project?' },
   review: { type: 'review', lead: (a) => `Thanks, ${esc(first(a.name))}. Here's what I've got.`, q: () => 'All good?' },
   thanks: { type: 'thanks', q: (a) => `Talk soon, ${esc(first(a.name))}.` },
 };
@@ -89,12 +91,13 @@ export function initChat(root: HTMLElement) {
     const s = STEPS[id], v = s.key ? st.a[s.key] : '';
     return v ? v : '—';
   };
+  const labelOf = (id: string) => (id === 'company' && solo(st.a) ? 'Project' : STEPS[id].label || id);
   const said = (id: string) => { const s = STEPS[id]; return (s.lead ? s.lead(st.a) + ' ' : '') + s.q(st.a); };
 
   function renderLog(animateLast: boolean) {
     log.innerHTML = st.hist.map((id) => {
       const s = STEPS[id], skipped = s.optional && !st.a[s.key!];
-      const reply = s.type === 'review' ? 'Yes, send it' : skipped ? '<i>Nothing to add</i>' : esc(shown(id));
+      const reply = s.type === 'review' ? 'Yes, send it' : skipped ? '<i>Not yet</i>' : esc(shown(id));
       return `<p class="chat-msg">${said(id)}</p><div class="chat-reply">${reply}</div>`;
     }).join('');
     log.scrollTop = log.scrollHeight;
@@ -113,11 +116,12 @@ export function initChat(root: HTMLElement) {
 
   function answerUI(id: string) {
     const s = STEPS[id], a = st.a, v = s.key ? a[s.key] ?? '' : '';
+    const ph = id === 'company' && solo(a) ? 'A name, or a few words about it' : s.ph;
     if (s.type === 'text' || s.type === 'area') {
       const area = s.type === 'area';
       const tag = area
-        ? `<textarea class="chat-input" rows="1" name="${s.key}" maxlength="4000" placeholder="${esc(s.ph)}">${esc(v)}</textarea>`
-        : `<input class="chat-input" name="${s.key}" type="${s.input || 'text'}" maxlength="200" autocomplete="${s.ac || 'off'}" placeholder="${esc(s.ph)}" value="${esc(v)}">`;
+        ? `<textarea class="chat-input" rows="1" name="${s.key}" maxlength="4000" placeholder="${esc(ph)}">${esc(v)}</textarea>`
+        : `<input class="chat-input" name="${s.key}" type="${s.input || 'text'}" maxlength="200" autocomplete="${s.ac || 'off'}" placeholder="${esc(ph)}" value="${esc(v)}">`;
       return `<div class="chat-field">${tag}<button type="button" class="chat-send" data-chat-send aria-label="${editing ? 'Save' : 'Send'} answer"${v || s.optional ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6v5a3 3 0 0 1-3 3H6M10 10l-4 4 4 4"/></svg></button></div>` +
         `<div class="chat-hint"><span class="chat-keys"><kbd>Enter</kbd> to send${area ? ' · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line' : ''}</span>${s.optional ? '<button type="button" data-chat-skip>Skip</button>' : ''}<span class="chat-err" role="alert"></span></div>`;
     }
@@ -128,7 +132,7 @@ export function initChat(root: HTMLElement) {
         (s.multi ? `<div class="chat-multi"><span class="chat-hint__t">Pick all that apply</span><button type="button" class="cta" data-chat-next${picked[0] ? '' : ' disabled'}>Continue ${ARROW}</button></div>` : '');
     }
     if (s.type === 'review') {
-      const rows = st.hist.map((h) => `<div class="chat-row"><dt>${STEPS[h].label || h}</dt><dd>${esc(shown(h))}</dd><button type="button" data-chat-edit="${h}" aria-label="Change ${esc((STEPS[h].label || h).toLowerCase())}">Change</button></div>`).join('');
+      const rows = st.hist.map((h) => `<div class="chat-row"><dt>${labelOf(h)}</dt><dd>${esc(shown(h))}</dd><button type="button" data-chat-edit="${h}" aria-label="Change ${esc(labelOf(h).toLowerCase())}">Change</button></div>`).join('');
       return `<div class="chat-review"><dl>${rows}</dl></div>` +
         `<div class="chat-actions"><button type="button" class="cta" data-chat-submit>Send to Mattia ${ARROW}</button><button type="button" class="chat-btn" data-chat-restart>Start over</button><span class="chat-err" role="alert"></span></div>`;
     }
@@ -244,7 +248,7 @@ export function initChat(root: HTMLElement) {
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); done(); })
       .catch(() => {
         st.sending = false; btn.disabled = false; btn.innerHTML = `Try again ${ARROW}`;
-        const body = FLOW.slice(0, -1).filter((id) => st.a[STEPS[id].key!]).map((id) => `${STEPS[id].label}: ${st.a[STEPS[id].key!]}`).join('\n');
+        const body = FLOW.slice(0, -1).filter((id) => st.a[STEPS[id].key!]).map((id) => `${labelOf(id)}: ${st.a[STEPS[id].key!]}`).join('\n');
         $('.chat-err', ans)!.innerHTML = `That didn't go through. Try again, or <a href="mailto:hi@thisismattia.com?subject=${encodeURIComponent(`New enquiry: ${st.a.name}`)}&body=${encodeURIComponent(body)}">email me your answers</a>.`;
       })
       .finally(() => clearTimeout(timer));
