@@ -4,9 +4,8 @@
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
 const WORK: [string, string][] = [
-  ['pm-range', 'pure-melt'], ['pp-tiles', 'precious-plastic'], ['mg-marino', 'maggese'], ['gg-box', 'genki-greens'],
-  ['pm-boxes', 'pure-melt'], ['pp-chair', 'precious-plastic'], ['gg-tray', 'genki-greens'], ['pm-phone', 'pure-melt'],
-];
+  ['pm-range', 'pure-melt'], ['pp-tiles', 'precious-plastic'], ['pm-boxes', 'pure-melt'], ['mg-marino', 'maggese'], ['gg-box', 'genki-greens'],
+]; // vertical, 1000x1600
 const SECONDS = 5, CLOSE = 0.8, CELL = 4; // per image; time to close (and to open again); css px per pixel
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const f1 = (v: number) => v.toFixed(4);
@@ -19,7 +18,7 @@ uniform sampler2D tMap; uniform vec2 uRes; uniform float uDpr, uF, uText, uTime;
 float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
 float bayer(vec2 c){ float s = 0.; for (int i = 0; i < 3; i++) { vec2 b = mod(floor(c / pow(2., float(2 - i))), 2.); s += (2. * b.x + 3. * b.y - 4. * b.x * b.y) * pow(4., float(i)); } return (s + .5) / 64.; }
-vec2 cover(vec2 px){ float ra = uRes.x / uRes.y; vec2 fit = ra > .75 ? vec2(1., .75 / ra) : vec2(ra / .75, 1.), uv = px / uRes; return (vec2(uv.x, 1. - uv.y) - .5) * fit + .5; }
+vec2 cover(vec2 px){ float ra = uRes.x / uRes.y; vec2 fit = ra > .625 ? vec2(1., .625 / ra) : vec2(ra / .625, 1.), uv = px / uRes; return (vec2(uv.x, 1. - uv.y) - .5) * fit + .5; }
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr, cell = floor(px / ${f1(CELL)}), c = (cell + .5) * ${f1(CELL)};
   float d = bayer(cell);

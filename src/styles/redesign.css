@@ -397,9 +397,18 @@ a.ship:hover { color: var(--text); }
 @media (prefers-reduced-motion: no-preference) { .cta--main:hover .cta-gap::before, .cta--main:focus-visible .cta-gap::before { animation: cta-talk .85s cubic-bezier(.45, 0, .55, 1) infinite alternate; } }
 @keyframes cta-talk { from { background-position-x: calc(50% - 10.5px); } to { background-position-x: calc(50% + 17.5px); } }
 .cta--main:hover .cta-gap, .cta--main:focus-visible .cta-gap { width: 40px; transition: width .75s linear(0, .5 12%, 1.06 28%, .985 44%, 1.004 62%, 1); }
-/* no hover on phones: the two words are always talking */
-@media (hover: none), (max-width: 760px) { .cta--main .cta-gap { width: 40px; } }
-@media (hover: none) and (prefers-reduced-motion: no-preference), (max-width: 760px) and (prefers-reduced-motion: no-preference) { .cta--main .cta-gap::before { animation: cta-talk .85s cubic-bezier(.45, 0, .55, 1) infinite alternate; } }
+/* no hover on phones: on a loop the words part, talk for a while and close again */
+@media (hover: none) and (prefers-reduced-motion: no-preference), (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .cta--main .cta-gap { animation: cta-open 6.4s infinite; }
+  .cta--main .cta-gap::before { animation: cta-talk .8s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+}
+@keyframes cta-open {
+  0%, 20% { width: 8px; }
+  20% { animation-timing-function: linear(0, .5 12%, 1.06 28%, .985 44%, 1.004 62%, 1); }
+  32%, 82% { width: 40px; }
+  82% { animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { width: 8px; }
+}
 @media (prefers-reduced-motion: reduce) { .cta-gap, .cta--main:hover .cta-gap { transition: none; } }
 
 /* Testimonials: brighten on hover */
