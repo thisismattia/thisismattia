@@ -392,13 +392,12 @@ a.ship:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .cta-line .lit { display: none; } }
 /* Four dashes (same as the stroke) stretch from the middle and tie the two words together */
 .cta-gap { position: relative; width: 8px; height: 1px; transition: width .35s cubic-bezier(.4, 0, .2, 1); }
-.cta-gap svg { position: absolute; left: 7.5px; top: -7px; width: calc(100% - 15px); height: 17px; overflow: visible; }
-.cta-gap path { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-dasharray: 4 3; }
+.cta-gap::before { content: ''; position: absolute; left: 7.5px; right: 7.5px; top: 1px; height: 1px; background: linear-gradient(90deg, transparent 1.5px, currentColor 1.5px 5.5px, transparent 5.5px) calc(50% + 3.5px) 0 / 7px 1px repeat-x; }
+/* on hover the dashes go back and forth between the two words */
+@media (prefers-reduced-motion: no-preference) { .cta--main:hover .cta-gap::before, .cta--main:focus-visible .cta-gap::before { animation: cta-talk .85s cubic-bezier(.45, 0, .55, 1) infinite alternate; } }
+@keyframes cta-talk { from { background-position-x: calc(50% - 10.5px); } to { background-position-x: calc(50% + 17.5px); } }
 .cta--main:hover .cta-gap, .cta--main:focus-visible .cta-gap { width: 40px; transition: width .75s linear(0, .5 12%, 1.06 28%, .985 44%, 1.004 62%, 1); }
-@media (prefers-reduced-motion: reduce) {
-  .cta-gap svg { display: none; }
-  .cta-gap::before { content: ''; position: absolute; left: 7.5px; right: 7.5px; top: 1px; height: 1px; background: linear-gradient(90deg, transparent 1.5px, currentColor 1.5px 5.5px, transparent 5.5px) calc(50% + 3.5px) 0 / 7px 1px repeat-x; }
-  .cta-gap, .cta--main:hover .cta-gap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cta-gap, .cta--main:hover .cta-gap { transition: none; } }
 
 /* Testimonials: brighten on hover */
 .quote blockquote, .who span { transition: color .35s ease; }
@@ -602,17 +601,20 @@ a.ship:hover { color: var(--text); }
 /* Phone: tab bar on top, sections side by side (swipe or tap), home = intro over a drifting wall of work */
 .mtop, .wall, .snap { display: none; }
 @media (max-width: 760px) {
-  :root { --bar: 93px; }
-  /* name stays top left, the tabs scroll on their own row below it */
-  .mtop { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--bar); box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-  .mtabs { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; gap: 24px; padding: 0 28px; overflow-x: auto; scrollbar-width: none; }
+  :root { --bar: 60px; }
+  /* One row: the name stays top left, the tabs scroll sideways and slide under it */
+  .mtop { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--bar); box-sizing: border-box; display: block; background: var(--bg); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .mtrack { position: relative; display: flex; align-items: center; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   /* tabs fade out at the right edge: there's more */
-  .mtabs { -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); }
-  .mtabs::-webkit-scrollbar { display: none; }
-  .mtabs a { flex: none; padding: 14px 0; color: var(--muted); text-decoration: none; transition: color .25s; }
-  .mtabs a[aria-current='true'] { color: var(--text); }
-  .mtabs-name { flex: none; align-self: flex-start; padding: 16px 28px 4px; font-family: 'Bernini Ink', Georgia, serif; font-size: 20px; line-height: 26px; color: var(--text); text-decoration: none; }
-  .mtabs a:last-child { margin-right: 32px; }
+  .mtrack { -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); }
+  .mtrack::-webkit-scrollbar { display: none; }
+  .mtabs { flex: none; display: flex; align-items: center; gap: 22px; padding-left: 24px; }
+  .mtabs a { flex: none; padding: 18px 0 16px; line-height: 26px; color: #747474; text-decoration: none; transition: color .25s; }
+  .mtabs a[aria-current='true'] { color: #fff; }
+  .mtabs-name { flex: none; position: sticky; left: 0; z-index: 1; padding: 17px 0 17px 28px; font-family: 'Bernini Ink', Georgia, serif; font-size: 20px; line-height: 26px; color: var(--text); text-decoration: none; background: var(--bg); }
+  .mtabs-name::after { content: ''; position: absolute; inset: 0 auto 0 calc(100% - 1px); width: 23px; background: linear-gradient(to right, var(--bg) 20%, rgba(14, 14, 14, 0)); pointer-events: none; }
+  /* room for the last tab to reach the name */
+  .mtabs a:last-child { margin-right: 100vw; }
 
   .cols { flex-direction: row; height: 100vh; height: 100dvh; padding-top: var(--bar); overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .cols::-webkit-scrollbar { display: none; }
@@ -644,6 +646,15 @@ a.ship:hover { color: var(--text); }
   .wall a { display: block; padding-bottom: 10px; }
   .wall img { width: 100%; height: auto; border-radius: 10px; }
   @keyframes wall { to { transform: translateY(-50%); } }
+
+  /* other home walls being tried out (scripts/home-lab.ts) */
+  .wall.is-lab { display: block; position: relative; touch-action: pan-x; }
+  .wall.is-lab { margin-left: -28px; margin-right: -28px; }
+  .wall.is-lab .wall-col { display: none; }
+  .wall canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  .lab-pick { position: absolute; z-index: 4; left: 28px; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px); display: flex; background: var(--bg); border: 1px solid rgba(255, 255, 255, .16); font-size: 13px; }
+  .lab-pick a { padding: 7px 13px; color: var(--muted); text-decoration: none; }
+  .lab-pick a.is-on { color: var(--accent); }
 
   .stack-end { padding: 16px; }
   .chat { height: 100%; }
@@ -677,3 +688,6 @@ a.ship:hover { color: var(--text); }
   .chat-row dd { max-height: 36px; }
   .chat.is-review .chat-actions { position: sticky; bottom: 0; margin-top: 0; padding: 12px 0 2px; background: var(--bg); }
 }
+
+/* Work card headings: sans, a step up from the text */
+.card .card-title { font-family: 'Geist Sans', sans-serif; font-size: 19px; line-height: 26px; font-weight: 500; letter-spacing: -.01em; }

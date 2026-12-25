@@ -93,7 +93,7 @@ const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" ar
 const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="currentColor"/></svg>';
 ---
 <Redesign>
-  <header class="mtop">
+  <header class="mtop"><div class="mtrack">
   <a href="#home" class="mtabs-name" aria-current="true">Mattia Bernini</a>
   <nav class="mtabs" aria-label="Sections">
     <a href="#work">Work</a>
@@ -102,7 +102,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     <a href="#resume">Resume</a>
     <a href="#chat">Contact</a>
   </nav>
-  </header>
+  </div></header>
   <main class="cols stack">
     <canvas class="stack-bg" data-stack-bg aria-hidden="true"></canvas>
     <aside id="home" class="col side" aria-label="About Mattia">
@@ -326,22 +326,31 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     });
 
     // Phone: sections sit side by side, one screen each. Tabs and swipes move between them; the tab bar follows.
-    const bar = document.querySelector<HTMLElement>('.mtabs');
+    const bar = document.querySelector<HTMLElement>('.mtrack');
     if (bar && stackScroller) {
       const phone = matchMedia('(max-width: 760px)');
-      const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.mtop a')]; // the name (home) first, then the tabs under it
+      const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.mtop a')]; // the name (home) first, then the tabs next to it
       const panels = tabs.map((t) => document.querySelector<HTMLElement>(t.hash)!);
       let cur = 0;
       const mark = (i: number) => {
         if (i === cur) return; cur = i;
         tabs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
-        bar.scrollTo({ left: i ? tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2 : 0, behavior: 'smooth' });
       };
+      // The open section's tab sits right next to the name; the ones before it have slid under the name.
+      // It follows the swipe, finger and all. Scrolled by hand to look further, it glides back after a moment.
+      let back = 0;
+      const follow = (smooth = false) => {
+        const at = Math.max(0, stackScroller.scrollLeft / stackScroller.clientWidth - 1), i = Math.min(tabs.length - 2, Math.floor(at));
+        const x = (k: number) => tabs[Math.min(k, tabs.length - 1)].offsetLeft - tabs[1].offsetLeft;
+        bar.scrollTo({ left: x(i + 1) + (x(i + 2) - x(i + 1)) * (at - i), behavior: smooth ? 'smooth' : 'instant' });
+      };
+      const byHand = () => { clearTimeout(back); back = window.setTimeout(() => follow(true), 2200); };
+      for (const ev of ['touchstart', 'touchmove', 'wheel']) bar.addEventListener(ev, byHand, { passive: true });
       const goTo = (i: number, smooth = true) => stackScroller.scrollTo({ left: i * stackScroller.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
       stackScroller.addEventListener('scroll', () => {
         if (!phone.matches) return;
         const at = stackScroller.scrollLeft / stackScroller.clientWidth;
-        mark(Math.round(at));
+        mark(Math.round(at)); clearTimeout(back); follow();
         stackScroller.classList.toggle('is-sliding', Math.abs(at - Math.round(at)) > 0.004);
       }, { passive: true });
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
@@ -355,6 +364,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       });
       const from = panels.findIndex((p) => '#' + p.id === location.hash);
       if (phone.matches && from > 0) goTo(from, false);
+
+      // Trying other home walls: ?home=1..4 (scripts/home-lab.ts). Without it the drifting wall stays.
+      const lab = new URLSearchParams(location.search).get('home'), wall = document.querySelector<HTMLElement>('.wall');
+      if (phone.matches && lab && wall) import('../scripts/home-lab').then((m) => m.initHomeLab(wall, +lab, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98));
 
       // Swipe hint: on every load Work bounces in over the home (which stays put) and the tabs bounce with it.
       // Two smaller reminders follow, until the first swipe or tap on a tab.
