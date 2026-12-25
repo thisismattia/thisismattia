@@ -1,5 +1,5 @@
-// Phone home: one piece of work at a time fills the screen behind the intro, standing still. The top stays dark
-// and dithered so the text reads. To change, the dither gets denser until it's almost closed, and opens on the next image.
+// Phone home: one piece of work at a time fills the screen behind the intro, standing still, always seen
+// through a drifting dither: thin over the image, dark and thick behind the text. To change, the dither gets denser until it's almost closed, and opens on the next image.
 // Tap to open the case.
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
@@ -27,12 +27,14 @@ void main(){
   float shut = clamp((abs(uF) - ${f1(0.5 - CLOSE / SECONDS)}) / ${f1(CLOSE / SECONDS)}, 0., 1.); // 0 open, 1 closed: the image changes there
   float top = 1. - smoothstep(uText + 6., uText + 130., px.y);             // the part behind the text
   // how many pixels are black
-  float dense = max(clamp(shut * (1.02 - .2 * cloud), 0., .95), top * (.4 + .3 * cloud));
+  // always some: thin and drifting over the image, thicker behind the text, almost closed at the change
+  float rest = mix(max(.05, -.03 + .36 * cloud), .4 + .3 * cloud, top);
+  float dense = mix(rest, .95 - .12 * cloud, shut);
   // what shows between them: the image, in pixels where it's dense
   vec3 full = texture(tMap, cover(px)).rgb, low = textureLod(tMap, cover(c), 2.5).rgb;
   vec3 img = mix(full, floor(low * 4. + d) / 4., smoothstep(0., .4, max(shut, top)));
   img *= mix(1., .2, top) * mix(1., .75, shut);
-  o = vec4(d < dense ? vec3(.055) : max(img, vec3(.055)), 1.);
+  o = vec4(d < dense ? mix(vec3(.055), max(low * .42, vec3(.055)), (1. - top) * (1. - smoothstep(0., .5, shut))) : max(img, vec3(.055)), 1.);
 }`;
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
