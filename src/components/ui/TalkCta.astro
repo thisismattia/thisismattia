@@ -1,6 +1,6 @@
 ---
 // Main CTA. The dashed stroke is an SVG so a brighter stretch (~16% of it) can travel clockwise.
-// On hover the words part and a dashed line stretches between them.
+// On hover the words part and a dashed line stretches between them and talks (src/scripts/talk.ts).
 interface Props { href: string }
 const { href } = Astro.props;
 ---
@@ -11,5 +11,8 @@ const { href } = Astro.props;
     </mask>
     <rect class="base" /><rect class="lit" mask="url(#cta-run)" />
   </svg>
-  <span>Let's</span><span class="cta-gap" aria-hidden="true"></span><span>talk</span>
+  <span>Let's</span><span class="cta-gap" aria-hidden="true"><svg><path /></svg></span><span>talk</span>
 </a>
+<script>
+  import '../../scripts/talk';
+</script>

@@ -392,9 +392,13 @@ a.ship:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .cta-line .lit { display: none; } }
 /* Four dashes (same as the stroke) stretch from the middle and tie the two words together */
 .cta-gap { position: relative; width: 8px; height: 1px; transition: width .35s cubic-bezier(.4, 0, .2, 1); }
-.cta-gap::before { content: ''; position: absolute; left: 7.5px; right: 7.5px; top: 1px; height: 1px; background: linear-gradient(90deg, transparent 1.5px, currentColor 1.5px 5.5px, transparent 5.5px) calc(50% + 3.5px) 0 / 7px 1px repeat-x; }
+.cta-gap svg { position: absolute; left: 7.5px; top: -7px; width: calc(100% - 15px); height: 17px; overflow: visible; }
+.cta-gap path { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-dasharray: 4 3; }
 .cta--main:hover .cta-gap, .cta--main:focus-visible .cta-gap { width: 40px; transition: width .75s linear(0, .5 12%, 1.06 28%, .985 44%, 1.004 62%, 1); }
-@media (prefers-reduced-motion: reduce) { .cta-gap, .cta--main:hover .cta-gap { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cta-gap svg { display: none; }
+  .cta-gap::before { content: ''; position: absolute; left: 7.5px; right: 7.5px; top: 1px; height: 1px; background: linear-gradient(90deg, transparent 1.5px, currentColor 1.5px 5.5px, transparent 5.5px) calc(50% + 3.5px) 0 / 7px 1px repeat-x; }
+  .cta-gap, .cta--main:hover .cta-gap { transition: none; } }
 
 /* Testimonials: brighten on hover */
 .quote blockquote, .who span { transition: color .35s ease; }
