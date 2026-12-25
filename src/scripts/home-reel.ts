@@ -25,7 +25,7 @@ void main(){
   float d = bayer(cell);
   float cloud = .65 * n(cell / 30. + vec2(uTime * .4, -uTime * .15)) + .35 * n(cell / 12. - uTime * .3);
   float shut = clamp((abs(uF) - ${f1(0.5 - CLOSE / SECONDS)}) / ${f1(CLOSE / SECONDS)}, 0., 1.); // 0 open, 1 closed: the image changes there
-  float top = 1. - smoothstep(uText - 30., uText + 130., px.y);             // the part behind the text
+  float top = 1. - smoothstep(uText + 6., uText + 130., px.y);             // the part behind the text
   // how many pixels are black
   float dense = max(clamp(shut * (1.02 - .2 * cloud), 0., .95), top * (.4 + .3 * cloud));
   // what shows between them: the image, in pixels where it's dense
@@ -54,7 +54,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
   wall.classList.add('is-reel'); wall.replaceChildren(gl.canvas);
 
   const draw = (t: number) => { u.uTime.value = t; renderer.render({ scene: mesh }); };
-  const intro = [...wall.parentElement!.querySelectorAll<HTMLElement>(':scope > p:not(.clock)')].pop()!;
+  const intro = wall.parentElement!.querySelector<HTMLElement>('.intro-phone')!;
   const size = () => {
     const W = wall.clientWidth, H = wall.clientHeight; if (!W || !H) return;
     renderer.setSize(W, H); u.uRes.value = [W, H];
