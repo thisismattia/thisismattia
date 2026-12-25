@@ -649,7 +649,7 @@ a.ship:hover { color: var(--text); }
 
   /* one image at a time (scripts/home-reel.ts) */
   .wall.is-reel { display: block; position: relative; margin: -40px -28px -24px; touch-action: pan-x;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px); mask-image: linear-gradient(to bottom, transparent, #000 32px); }
   .wall.is-reel .wall-col { display: none; }
   .wall canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 
