@@ -51,7 +51,7 @@ const STEPS: Record<string, Step> = {
     options: opts(["My site isn't converting", 'Launching a new brand', 'Redesigning my site', 'I need a senior design partner', 'Something else']) },
   help: { type: 'choice', key: 'help', grid: true, multi: true, none: 'Not sure yet', label: 'Looking for',
     q: () => 'Where can I help most?',
-    options: opts(['Strategy & positioning', 'Brand identity', 'Web design & development', 'Not sure yet']) },
+    options: opts(['Strategy & positioning', 'Brand identity', 'Website & development', 'Not sure yet']) },
   stage: { type: 'choice', key: 'stage', grid: true, label: 'Stage',
     q: () => 'Where are you at right now?',
     options: opts(['Just an idea', 'About to launch', 'Live and growing', 'Time for a rebrand']) },
