@@ -647,14 +647,11 @@ a.ship:hover { color: var(--text); }
   .wall img { width: 100%; height: auto; border-radius: 10px; }
   @keyframes wall { to { transform: translateY(-50%); } }
 
-  /* other home walls being tried out (scripts/home-lab.ts) */
-  .wall.is-lab { display: block; position: relative; touch-action: pan-x; }
-  .wall.is-lab { margin-left: -28px; margin-right: -28px; }
-  .wall.is-lab .wall-col { display: none; }
+  /* one image at a time (scripts/home-reel.ts) */
+  .wall.is-reel { display: block; position: relative; margin: -40px -28px -24px; touch-action: pan-x;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px); mask-image: linear-gradient(to bottom, transparent, #000 48px); }
+  .wall.is-reel .wall-col { display: none; }
   .wall canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-  .lab-pick { position: absolute; z-index: 4; left: 28px; bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px); display: flex; background: var(--bg); border: 1px solid rgba(255, 255, 255, .16); font-size: 13px; }
-  .lab-pick a { padding: 7px 13px; color: var(--muted); text-decoration: none; }
-  .lab-pick a.is-on { color: var(--accent); }
 
   .stack-end { padding: 16px; }
   .chat { height: 100%; }

@@ -365,13 +365,14 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const from = panels.findIndex((p) => '#' + p.id === location.hash);
       if (phone.matches && from > 0) goTo(from, false);
 
-      // Trying other home walls: ?home=1..4 (scripts/home-lab.ts). Without it the drifting wall stays.
-      const lab = new URLSearchParams(location.search).get('home'), wall = document.querySelector<HTMLElement>('.wall');
-      if (phone.matches && lab && wall) import('../scripts/home-lab').then((m) => m.initHomeLab(wall, +lab, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98));
-      // On a computer the same link opens the phone version in a phone-sized frame.
-      if (!phone.matches && lab && self === top) {
+      // Home: one piece of work at a time, built from pixels and back (scripts/home-reel.ts). The image wall stays as the fallback.
+      const wall = document.querySelector<HTMLElement>('.wall'), preview = new URLSearchParams(location.search).has('home');
+      if (phone.matches && wall) import('../scripts/home-reel').then((m) => m.initHomeReel(wall, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98));
+
+      // ?home on a computer opens the phone version in a phone-sized frame.
+      if (!phone.matches && preview && self === top) {
         const box = document.createElement('div'); box.className = 'lab-phone';
-        box.innerHTML = `<iframe src="/?home=${+lab}" title="Phone preview"></iframe>`;
+        box.innerHTML = `<iframe src="/" title="Phone preview"></iframe>`;
         document.body.append(box);
       }
 
