@@ -746,3 +746,7 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
 .dswipe svg { flex: none; margin: -4px -5px 0 0; }
 .dswipe span { margin-top: 9px; padding: 3px 9px 4px; border-radius: 4px; background: var(--accent); color: #0e0e0e; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; }
 @media (max-width: 760px) { .dswipe { display: none; } }
+.ld-c { position: relative; display: inline-block; white-space: pre; }
+.ld-c[data-g] { color: transparent; }
+.ld-c[data-g]::after { content: attr(data-g); position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: var(--pixel); color: rgba(255,255,255,.85); }
+.ld-c.is-hot[data-g]::after { color: var(--accent); }
