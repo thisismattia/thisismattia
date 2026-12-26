@@ -89,12 +89,8 @@ const education = [
   ['BA (Hons) Graphic Design', 'Greenwich University (2010–2011)'],
 ];
 
-// Loader tiles: the four Work posters (they fly into their cards) mixed with work shots from the wall.
-const ldWall = ['pm-pure', 'gg-phone', 'pp-fund', 'mg-chef', 'pp-patch', 'pm-range'];
-const ldTiles = [
-  { src: `/images/wall/xl/${ldWall[0]}.webp`, card: '' }, { src: work[0].img, card: '0' }, { src: `/images/wall/xl/${ldWall[1]}.webp`, card: '' }, { src: work[2].img, card: '2' }, { src: `/images/wall/xl/${ldWall[2]}.webp`, card: '' },
-  { src: work[1].img, card: '1' }, { src: `/images/wall/xl/${ldWall[3]}.webp`, card: '' }, { src: `/images/wall/xl/${ldWall[4]}.webp`, card: '' }, { src: work[3].img, card: '3' }, { src: `/images/wall/xl/${ldWall[5]}.webp`, card: '' },
-];
+// Loader: work shots for the exploding grid (the Work posters are read from the cards themselves).
+const ldPool = ['gg-phone', 'pm-pure', 'pp-fund', 'mg-chef', 'pp-patch', 'pm-range', 'gg-greens', 'pm-almond', 'pp-map', 'mg-dish', 'pm-boxes'];
 const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 5H4.5a3 3 0 000 6h2M9.5 5h2a3 3 0 010 6h-2M5.5 8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="currentColor"/></svg>';
 ---
@@ -103,7 +99,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
   <script is:inline>if (matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('is-hinting');</script>
   {/* Desktop loader: once per visit (or with ?loader), before first paint */}
   <script is:inline>try { if (matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches && (location.search.includes('loader') || !sessionStorage.getItem('ld')) && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('ld-on'); } catch (e) {}</script>
-  <div class="ld" aria-hidden="true"><canvas class="ld-bg" data-ld-bg></canvas>{ldTiles.map((t) => <div class="ld-tile" data-card={t.card}><img src={t.src} alt="" decoding="async" /><i></i></div>)}</div>
+  <div class="ld" aria-hidden="true" data-pool={ldPool.join(',')}><canvas class="ld-bg" data-ld-bg></canvas></div>
   <header class="mtop"><div class="mtrack">
   <a href="#home" class="mtabs-name" aria-current="true">Mattia Bernini</a>
   <nav class="mtabs" aria-label="Sections">
@@ -271,9 +267,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     initCursor();
     document.querySelectorAll<HTMLElement>('[data-spread]').forEach(initSpread);
 
-    // Load. Desktop, first visit: the name stays put, a grid of work fills the stage, the four Work posters fly into
-    // their cards while the rest of the interface builds, then the other columns open out like an accordion.
-    // Otherwise (or on later visits) only the accordion runs.
+    // Load. Desktop, first visit: the name stays put; a pile of work explodes into an elastic grid (columns lag
+    // behind each other, outer ones most), drifts up, then implodes: the two Work cards on screen take their place
+    // while the rest of the interface builds, then the other columns open out like an accordion.
+    // Otherwise (or on later visits) only the accordion runs. ?loader replays it.
     {
       const cols = Array.from(document.querySelectorAll<HTMLElement>('.cols > section.col'));
       const desk = matchMedia('(min-width: 761px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -290,54 +287,71 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const sideBits = Array.from(side.querySelectorAll<HTMLElement>(':scope > :not(h1):not(.wall):not(canvas)'));
         const head = workCol.querySelector<HTMLElement>('.col-head')!, cards = Array.from(workCol.querySelectorAll<HTMLElement>('.card'));
         const media = cards.map((c) => c.querySelector<HTMLElement>('.card-media')!), bodies = cards.map((c) => c.querySelector<HTMLElement>('.card-body')!);
-        const tiles = Array.from(ld.querySelectorAll<HTMLElement>('.ld-tile'));
-        // grid: 5 x 2 portrait posters centred in the stage right of the intro
-        const x0 = side.getBoundingClientRect().right, vw = innerWidth, vh = innerHeight;
-        const th = Math.min(vh * 0.36, ((vw - x0) * 0.8 - 4 * 14) / 5 / 0.68), tw = th * 0.68, gap = 14;
-        const gx = x0 + (vw - x0 - (5 * tw + 4 * gap)) / 2, gy = (vh - (2 * th + gap)) / 2;
-        tiles.forEach((t, i) => gsap.set(t, { left: gx + (i % 5) * (tw + gap), top: gy + Math.floor(i / 5) * (th + gap), width: tw, height: th }));
+        // the cards on screen, and the poster each shows
+        const vh = innerHeight, vw = innerWidth;
+        const shown = media.filter((m) => m.getBoundingClientRect().top < vh);
+        const poster = (m: HTMLElement) => { const v = m.querySelector<HTMLVideoElement>('video'); return v?.poster || m.querySelector('img')?.getAttribute('src') || ''; };
+        // full-screen dither under the grid; the name copied on top of it, exactly over the real one
+        const ldBg = ld.querySelector<HTMLCanvasElement>('[data-ld-bg]');
+        if (ldBg) initDither(ldBg, { host: ld, shape: 'field', pixel: 3 });
+        const h1 = side.querySelector<HTMLElement>('h1')!, hr = h1.getBoundingClientRect(), hs = getComputedStyle(h1);
+        const nm = h1.cloneNode(true) as HTMLElement;
+        Object.assign(nm.style, { position: 'absolute', margin: '0', left: `${hr.left}px`, top: `${hr.top}px`, width: `${hr.width}px`, font: hs.font, letterSpacing: hs.letterSpacing, color: hs.color, zIndex: '3' });
+        nm.querySelectorAll('a').forEach((a) => { a.style.textDecoration = 'none'; a.style.color = 'inherit'; });
+        ld.appendChild(nm);
+        // the grid: 7 x 4 tiles on the inside of a sphere around the viewer (concave, edges leaning in), full screen
+        const pool = (ld.dataset.pool || '').split(',').map((n) => `/images/wall/xl/${n}.webp`);
+        const C = 7, R = 4, P = vw * 0.72;                 // perspective = sphere radius: the centre tile is true size
+        const tw = vw / 7.6, th = Math.min(tw * 1.12, (vh - 5 * tw * 0.1) / 4), gap = tw * 0.1;
+        const yaw = 2 * Math.atan((tw + gap) / 2 / P) * 180 / Math.PI, pitch = 2 * Math.atan((th + gap) / 2 / P) * 180 / Math.PI;
+        const sph = document.createElement('div'); sph.className = 'ld-sph'; ld.style.perspective = `${P}px`; ld.insertBefore(sph, nm);
+        const special = new Map<number, number>(shown.map((_, i) => [i ? 2 * C + 4 : C + 2, i])); // near the middle
+        const tiles: HTMLElement[] = [], fly: { el: HTMLElement; to: number }[] = [];
+        let k = 0;
+        for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+          const idx = r * C + c, sp = special.get(idx);
+          const pos = document.createElement('div'); pos.className = 'ld-pos';
+          Object.assign(pos.style, { width: `${tw}px`, height: `${th}px`, left: `${(vw - tw) / 2}px`, top: `${(vh - th) / 2}px`,
+            transform: `translateZ(${P}px) rotateY(${(c - (C - 1) / 2) * -yaw}deg) rotateX(${(r - (R - 1) / 2) * pitch}deg)` });
+          const t = document.createElement('div'); t.className = 'ld-tile';
+          t.innerHTML = `<img src="${sp !== undefined ? poster(shown[sp]) : pool[k++ % pool.length]}" alt="" decoding="async">`;
+          pos.appendChild(t); sph.appendChild(pos); tiles.push(t);
+          t.dataset.d = String(Math.hypot(c - (C - 1) / 2, (r - (R - 1) / 2) * 1.3));
+          gsap.set(t, { z: -P * 5, autoAlpha: 0 });
+          if (sp !== undefined) fly.push({ el: t, to: sp });
+        }
         gsap.set([...sideBits, head, ...bodies], { autoAlpha: 0, y: 14 });
         gsap.set(media, { autoAlpha: 0 });
         gsap.set(rest, { autoAlpha: 0 });
-        // the dither texture runs across the whole screen while the loader plays
-        const ldBg = ld.querySelector<HTMLCanvasElement>('[data-ld-bg]');
-        if (ldBg) initDither(ldBg, { host: ld, shape: 'field', pixel: 3 });
-        // the name sits above the texture: a copy in the loader layer, exactly over the real one
-        const h1 = side.querySelector<HTMLElement>('h1')!, hr = h1.getBoundingClientRect(), hs = getComputedStyle(h1);
-        const nm = h1.cloneNode(true) as HTMLElement;
-        Object.assign(nm.style, { position: 'absolute', margin: '0', left: `${hr.left}px`, top: `${hr.top}px`, width: `${hr.width}px`,
-          font: hs.font, letterSpacing: hs.letterSpacing, color: hs.color, zIndex: '2' });
-        nm.querySelectorAll('a').forEach((a) => { a.style.textDecoration = 'none'; a.style.color = 'inherit'; });
-        ld.appendChild(nm);
         root.classList.remove('ld-on');
         const tl = gsap.timeline({ onComplete: () => { ld.remove(); gsap.set([...sideBits, head, ...bodies, ...media, ...rest], { clearProps: 'all' }); } });
         if (location.search.includes('ldslow')) tl.timeScale(0.2);
-        // 1. the grid pops in, out of order
-        tl.from(tiles, { autoAlpha: 0, scale: 0.86, y: 24, duration: 0.7, ease: 'expo.out', stagger: { each: 0.07, from: 'random' } }, 0.15);
-        // ...and while it holds, the wall shots flick through other work, like posters being shuffled
-        const pool = ['pm-almond', 'gg-greens', 'pp-map', 'mg-dish', 'pm-boxes', 'pm-pure', 'gg-phone', 'pp-fund', 'mg-chef', 'pp-patch', 'pm-range'].map((n) => `/images/wall/xl/${n}.webp`);
-        pool.forEach((u) => { const im = new Image(); im.src = u; });
-        tiles.filter((t) => !t.dataset.card).forEach((t, k) => {
-          const img = t.querySelector('img')!;
-          for (let j = 0; j < 4; j++) tl.call(() => { img.src = pool[(k * 3 + j) % pool.length]; }, [], 1.0 + j * 0.16 + k * 0.03);
+        const byD = [...tiles].sort((a, b) => +a.dataset.d! - +b.dataset.d!);
+        // 1. the formation comes in out of the depth, middle first, the edges last
+        tl.to(byD, { z: -P, autoAlpha: 1, duration: 1.4, ease: 'expo.out', stagger: 0.035 }, 0.15);
+        // ...and the whole sphere turns a touch, so it feels held
+        tl.fromTo(sph, { rotationY: 7, rotationX: -3 }, { rotationY: -3, rotationX: 1.5, duration: 2.6, ease: 'power2.inOut' }, 0.15);
+        // 2. implode: the rest falls back into the depth, outside first; the two Work posters leave for their cards
+        const flyEls = fly.map((f) => f.el);
+        tl.to([...byD].reverse().filter((t) => !flyEls.includes(t)), { z: -P * 6, autoAlpha: 0, duration: 0.8, ease: 'expo.in', stagger: 0.012 }, 2.0);
+        fly.forEach((f, i) => {
+          tl.add(() => {
+            const r = f.el.getBoundingClientRect(), m = media[f.to].getBoundingClientRect();
+            const flat = document.createElement('div'); flat.className = 'ld-flat'; flat.innerHTML = f.el.innerHTML;
+            Object.assign(flat.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+            ld.insertBefore(flat, nm); gsap.set(f.el, { autoAlpha: 0 }); flyEls.push(flat);
+            gsap.to(flat, { left: m.left, top: m.top, width: m.width, height: m.height, borderRadius: 14, duration: 1.15, ease: 'expo.inOut' });
+          }, 2.45 + i * 0.06);
         });
-        // 2. posters fly into their Work cards, the rest drop away
-        const fly = tiles.filter((t) => t.dataset.card), drop = tiles.filter((t) => !t.dataset.card);
-        tl.to(drop, { autoAlpha: 0, scale: 0.9, duration: 0.45, ease: 'power2.in', stagger: { each: 0.03, from: 'random' } }, 1.9);
-        fly.forEach((t, i) => {
-          const r = media[+t.dataset.card!].getBoundingClientRect();
-          tl.to(t, { left: r.left, top: r.top, width: r.width, height: r.height, borderRadius: 14, duration: 1.05, ease: 'expo.inOut' }, 1.95 + i * 0.05);
-        });
-        // 3. the interface builds around them (the full-screen texture hands over to the page's own)
-        if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 2.35);
-        tl.set(nm, { autoAlpha: 0 }, 3.05);
-        tl.to(sideBits, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05 }, 2.35);
-        tl.to(head, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 2.5);
-        tl.set(media, { autoAlpha: 1 }, 3.07);
-        tl.set(fly, { autoAlpha: 0 }, 3.09);
-        tl.to(bodies, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.06 }, 2.9);
-        // 4. then the other columns open out from behind Shipped, as before
-        tl.add(() => { gsap.set(rest, { autoAlpha: 1 }); accordion(rest[0], rest, 0); }, 2.85);
+        // 5. the interface builds around them; the full-screen texture hands over to the page's own
+        if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 2.9);
+        tl.to(sideBits, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05 }, 2.95);
+        tl.to(head, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 3.1);
+        tl.set(media, { autoAlpha: 1 }, 3.72);
+        tl.add(() => gsap.set([nm, ...ld.querySelectorAll('.ld-flat')], { autoAlpha: 0 }), 3.74);
+        tl.to(bodies, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.06 }, 3.45);
+        // 6. then the other columns open out from behind Shipped, as before
+        tl.add(() => { gsap.set(rest, { autoAlpha: 1 }); accordion(rest[0], rest, 0); }, 3.4);
       } else {
         root.classList.remove('ld-on'); ld?.remove();
         if (desk && cols.length) accordion(document.querySelector<HTMLElement>('.side')!, cols, 0.25);
