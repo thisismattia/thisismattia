@@ -308,13 +308,13 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const P = vw * 0.9; ld.style.perspective = `${P}px`;
         // the two on-screen Work posters sit either side of the middle
         const mid = Math.floor(R / 2) * C + Math.floor(C / 2);
-        const special = new Map<number, number>(shown.map((_, i) => [i ? mid + 1 : mid - C - 1, i]));
+        const special = new Map<number, number>(media.map((_, i) => [[mid - C - 1, mid + 1, mid + C - 2, mid + C + 2][i] ?? -1, i]));
         const tiles: HTMLElement[] = [], fly: { el: HTMLElement; to: number }[] = [];
         let k = 0;
         for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
           const idx = r * C + c, sp = special.get(idx);
           const t = document.createElement('div'); t.className = 'ld-tile';
-          t.innerHTML = `<img src="${sp !== undefined ? poster(shown[sp]) : pool[k++ % pool.length]}" alt="" decoding="async"><i class="ld-dk"></i><i class="ld-ht"></i>`;
+          t.innerHTML = `<img src="${sp !== undefined ? poster(media[sp]) : pool[k++ % pool.length]}" alt="" decoding="async"><i class="ld-dk"></i><i class="ld-ht"></i>`;
           const left = gx + c * (tw + gap), top = gy + r * (th + gap);
           Object.assign(t.style, { left: `${left}px`, top: `${top}px`, width: `${tw}px`, height: `${th}px` });
           ld.insertBefore(t, nm); tiles.push(t);
@@ -341,23 +341,38 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.25);
         // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
         const flyEls = fly.map((f) => f.el);
-        // the rest stack up behind the nearest cover, one after another, each settling slightly askew and folding away
+        // the rest gather behind the covers as small askew stacks: the upper half of the grid behind the two cards on
+        // screen, the lower half behind the two further down. Then each stack travels with its cover to the card.
         flyEls.forEach((el) => gsap.set(el, { zIndex: 5 }));
         const others = byD.filter((t) => !flyEls.includes(t));
         const at = (t: HTMLElement) => ({ L: parseFloat(t.style.left), T: parseFloat(t.style.top) });
-        const near = (t: HTMLElement) => { const a = at(t); return fly.reduce((b, f) => { const r = at(f.el); const d = Math.hypot(r.L - a.L, r.T - a.T); return d < b.d ? { d, f } : b; }, { d: Infinity, f: fly[0] }); };
-        others.map((t) => ({ t, ...near(t) })).sort((a, b) => b.d - a.d).forEach(({ t, f }, i) => {
-          const { L, T } = at(f.el);
-          tl.add(gsap.timeline()
-            .to(t, { left: L, top: T, width: tw, height: th, x: 0, y: 0, rotation: (Math.random() - 0.5) * 7, duration: 0.55, ease: 'expo.inOut' })
-            .to(t, { scaleY: 0.04, autoAlpha: 0, transformOrigin: '50% 0%', duration: 0.3, ease: 'power3.in' }, '-=0.08'), 2.1 + i * 0.013);
+        const upper = fly.filter((f) => f.to < 2), lower = fly.filter((f) => f.to >= 2).length ? fly.filter((f) => f.to >= 2) : upper;
+        const midY = gy + (R * (th + gap)) / 2;
+        const stacks = new Map<HTMLElement, HTMLElement[]>(fly.map((f) => [f.el, []]));
+        others.forEach((t) => {
+          const a = at(t), group = a.T + th / 2 < midY ? upper : lower;
+          const f = group.reduce((b, g) => { const r = at(g.el); const d = Math.hypot(r.L - a.L, r.T - a.T); return d < b.d ? { d, g } : b; }, { d: Infinity, g: group[0] }).g;
+          stacks.get(f.el)!.push(t);
         });
+        let n = 0;
+        stacks.forEach((list, cover) => {
+          const { L, T } = at(cover);
+          list.sort((a, b) => Math.hypot(at(b).L - L, at(b).T - T) - Math.hypot(at(a).L - L, at(a).T - T));
+          list.forEach((t, j) => {
+            const off = Math.min(j, 6);
+            tl.to(t, { left: L + (Math.random() - 0.5) * 10, top: T - off * 4, width: tw, height: th, x: 0, y: 0, rotation: (Math.random() - 0.5) * 8, zIndex: 2 + j % 3,
+              duration: 0.6, ease: 'expo.inOut' }, 2.1 + (n++) * 0.009);
+          });
+        });
+        // each cover flies to its card, its stack following a touch behind and tucking in under it
         fly.forEach((f, i) => {
           tl.add(() => {
             const m = media[f.to].getBoundingClientRect();
             gsap.to(f.el, { left: m.left, top: m.top, width: m.width, height: m.height, borderRadius: 14, duration: 1.15, ease: 'expo.inOut' });
             gsap.to(f.el.querySelectorAll('.ld-ht, .ld-dk'), { opacity: 0, duration: 0.9, ease: 'power2.inOut' });
-          }, 3.35 + i * 0.06);
+            stacks.get(f.el)!.forEach((t, j) => gsap.to(t, { left: m.left, top: m.top, width: m.width, height: m.height, rotation: 0, borderRadius: 14,
+              duration: 1.15, delay: 0.03 + j * 0.012, ease: 'expo.inOut', onComplete: () => gsap.set(t, { autoAlpha: 0 }) }));
+          }, 3.0 + i * 0.07);
         });
         // 5. the interface builds around them; the full-screen texture hands over to the page's own
         if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 3.80);
