@@ -298,6 +298,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const h1 = side.querySelector<HTMLElement>('h1')!;
         const nm = document.createElement('div'); nm.className = 'ld-title';
         nm.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini.</span></span><span class="ld-line ld-sans"><span>Senior Designer.</span></span>`;
+        // same size as the name in the side column; the role at the size of the intro text under it
+        const intro = side.querySelector<HTMLElement>(':scope > p');
+        nm.style.fontSize = getComputedStyle(h1).fontSize; nm.style.lineHeight = getComputedStyle(h1).lineHeight;
+        if (intro) { const st = nm.querySelector<HTMLElement>('.ld-sans')!; st.style.fontSize = getComputedStyle(intro).fontSize; st.style.lineHeight = getComputedStyle(intro).lineHeight; }
         ld.appendChild(nm);
         const lines = [...nm.querySelectorAll<HTMLElement>('.ld-line > span')];
         gsap.set(lines, { yPercent: 110 });
