@@ -725,11 +725,11 @@ a.ship:hover { color: var(--text); }
 
 /* Desktop loader (index): hidden UI until the script takes over; the formation lives in a fixed layer above the page */
 .ld { display: none; position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
-html.ld-on .ld, .ld:has(.ld-sph) { display: block; }
+html.ld-on .ld, .ld:has(.ld-tile) { display: block; }
 .ld-bg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 .ld-sph { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 1; }
 .ld-pos { position: absolute; transform-style: preserve-3d; }
-.ld-tile { position: absolute; inset: 0; overflow: hidden; background: #161616; backface-visibility: hidden; will-change: transform, opacity; }
+.ld-tile { position: absolute; overflow: hidden; background: #161616; z-index: 1; will-change: transform, opacity; }
 .ld-tile img, .ld-flat img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ld-flat { position: absolute; overflow: hidden; z-index: 2; }
 html.ld-on .cols > section.col, html.ld-on .side > :not(h1):not(.wall), html.ld-on .stack-bg { visibility: hidden; }
