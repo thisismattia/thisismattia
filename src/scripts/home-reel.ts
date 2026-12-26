@@ -1,13 +1,14 @@
-// Phone home: one piece of work at a time fills the screen behind the intro, standing still, always seen
-// through a drifting dither: thin over the image, dark and thick behind the text. To change, the dither gets denser until it's almost closed, and opens on the next image.
-// Tap to open the case.
+// Phone home: one piece of work at a time fills the screen behind the intro, standing still.
+// Seen through a fine, even halftone screen (like garcy.studio): every other 1.5px cell is darkened, the rest
+// shows the image slightly pixelated and dimmed, so the work stays readable. Darker behind the text.
+// To change, the whole screen dims and coarsens for a moment and opens on the next image. Tap to open the case.
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
 const WORK: [string, string][] = [
   ['pm-boxes', 'pure-melt'], ['gg-phone', 'genki-greens'], ['pp-patch', 'precious-plastic'], ['mg-chef', 'maggese'], ['pm-pure', 'pure-melt'],
   ['pp-bazar', 'precious-plastic'], ['pm-range', 'pure-melt'], ['pp-mould', 'precious-plastic'], ['pm-almond', 'pure-melt'], ['pp-fund', 'precious-plastic'], ['gg-greens', 'genki-greens'], ['mg-dish', 'maggese'],
 ]; // vertical, 1000x1600
-const SECONDS = 5, CLOSE = 0.8, CELL = 4; // per image; time to close (and to open again); css px per pixel
+const SECONDS = 5, CLOSE = 0.7, CELL = 1.5; // per image; time to close (and to open again); css px per halftone cell
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const f1 = (v: number) => v.toFixed(4);
 
@@ -16,25 +17,17 @@ in vec2 position; void main(){ gl_Position = vec4(position, 0., 1.); }`;
 const fragment = `#version 300 es
 precision highp float;
 uniform sampler2D tMap; uniform vec2 uRes; uniform float uDpr, uF, uText, uTime; out vec4 o;
-float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-float bayer(vec2 c){ float s = 0.; for (int i = 0; i < 3; i++) { vec2 b = mod(floor(c / pow(2., float(2 - i))), 2.); s += (2. * b.x + 3. * b.y - 4. * b.x * b.y) * pow(4., float(i)); } return (s + .5) / 64.; }
 vec2 cover(vec2 px){ float ra = uRes.x / uRes.y; vec2 fit = ra > .625 ? vec2(1., .625 / ra) : vec2(ra / .625, 1.), uv = px / uRes; return (vec2(uv.x, 1. - uv.y) - .5) * fit + .5; }
 void main(){
-  vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr, cell = floor(px / ${f1(CELL)}), c = (cell + .5) * ${f1(CELL)};
-  float d = bayer(cell);
-  float cloud = .65 * n(cell / 30. + vec2(uTime * .4, -uTime * .15)) + .35 * n(cell / 12. - uTime * .3);
+  vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   float shut = clamp((abs(uF) - ${f1(0.5 - CLOSE / SECONDS)}) / ${f1(CLOSE / SECONDS)}, 0., 1.); // 0 open, 1 closed: the image changes there
-  float top = 1. - smoothstep(uText + 6., uText + 130., px.y);             // the part behind the text
-  // how many pixels are black
-  // always some: thin and drifting over the image, thicker behind the text, almost closed at the change
-  float rest = mix(max(.05, -.03 + .36 * cloud), .4 + .3 * cloud, top);
-  float dense = mix(rest, .95 - .12 * cloud, shut);
-  // what shows between them: the image, in pixels where it's dense
-  vec3 full = texture(tMap, cover(px)).rgb, low = textureLod(tMap, cover(c), 2.5).rgb;
-  vec3 img = mix(full, floor(low * 4. + d) / 4., smoothstep(0., .4, max(shut, top)));
-  img *= mix(1., .2, top) * mix(1., .75, shut);
-  o = vec4(d < dense ? mix(vec3(.055), max(low * .42, vec3(.055)), (1. - top) * (1. - smoothstep(0., .5, shut))) : max(img, vec3(.055)), 1.);
+  float k = ${f1(CELL)} * mix(1., 3., smoothstep(.2, 1., shut));       // cell size, coarser while changing
+  vec2 cell = floor(px / k), block = floor(px / (2. * k));
+  float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
+  vec3 col = texture(tMap, cover((block + .5) * 2. * k)).rgb;              // the image, pixelated to the 2x2 block
+  float top = 1. - smoothstep(uText + 6., uText + 160., px.y);            // the part behind the text
+  float lift = mix(1., .42, top) * mix(1., .12, shut) + uTime * 0.;
+  o = vec4(max(col * mix(.2, .78, on) * lift, vec3(.055)), 1.);
 }`;
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
