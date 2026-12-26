@@ -370,8 +370,13 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       if (phone.matches && from > 0) goTo(from, false);
 
       // Home: one piece of work at a time, built from pixels and back (scripts/home-reel.ts). The image wall stays as the fallback.
+      // While home is in view the tab bar is see-through over the reel; it turns solid as the next section slides in.
+      const clearBar = () => {
+        const set = () => document.documentElement.classList.toggle('home-clear', stackScroller.scrollLeft < stackScroller.clientWidth * 0.5);
+        set(); stackScroller.addEventListener('scroll', set, { passive: true });
+      };
       const wall = document.querySelector<HTMLElement>('.wall'), preview = new URLSearchParams(location.search).has('home');
-      if (phone.matches && wall) import('../scripts/home-reel').then((m) => { if (!m.initHomeReel(wall, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98)) wall.classList.add('no-reel'); }).catch(() => wall.classList.add('no-reel'));
+      if (phone.matches && wall) import('../scripts/home-reel').then((m) => { if (m.initHomeReel(wall, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98)) clearBar(); else wall.classList.add('no-reel'); }).catch(() => wall.classList.add('no-reel'));
 
       // ?home on a computer opens the phone version in a phone-sized frame.
       if (!phone.matches && preview && self === top) {

@@ -4,7 +4,7 @@
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
 const WORK: [string, string][] = [
-  ['pm-pure', 'pure-melt'], ['gg-phone', 'genki-greens'], ['pp-fund', 'precious-plastic'], ['mg-chef', 'maggese'], ['pm-range', 'pure-melt'], ['pp-patch', 'precious-plastic'],
+  ['gg-phone', 'genki-greens'], ['pm-pure', 'pure-melt'], ['pp-fund', 'precious-plastic'], ['mg-chef', 'maggese'], ['pp-patch', 'precious-plastic'], ['pm-range', 'pure-melt'],
   ['gg-greens', 'genki-greens'], ['pm-almond', 'pure-melt'], ['pp-map', 'precious-plastic'], ['mg-dish', 'maggese'], ['pm-boxes', 'pure-melt'],
 ]; // vertical, 1000x1600
 const SECONDS = 5, CLOSE = 0.7, CELL = 1.5; // per image; time to close (and to open again); css px per halftone cell

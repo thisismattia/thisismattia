@@ -671,6 +671,13 @@ a.ship:hover { color: var(--text); }
   .side:has(.is-reel) > p { color: #fff; pointer-events: none; }
   .side:has(.is-reel) > p a { color: #fff; pointer-events: auto; }
   .wall.is-reel .wall-col { display: none; }
+  /* Home on the phone: the reel runs up behind a see-through tab bar; the bar turns solid once another section slides in */
+  .cols > .side:has(.is-reel) { margin-top: calc(-1 * var(--bar)); height: calc(100% + var(--bar)); padding-top: calc(28px + var(--bar)); }
+  .mtop, .mtabs-name { transition: background-color .35s, border-color .35s; }
+  .mtabs-name::after { transition: opacity .35s; }
+  .home-clear .mtop { background: transparent; border-bottom-color: transparent; }
+  .home-clear .mtabs-name { background: transparent; }
+  .home-clear .mtabs-name::after { opacity: 0; }
   .wall:not(.is-reel):not(.no-reel) .wall-col { visibility: hidden; } /* no flash of the image wall while the reel loads; shown only if the reel can't run */
   .wall canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 
