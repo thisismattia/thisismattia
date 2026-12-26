@@ -621,7 +621,8 @@ a.ship:hover { color: var(--text); }
   .mtrack { -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), #000 56px); }
   .mtrack::-webkit-scrollbar { display: none; }
   .mtabs { flex: none; display: flex; align-items: center; gap: 22px; padding-left: 24px; }
-  .mtabs a { flex: none; padding: 18px 0 16px; line-height: 26px; color: #747474; text-decoration: none; transition: color .25s; }
+  .mtabs a { flex: none; padding: 19px 0 15px; line-height: 26px; color: #747474; text-decoration: none; transition: color .25s; } /* baseline matches the name */
+  .mtabs a { will-change: opacity, filter; }
   .mtabs a[aria-current='true'] { color: #fff; }
   .mtabs-name { flex: none; position: sticky; left: 0; z-index: 1; padding: 17px 0 17px 28px; font-family: 'Bernini Ink', Georgia, serif; font-size: 20px; line-height: 26px; color: var(--text); text-decoration: none; background: var(--bg); }
   .mtabs-name::after { content: ''; position: absolute; inset: 0 auto 0 calc(100% - 1px); width: 23px; background: linear-gradient(to right, var(--bg) 20%, rgba(14, 14, 14, 0)); pointer-events: none; }

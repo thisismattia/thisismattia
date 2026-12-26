@@ -370,6 +370,19 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       if (phone.matches && from > 0) goTo(from, false);
 
       // Home: one piece of work at a time, built from pixels and back (scripts/home-reel.ts). The image wall stays as the fallback.
+      // Tabs that slide under the name fade out and blur, so they never show through it (the bar is see-through on home).
+      const track = document.querySelector<HTMLElement>('.mtrack'), nameEl = document.querySelector<HTMLElement>('.mtabs-name');
+      if (track && nameEl) {
+        const links = [...track.querySelectorAll<HTMLElement>('.mtabs a')];
+        const fade = () => {
+          const edge = nameEl.getBoundingClientRect().right;
+          links.forEach((a) => {
+            const t = Math.max(0, Math.min(1, (a.getBoundingClientRect().left - edge + 4) / 36));
+            a.style.opacity = t < 1 ? String(t) : ''; a.style.filter = t < 1 ? `blur(${((1 - t) * 6).toFixed(1)}px)` : '';
+          });
+        };
+        track.addEventListener('scroll', () => requestAnimationFrame(fade), { passive: true }); fade();
+      }
       // While home is in view the tab bar is see-through over the reel; it turns solid as the next section slides in.
       const clearBar = () => {
         const set = () => document.documentElement.classList.toggle('home-clear', stackScroller.scrollLeft < stackScroller.clientWidth * 0.5);
