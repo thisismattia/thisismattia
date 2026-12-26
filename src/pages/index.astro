@@ -314,7 +314,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
           const idx = r * C + c, sp = special.get(idx);
           const t = document.createElement('div'); t.className = 'ld-tile';
-          t.innerHTML = `<img src="${sp !== undefined ? poster(shown[sp]) : pool[k++ % pool.length]}" alt="" decoding="async">`;
+          t.innerHTML = `<img src="${sp !== undefined ? poster(shown[sp]) : pool[k++ % pool.length]}" alt="" decoding="async"><i class="ld-dk"></i><i class="ld-ht"></i>`;
           const left = gx + c * (tw + gap), top = gy + r * (th + gap);
           Object.assign(t.style, { left: `${left}px`, top: `${top}px`, width: `${tw}px`, height: `${th}px` });
           ld.insertBefore(t, nm); tiles.push(t);
@@ -334,6 +334,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const byD = [...tiles].sort((a, b) => +a.dataset.d! - +b.dataset.d!);
         // 1. the middle appears first, the rest fade in from the edges of the curve...
         tl.to(byD, { autoAlpha: 1, duration: 0.5, ease: 'power1.out', stagger: 0.012 }, 0.1);
+        // each one is revealed through the halftone, like the phone home: coarse and dark, settling to a faint screen
+        tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.1);
+        tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.1);
         // 2. ...and the whole formation pulls in until it's a flat, tight grid
         tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.25);
         // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
@@ -353,6 +356,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
           tl.add(() => {
             const m = media[f.to].getBoundingClientRect();
             gsap.to(f.el, { left: m.left, top: m.top, width: m.width, height: m.height, borderRadius: 14, duration: 1.15, ease: 'expo.inOut' });
+            gsap.to(f.el.querySelectorAll('.ld-ht, .ld-dk'), { opacity: 0, duration: 0.9, ease: 'power2.inOut' });
           }, 3.35 + i * 0.06);
         });
         // 5. the interface builds around them; the full-screen texture hands over to the page's own
