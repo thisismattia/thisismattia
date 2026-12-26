@@ -179,9 +179,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             {items.map(({ name, url, what, info, place, img }, i) => {
               const last = i === items.length - 1 ? ' last' : '';
               const tip = { 'data-tip': [what, info, place].map((t) => t || '').join('|'), 'data-tip-img': img };
+              // on phones the tooltip's card is shown in the row itself, under the name
+              const ini = name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+              const card = <span class="ship-m" aria-hidden="true">{img ? <img src={img} alt="" loading="lazy" decoding="async" width="160" height="120" /> : <span class="ship-m__ph">{ini}</span>}<span class="ship-m__t">{what && <b>{what}</b>}<span>{info}</span>{place && <i>{place}</i>}</span></span>;
               return url
-                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" {...tip}><span>{name}</span><Fragment set:html={linkIcon} /></a>
-                : <div class={`ship${last}`} {...tip}><span>{name}</span></div>;
+                ? <a class={`ship${last}`} href={url} target="_blank" rel="noopener" {...tip}><span>{name}</span><Fragment set:html={linkIcon} />{card}</a>
+                : <div class={`ship${last}`} {...tip}><span>{name}</span>{card}</div>;
             })}
           </>
         ))}

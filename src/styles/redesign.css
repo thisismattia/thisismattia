@@ -757,3 +757,17 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
 
 /* Column intros: one line each on desktop */
 @media (min-width: 761px) { .col-head p { max-width: none; white-space: nowrap; letter-spacing: -0.01em; } }
+
+/* Shipped on phones: no hover, so each row shows the tooltip's card under the name */
+.ship-m { display: none; }
+@media (max-width: 760px) {
+  .ship { flex-wrap: wrap; row-gap: 12px; padding: 16px 0 18px; }
+  .ship > span:first-child { color: var(--text); }
+  .ship-m { display: flex; gap: 14px; width: 100%; align-items: stretch; font-size: 13px; line-height: 19px; color: var(--text-3); }
+  .ship-m img, .ship-m__ph { flex: none; width: 112px; height: 84px; object-fit: cover; border-radius: 3px; }
+  .ship-m__ph { display: grid; place-items: center; background: #222; color: #6a6a6a; font-size: 18px; }
+  .ship-m__t { display: flex; flex-direction: column; min-width: 0; }
+  .ship-m__t b { font-weight: 500; color: var(--text-2); margin-bottom: 3px; }
+  .ship-m__t span { text-wrap: pretty; }
+  .ship-m__t i { margin-top: auto; padding-top: 4px; font-style: normal; color: #6a6a6a; }
+}
