@@ -377,7 +377,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const fade = () => {
           const edge = nameEl.getBoundingClientRect().right;
           links.forEach((a) => {
-            const t = Math.max(0, Math.min(1, (a.getBoundingClientRect().left - edge + 4) / 36));
+            const t = Math.max(0, Math.min(1, (a.getBoundingClientRect().left - edge + 28) / 28)); // starts fading only once it reaches the name
             a.style.opacity = t < 1 ? String(t) : ''; a.style.filter = t < 1 ? `blur(${((1 - t) * 6).toFixed(1)}px)` : '';
           });
         };
