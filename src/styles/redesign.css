@@ -611,7 +611,7 @@ a.ship:hover { color: var(--text); }
 .side h1 a { display: inline-block; color: inherit; text-decoration: none; }
 
 /* Phone: tab bar on top, sections side by side (swipe or tap), home = intro over a drifting wall of work */
-.mtop, .wall, .snap, .side > .intro-phone { display: none; }
+.mtop, .wall, .snap, .side > .intro-phone br { display: none; }
 @media (max-width: 760px) {
   :root { --bar: 60px; }
   /* One row: the name stays top left, the tabs scroll sideways and slide under it */
@@ -646,7 +646,7 @@ a.ship:hover { color: var(--text); }
   .side .nav, .side .clock, .side-texture { display: none; }
   .side > p { position: relative; z-index: 2; }
   .side > .intro-desk { display: none; }
-  .side > .intro-phone { display: block; }
+  .side > .intro-phone br { display: inline; }
   .side > .cta { position: absolute; z-index: 3; left: 28px; right: 28px; bottom: max(20px, env(safe-area-inset-bottom)); }
 
   .wall {
