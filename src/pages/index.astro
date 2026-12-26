@@ -89,12 +89,17 @@ const education = [
   ['BA (Hons) Graphic Design', 'Greenwich University (2010–2011)'],
 ];
 
+// Loader: work shots for the exploding grid (the Work posters are read from the cards themselves).
+const ldPool = ['gg-phone', 'pm-pure', 'pp-fund', 'mg-chef', 'pp-patch', 'pm-range', 'gg-greens', 'pm-almond', 'pp-map', 'mg-dish', 'pm-boxes'];
 const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 5H4.5a3 3 0 000 6h2M9.5 5h2a3 3 0 010 6h-2M5.5 8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="currentColor"/></svg>';
 ---
 <Redesign>
   {/* Phone home: the tabs wait until the swipe hint has pulled them in */}
   <script is:inline>if (matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('is-hinting');</script>
+  {/* Desktop loader: once per visit (or with ?loader), before first paint */}
+  <script is:inline>try { if (matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches && (location.search.includes('loader') || !sessionStorage.getItem('ld')) && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('ld-on'); } catch (e) {}</script>
+  <div class="ld" aria-hidden="true" data-pool={ldPool.join(',')}><canvas class="ld-bg" data-ld-bg></canvas></div>
   <header class="mtop"><div class="mtrack">
   <a href="#home" class="mtabs-name" aria-current="true">Mattia Bernini</a>
   <nav class="mtabs" aria-label="Sections">
@@ -262,15 +267,150 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     initCursor();
     document.querySelectorAll<HTMLElement>('[data-spread]').forEach(initSpread);
 
-    // Load: columns start folded behind the intro and open out one after another, like an accordion,
-    // so it's clear there's more to the right.
+    // Load. Desktop, first visit: the name stays put; a pile of work explodes into an elastic grid (columns lag
+    // behind each other, outer ones most), drifts up, then implodes: the two Work cards on screen take their place
+    // while the rest of the interface builds, then the other columns open out like an accordion.
+    // Otherwise (or on later visits) only the accordion runs. ?loader replays it.
     {
       const cols = Array.from(document.querySelectorAll<HTMLElement>('.cols > section.col'));
       const desk = matchMedia('(min-width: 761px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (desk && cols.length) {
-        const side = document.querySelector('.side')!.getBoundingClientRect().right;
-        cols.forEach((c) => gsap.set(c, { x: side - c.getBoundingClientRect().left }));
-        gsap.to(cols, { x: 0, duration: 1.1, ease: 'expo.inOut', stagger: { each: 0.09, from: 'end' }, delay: 0.25, clearProps: 'transform' });
+      const root = document.documentElement, ld = document.querySelector<HTMLElement>('.ld');
+      const accordion = (anchor: HTMLElement, list: HTMLElement[], delay: number) => {
+        const edge = anchor.getBoundingClientRect().left;
+        list.forEach((c) => gsap.set(c, { x: edge - c.getBoundingClientRect().left }));
+        gsap.to(list, { x: 0, duration: 1.1, ease: 'expo.inOut', stagger: { each: 0.09, from: 'end' }, delay, clearProps: 'transform' });
+      };
+      if (desk && cols.length && root.classList.contains('ld-on') && ld) {
+        try { sessionStorage.setItem('ld', '1'); } catch {}
+        const [workCol, ...rest] = cols;
+        const side = document.querySelector<HTMLElement>('.side')!;
+        const sideBits = Array.from(side.querySelectorAll<HTMLElement>(':scope > :not(h1):not(.wall):not(canvas)'));
+        const head = workCol.querySelector<HTMLElement>('.col-head')!, cards = Array.from(workCol.querySelectorAll<HTMLElement>('.card'));
+        const media = cards.map((c) => c.querySelector<HTMLElement>('.card-media')!), bodies = cards.map((c) => c.querySelector<HTMLElement>('.card-body')!);
+        // the cards on screen, and the poster each shows
+        const vh = innerHeight, vw = innerWidth;
+        const shown = media.filter((m) => m.getBoundingClientRect().top < vh);
+        const poster = (m: HTMLElement) => { const v = m.querySelector<HTMLVideoElement>('video'); return v?.poster || m.querySelector('img')?.getAttribute('src') || ''; };
+        // full-screen dither under the grid; the name copied on top of it, exactly over the real one
+        const ldBg = ld.querySelector<HTMLCanvasElement>('[data-ld-bg]');
+        if (ldBg) initDither(ldBg, { host: ld, shape: 'field', pixel: 3 });
+        // the name, big in the middle of the screen over the grid; the real one waits in the side column
+        const h1 = side.querySelector<HTMLElement>('h1')!;
+        const nm = document.createElement('div'); nm.className = 'ld-title';
+        nm.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini.</span></span><span class="ld-line ld-sans"><span>Senior Designer.</span></span>`;
+        // same size as the name in the side column; the role at the size of the intro text under it
+        const intro = side.querySelector<HTMLElement>(':scope > p');
+        nm.style.fontSize = getComputedStyle(h1).fontSize; nm.style.lineHeight = getComputedStyle(h1).lineHeight;
+        if (intro) { const st = nm.querySelector<HTMLElement>('.ld-sans')!; st.style.fontSize = getComputedStyle(intro).fontSize; st.style.lineHeight = getComputedStyle(intro).lineHeight; }
+        ld.appendChild(nm);
+        // every letter is its own cell: it resolves out of a patch of dither, like the background, and breaks back into one
+        const cells: { el: HTMLElement; at: number; out: number }[] = [];
+        nm.querySelectorAll<HTMLElement>('.ld-line > span').forEach((line, li) => {
+          const txt = line.textContent || ''; line.textContent = '';
+          [...txt].forEach((ch, i) => {
+            const c = document.createElement('span'); c.className = 'ld-c'; c.textContent = ch; line.appendChild(c);
+            if (ch.trim()) cells.push({ el: c, at: li * 0.18 + (i / txt.length) * 0.5 + Math.random() * 0.12, out: Math.random() * 0.75 });
+          });
+        });
+        const rnd = () => String(1 + ((Math.random() * 4) | 0)); // one of four dither densities, like the background
+        const paint = (c: HTMLElement, state: 0 | 1 | 2) => { // 0 hidden, 1 a glyph, 2 the letter
+          if (state === 2) { c.removeAttribute('data-g'); c.style.opacity = '1'; }
+          else if (state === 1) { c.dataset.g = rnd(); c.classList.toggle('is-hot', Math.random() < 0.18); c.style.opacity = '1'; }
+          else { c.style.opacity = '0'; }
+        };
+        cells.forEach((c) => paint(c.el, 0));
+        const dec = { p: 0 }, dis = { p: 0 };
+        gsap.set(h1, { autoAlpha: 0 });
+        // the grid: a flat, tight 9-column grid over the whole screen. It starts spread wide on a curved surface
+        // (big gaps, outer tiles leaning in and closer) and pulls together until it's flat and edge to edge.
+        const pool = (ld.dataset.pool || '').split(',').map((n) => `/images/wall/xl/${n}.webp`);
+        const C = 9, gap = Math.round(vw * 0.006), tw = (vw - gap * (C + 1)) / C, th = tw * 1.15;
+        const R = Math.ceil((vh + gap) / (th + gap)) + 1;
+        const gx = gap, gy = (vh - (R * th + (R - 1) * gap)) / 2, cx = vw / 2, cy = vh / 2;
+        const P = vw * 0.9; ld.style.perspective = `${P}px`;
+        // the two on-screen Work posters sit either side of the middle
+        const mid = Math.floor(R / 2) * C + Math.floor(C / 2);
+        const special = new Map<number, number>(media.map((_, i) => [[mid - C - 1, mid + 1, mid + C - 2, mid + C + 2][i] ?? -1, i]));
+        const tiles: HTMLElement[] = [], fly: { el: HTMLElement; to: number }[] = [];
+        let k = 0;
+        for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+          const idx = r * C + c, sp = special.get(idx);
+          const t = document.createElement('div'); t.className = 'ld-tile';
+          t.innerHTML = `<img src="${sp !== undefined ? poster(media[sp]) : pool[k++ % pool.length]}" alt="" decoding="async"><i class="ld-dk"></i><i class="ld-ht"></i>`;
+          const left = gx + c * (tw + gap), top = gy + r * (th + gap);
+          Object.assign(t.style, { left: `${left}px`, top: `${top}px`, width: `${tw}px`, height: `${th}px` });
+          ld.insertBefore(t, nm); tiles.push(t);
+          // start: pushed out from the centre, on a curve: the further out, the more it leans in and comes forward
+          const dx = (left + tw / 2 - cx) / (vw / 2), dy = (top + th / 2 - cy) / (vh / 2);
+          gsap.set(t, { x: dx * vw * 0.42, y: dy * vh * 0.34, z: (Math.abs(dx) * 0.9 + Math.abs(dy) * 0.4) * P * 0.35,
+            rotationY: -dx * 38, rotationX: dy * 22, transformOrigin: '50% 50%', autoAlpha: 0 });
+          t.dataset.d = String(Math.hypot(dx, dy * 0.8));
+          if (sp !== undefined) fly.push({ el: t, to: sp });
+        }
+        gsap.set([...sideBits, head, ...bodies], { autoAlpha: 0 });
+        gsap.set(media, { autoAlpha: 0 });
+        gsap.set(rest, { autoAlpha: 0 });
+        root.classList.remove('ld-on');
+        const tl = gsap.timeline({ onComplete: () => { ld.remove(); dispatchEvent(new Event('ld-done')); gsap.set([h1, ...sideBits, head, ...bodies, ...media, ...rest], { clearProps: 'all' }); } });
+        if (location.search.includes('ldslow')) tl.timeScale(0.2);
+        const byD = [...tiles].sort((a, b) => +a.dataset.d! - +b.dataset.d!);
+        // 1. the middle appears first, the rest fade in from the edges of the curve...
+        tl.to(byD, { autoAlpha: 1, duration: 0.5, ease: 'power1.out', stagger: 0.012 }, 1.00);
+        // each one is revealed through the halftone, like the phone home: coarse and dark, settling to a faint screen
+        tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 1.00);
+        tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 1.00);
+        // the title decodes on its own before any image: each cell flickers through the ramp, then locks to its letter
+        tl.to(dec, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => cells.forEach((c) => {
+          const d = dec.p - c.at; paint(c.el, d < -0.12 ? 0 : d < 0.14 ? 1 : 2);
+        }) }, 0.05);
+        // as the images close in over it, the letters break back into glyphs and drop out, scattered
+        tl.to(dis, { p: 1, duration: 0.7, ease: 'none', onUpdate: () => cells.forEach((c) => {
+          const d = dis.p - c.out; paint(c.el, d < 0 ? 2 : d < 0.18 ? 1 : 0);
+        }) }, 1.95);
+        // 2. ...and the whole formation pulls in until it's a flat, tight grid
+        tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 1.15);
+        // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
+        const flyEls = fly.map((f) => f.el);
+        // the rest gather behind the covers as small askew stacks: the upper half of the grid behind the two cards on
+        // screen, the lower half behind the two further down. Then each stack travels with its cover to the card.
+        flyEls.forEach((el) => gsap.set(el, { zIndex: 5 }));
+        const others = byD.filter((t) => !flyEls.includes(t));
+        const at = (t: HTMLElement) => ({ L: parseFloat(t.style.left), T: parseFloat(t.style.top) });
+        const upper = fly.filter((f) => f.to < 2), lower = fly.filter((f) => f.to >= 2).length ? fly.filter((f) => f.to >= 2) : upper;
+        const midY = gy + (R * (th + gap)) / 2;
+        const stacks = new Map<HTMLElement, HTMLElement[]>(fly.map((f) => [f.el, []]));
+        others.forEach((t) => {
+          const a = at(t), group = a.T + th / 2 < midY ? upper : lower;
+          const f = group.reduce((b, g) => { const r = at(g.el); const d = Math.hypot(r.L - a.L, r.T - a.T); return d < b.d ? { d, g } : b; }, { d: Infinity, g: group[0] }).g;
+          stacks.get(f.el)!.push(t);
+        });
+        stacks.forEach((list, cover) => { const { L, T } = at(cover); list.sort((a, b) => Math.hypot(at(a).L - L, at(a).T - T) - Math.hypot(at(b).L - L, at(b).T - T)); });
+        // each cover flies to its card, its stack following a touch behind and tucking in under it
+        fly.forEach((f, i) => {
+          tl.add(() => {
+            const m = media[f.to].getBoundingClientRect();
+            gsap.to(f.el, { left: m.left, top: m.top, width: m.width, height: m.height, duration: 1.15, ease: 'expo.inOut' });
+            gsap.to(f.el.querySelectorAll('.ld-ht, .ld-dk'), { opacity: 0, duration: 0.9, ease: 'power2.inOut' });
+            // straight from the grid to the card, the nearest first, each tucking in under the cover
+            stacks.get(f.el)!.forEach((t, j) => gsap.to(t, { left: m.left, top: m.top, width: m.width, height: m.height, x: 0, y: 0, zIndex: 2,
+              duration: 1.2, delay: 0.04 + j * 0.018, ease: 'expo.inOut', onComplete: () => gsap.set(t, { autoAlpha: 0 }) }));
+          }, 3.20 + i * 0.05);
+        });
+        // 5. the interface builds around them; the full-screen texture hands over to the page's own
+        if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 4.10);
+        tl.to([h1, ...sideBits], { autoAlpha: 1, duration: 0.6, ease: 'power1.out', stagger: 0.05 }, 4.15);
+        tl.to(head, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 4.30);
+        tl.set(media, { autoAlpha: 1 }, 4.92);
+        tl.set(flyEls, { autoAlpha: 0 }, 4.94);
+        tl.to(bodies, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', stagger: 0.06 }, 4.65);
+        // 6. then the other columns open out from behind Shipped, as before
+        // the other columns just appear, a soft fade that runs column by column and card by card, left to right
+        const restItems = rest.map((c) => [c.querySelector<HTMLElement>('.col-head'), ...Array.from(c.querySelectorAll<HTMLElement>(':scope .col-body > *'))].filter(Boolean) as HTMLElement[]);
+        tl.set(rest, { autoAlpha: 1 }, 4.20);
+        restItems.forEach((items, ci) => items.forEach((el, ii) => tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity,visibility' }, 4.20 + ci * 0.12 + Math.min(ii, 12) * 0.05)));
+      } else {
+        root.classList.remove('ld-on'); ld?.remove();
+        if (desk && cols.length) accordion(document.querySelector<HTMLElement>('.side')!, cols, 0.25);
       }
     }
 
@@ -532,7 +672,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         timer = window.setTimeout(last ? quit : () => pass(true), last ? MS : MS + 350);
       };
       // after the loader when it plays, otherwise a few seconds after the page opens
-      timer = window.setTimeout(() => pass(false), document.querySelector('.ld') ? 6500 : 3500);
+      if (document.querySelector('.ld')) addEventListener('ld-done', () => { timer = window.setTimeout(() => pass(false), 900); }, { once: true });
+      else timer = window.setTimeout(() => pass(false), 3500);
       sc.addEventListener('scroll', () => { if (sc.scrollLeft > 10) quit(); }, { passive: true });
       sc.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > 2 || e.shiftKey) quit(); }, { passive: true });
     }
