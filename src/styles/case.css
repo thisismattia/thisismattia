@@ -413,7 +413,6 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .uv-badges img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 @media (max-width: 760px) { .uv-sys { grid-template-columns: 1fr; } .uv-badges { grid-template-columns: repeat(3, 1fr); } .uv__n span { display: none; } }
 .cs-light, .cs-light img { background: #fff; }
-.cs-big { grid-template-rows: none; grid-auto-rows: clamp(240px, 26vw, 360px); }
 .cs-biz .p-c img { object-fit: contain; background: #fff; padding: 3%; box-sizing: border-box; }
 .cs-pair.cs-light img { object-fit: contain; padding: 4%; box-sizing: border-box; }
 .cs-biz { grid-auto-rows: clamp(220px, 24vw, 320px); }
@@ -468,3 +467,5 @@ html:not(.embed) .cs-q { max-width: var(--max); margin-inline: auto; }
 @media (max-width: 760px) { .cs-q { grid-template-columns: 1fr; padding: 88px var(--pad) 0; } .cs-q > figure { grid-column: 1; padding: 28px 24px; } .cs-q blockquote { font-size: 24px; } }
 
 @media (max-width: 760px) { .cs-head { padding-left: var(--pad); } }
+
+@media (max-width: 760px) { .cs-prod .p-last { grid-column: 1 / -1; } .cs-prod .p-last img { object-position: 50% 88%; } }
