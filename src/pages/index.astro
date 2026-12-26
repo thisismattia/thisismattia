@@ -624,24 +624,24 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     document.body.appendChild(tip);
     let raf = 0;
     document.querySelectorAll<HTMLElement>('[data-tip]').forEach((row) => {
-      row.addEventListener('mouseenter', () => {
+      // place it at the cursor before it shows, so it never flashes at the top left
+      const place = (e: MouseEvent) => {
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let x = e.clientX + 18, y = e.clientY - h / 2;
+        if (x + w > innerWidth - 8) x = e.clientX - 18 - w;
+        y = Math.max(8, Math.min(innerHeight - h - 8, y));
+        tip.style.transform = `translate(${x}px, ${y}px)`;
+      };
+      row.addEventListener('mouseenter', (e) => {
         const [h, d, pl] = row.dataset.tip!.split('|');
         const ini = (row.querySelector('span')?.textContent || '').split(' ').map((w) => w[0]).slice(0, 2).join('');
         const im = row.dataset.tipImg;
         tip.innerHTML = `<span class="ship-tip__t">${h ? `<b>${h}</b>` : ''}<span class="ship-tip__d">${d}</span>${pl ? `<i>${pl}</i>` : ''}</span>` + (im ? `<img src="${im}" alt="" />` : `<span class="ship-tip__ph">${ini}</span>`);
+        cancelAnimationFrame(raf); place(e);
         tip.classList.add('is-on');
       });
-      row.addEventListener('mouseleave', () => tip.classList.remove('is-on'));
-      row.addEventListener('mousemove', (e) => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          const w = tip.offsetWidth, h = tip.offsetHeight;
-          let x = e.clientX + 18, y = e.clientY - h / 2;
-          if (x + w > innerWidth - 8) x = e.clientX - 18 - w;
-          y = Math.max(8, Math.min(innerHeight - h - 8, y));
-          tip.style.transform = `translate(${x}px, ${y}px)`;
-        });
-      });
+      row.addEventListener('mouseleave', () => { cancelAnimationFrame(raf); tip.classList.remove('is-on'); });
+      row.addEventListener('mousemove', (e) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => place(e)); });
     });
   }
 
