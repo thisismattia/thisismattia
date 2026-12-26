@@ -673,7 +673,7 @@ a.ship:hover { color: var(--text); }
   .side:has(.is-reel) > p a { color: #fff; pointer-events: auto; }
   .wall.is-reel .wall-col { display: none; }
   /* Home on the phone: the reel runs up behind a see-through tab bar; the bar turns solid once another section slides in */
-  .cols > .side:has(.is-reel) { margin-top: calc(-1 * var(--bar)); height: calc(100% + var(--bar)); padding-top: calc(28px + var(--bar)); }
+  .cols > .side:has(.is-reel) { margin-top: calc(-1 * var(--bar)); height: calc(100% + var(--bar)); padding-top: calc(18px + var(--bar)); }
   .mtop, .mtabs-name { transition: background-color .35s, border-color .35s; }
   .mtabs-name::after { transition: opacity .35s; }
   .home-clear .mtop { background: transparent; border-bottom-color: transparent; }
