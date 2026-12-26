@@ -23,9 +23,11 @@ precision highp float;
 uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform vec2 uCam, uKa, uKb; uniform float uClear, uDpr, uText, uOut, uZoom, uShut, uReveal, uAtlas; out vec4 o;
 const float N = ${f1(N)}, AC = ${f1(AC)}, AR = ${f1(AR)};
 const vec3 BG = vec3(.055);
+const float DOT = ${f1(CELL)};
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 // the colour of the grid at a point on screen (css px)
-vec4 grid(vec2 px){
+// foot: css px averaged into one sample (0 = sharp)
+vec4 grid(vec2 px, float foot){
   float ra = uRes.x / uRes.y;
   vec2 S = ra > .625 ? vec2(uRes.x, uRes.x / .625) : vec2(uRes.y * .625, uRes.y); // a tile covers the screen at zoom 1
   vec2 P = S + S.x * .08;                                                          // pitch: tile + gap
@@ -34,35 +36,62 @@ vec4 grid(vec2 px){
   if (any(greaterThan(abs(l), S * .5))) return vec4(BG, 0.);
   vec2 lt = l / S + .5;                                                            // 0..1, top-down
   vec3 c;
-  if (t == uKa) c = texture(tA, vec2(lt.x, 1. - lt.y)).rgb;
-  else if (t == uKb) c = texture(tB, vec2(lt.x, 1. - lt.y)).rgb;
+  vec2 fl = vec2(lt.x, 1. - lt.y);
+  float lod = foot > 0. ? log2(max(1., foot * 1000. / (S.x * uZoom))) : 0.;
+  if (t == uKa) c = foot > 0. ? textureLod(tA, fl, lod).rgb : texture(tA, fl).rgb;
+  else if (t == uKb) c = foot > 0. ? textureLod(tB, fl, lod).rgb : texture(tB, fl).rgb;
   else if (uAtlas > .5) {
     float i = mod(t.x + 5. * t.y, N), col = mod(i, AC), row = floor(i / AC);
     vec2 q = clamp(lt, .004, .996);
-    c = texture(tAtlas, vec2((col + q.x) / AC, 1. - (row + q.y) / AR)).rgb;
+    vec2 at = vec2((col + q.x) / AC, 1. - (row + q.y) / AR);
+    c = foot > 0. ? textureLod(tAtlas, at, max(0., lod - 1.64)).rgb : texture(tAtlas, at).rgb; // 1.64 = log2(1000 / 320)
   } else c = vec3(.09);
   // loader: tiles appear from the middle out, each at its own moment
   float d = length((t - floor(uCam + .5)) * vec2(1., 1.6));
   float a = clamp(uReveal * 3.2 - d * .38 - hash(t) * .7, 0., 1.);
   return vec4(mix(BG, c, a), a);
 }
+// 8x8 Bayer threshold, 0..1
+float bayer(vec2 p){
+  float v = 0., s = 1.;
+  for (int i = 0; i < 3; i++) { vec2 b = mod(floor(p), 2.); v += (b.x == b.y ? b.x : 3. - b.x) * s * 16.; p /= 2.; s /= 4.; }
+  return v / 64.;
+}
+// the glyphs of the site's background texture (scripts/dither.ts), lightest to densest, one bit per dot, row by row
+const int GLYPHS[6] = int[6](0, 16, 325, 170, 341, 471);
+// ASCII: every 3x3-dot cell takes one colour from the image and draws the glyph for its brightness
+vec4 ascii(vec2 px){
+  vec2 dot3 = floor(px / DOT), cell = floor(dot3 / 3.), sub = dot3 - cell * 3.;
+  vec4 g = grid((cell + .5) * 3. * DOT, 2.5 * DOT);
+  float l = dot(g.rgb, vec3(.299, .587, .114));
+  float v = smoothstep(.02, .95, pow(l, .9));
+  int lv = int(clamp(floor(v * 4.7 + bayer(cell)), 0., 5.));             // never solid, like the background
+  float on = float((GLYPHS[lv] >> int(sub.y * 3. + sub.x)) & 1);
+  vec3 c = g.rgb * min(2.6, mix(1., .8 / max(l, .05), .6));               // the glyph carries the light, the dot the colour
+  return vec4(mix(BG, c, on), g.a);
+}
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   float shut = max(uShut, uOut);
-  // the grid keeps the fine checker of the hero (not big pixels): the tiles stay readable under it
   float k = ${f1(CELL)} * mix(1., 1.35, smoothstep(.25, 1., uShut)) * mix(1., 3., smoothstep(.5, 1., uOut));
   vec2 cell = floor(px / k), block = floor(px / (2. * k));
   float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
-  vec4 g = grid(px);
+  vec4 g = grid(px, 0.);
   vec3 full = g.rgb;
-  vec3 ht = grid((block + .5) * 2. * k).rgb * mix(mix(.25, .5, smoothstep(.3, 1., uShut)), 1., on);
+  vec3 ht = grid((block + .5) * 2. * k, 0.).rgb * mix(mix(.25, .5, smoothstep(.3, 1., uShut)), 1., on);
   float top = 1. - smoothstep(uText + 6., uText + 180., px.y);            // the part behind the text
   float lift = mix(.62, .3, top) * mix(1., 1.25, smoothstep(.2, 1., uShut)) * mix(1., .15, smoothstep(.5, 1., uOut));
   float grad = 1. - smoothstep(uText, uText + .45 * uRes.y, px.y);     // halftone strongest just under the intro, easing to 20% lower down
   float amt = max(mix(.2, 1., grad), smoothstep(0., .45, shut));
   // during the loader the gaps are see-through, so the name behind the grid shows until the tiles cover it
-  float al = mix(1., g.a, uClear);
-  o = vec4(max(mix(full, ht, amt) * lift, BG) * al, al);
+  vec3 col = mix(full, ht, amt) * lift; float a = g.a;
+  // the change: cell by cell, in dither order, the image turns into glyphs as the camera leaves and back as it lands
+  if (uShut > 0.) {
+    float th = bayer(floor(px / (3. * DOT))) * .8 + .1;
+    if (smoothstep(.04, .5, uShut) > th) { vec4 m = ascii(px); col = m.rgb * lift; a = m.a; }
+  }
+  float al = mix(1., a, uClear);
+  o = vec4(max(col, BG) * al, al);
 }`;
 
 type ReelWall = HTMLElement & { reelPause?: (b: boolean) => void; reelOut?: (v: number) => void; reelIntro?: (reveal: number, zoom: number) => void; reelPlay?: () => void; reelReady?: Promise<void> };
