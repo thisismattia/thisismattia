@@ -30,11 +30,11 @@ void main(){
   o = vec4(max(mix(full, ht, mix(.2, 1., smoothstep(0., .45, shut))) * lift, vec3(.055)), 1.); // 20% halftone at rest
 }`;
 
-export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
+export function initHomeReel(wall: HTMLElement, visible: () => boolean): boolean {
   let renderer: Renderer;
-  try { renderer = new Renderer({ alpha: false, dpr: Math.min(2.5, devicePixelRatio) }); } catch { return; }
+  try { renderer = new Renderer({ alpha: false, dpr: Math.min(2.5, devicePixelRatio) }); } catch { return false; }
   const gl = renderer.gl;
-  if (!renderer.isWebgl2) return;
+  if (!renderer.isWebgl2) return false;
   gl.clearColor(0.055, 0.055, 0.055, 1);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tex = WORK.map(([name]) => {
@@ -44,7 +44,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
   const program = new Program(gl, { vertex, fragment, depthTest: false, uniforms: {
     tMap: { value: tex[0] }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uF: { value: 0 }, uText: { value: 0 }, uTime: { value: 0 },
   } });
-  if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) return; // keep the image wall
+  if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) return false; // keep the image wall
   const u = program.uniforms, mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
   wall.classList.add('is-reel'); wall.replaceChildren(gl.canvas);
 
@@ -61,7 +61,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
   wall.addEventListener('click', () => { location.href = `/work/${WORK[mod(Math.floor(p), WORK.length)][1]}`; });
 
   size(); new ResizeObserver(size).observe(wall); document.fonts?.ready.then(size);
-  if (still) { const wait = () => (tex[0].image ? draw(0) : requestAnimationFrame(wait)); wait(); return; }
+  if (still) { const wait = () => (tex[0].image ? draw(0) : requestAnimationFrame(wait)); wait(); return true; }
   const loop = (time: number) => {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (time - (now || time)) / 1000); now = time;
@@ -74,4 +74,5 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
     clock = (clock + dt) % 600; draw(clock);
   };
   requestAnimationFrame(loop);
+  return true;
 }
