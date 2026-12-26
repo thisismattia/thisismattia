@@ -4,7 +4,7 @@
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
 const WORK: [string, string][] = [
-  ['pm-range', 'pure-melt'], ['pp-tiles', 'precious-plastic'], ['pm-boxes', 'pure-melt'], ['mg-marino', 'maggese'], ['gg-box', 'genki-greens'],
+  ['pm-boxes', 'pure-melt'], ['mg-phone', 'maggese'], ['pp-patch', 'precious-plastic'], ['gg-page', 'genki-greens'], ['mg-site', 'maggese'],
 ]; // vertical, 1000x1600
 const SECONDS = 5, CLOSE = 0.8, CELL = 4; // per image; time to close (and to open again); css px per pixel
 const mod = (a: number, n: number) => ((a % n) + n) % n;
