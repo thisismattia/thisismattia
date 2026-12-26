@@ -1,5 +1,5 @@
 // Phone home: one piece of work at a time fills the screen behind the intro, standing still, in full quality
-// under a dark overlay (darker behind the text). Every image sits in an endless grid of all the work: to change,
+// under the site's ASCII pattern (denser and darker behind the text). Every image sits in an endless grid of all the work: to change,
 // the camera pulls back through the halftone until the grid shows, slides one tile to the right and dives into
 // the next image. The same grid is the loader: it appears far out, tile by tile, and the camera dives into the first.
 // Tap to open the case.
@@ -10,7 +10,7 @@ const WORK: [string, string][] = [
   ['gg-greens', 'genki-greens'], ['pm-almond', 'pure-melt'], ['pp-map', 'precious-plastic'], ['mg-dish', 'maggese'], ['pm-boxes', 'pure-melt'],
 ]; // vertical, 1000x1600
 const N = WORK.length, AC = 4, AR = Math.ceil(N / AC), AW = 320, AH = 512; // atlas of small copies for the grid
-const SECONDS = 5, TRANS = 1.9, Z_OUT = 0.3, CELL = 1.5; // per image; of which the change; how far it pulls back; css px per halftone cell
+const SECONDS = 5, TRANS = 1.9, Z_OUT = 0.3, CELL = 1.5; // per image; of which the change; how far it pulls back; css px per dot of the pattern (rounded to whole device pixels)
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const f1 = (v: number) => v.toFixed(4);
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -20,10 +20,10 @@ const vertex = `#version 300 es
 in vec2 position; void main(){ gl_Position = vec4(position, 0., 1.); }`;
 const fragment = `#version 300 es
 precision highp float;
-uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform vec2 uCam, uKa, uKb; uniform float uClear, uDpr, uText, uOut, uZoom, uShut, uReveal, uAtlas; out vec4 o;
+uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform vec2 uCam, uKa, uKb; uniform float uClear, uDpr, uText, uOut, uZoom, uShut, uReveal, uAtlas, uDot; out vec4 o;
 const float N = ${f1(N)}, AC = ${f1(AC)}, AR = ${f1(AR)};
 const vec3 BG = vec3(.055);
-const float DOT = ${f1(CELL)};
+#define DOT uDot
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 // the colour of the grid at a point on screen (css px)
 // foot: css px averaged into one sample (0 = sharp)
@@ -58,7 +58,12 @@ float bayer(vec2 p){
   return v / 64.;
 }
 // the glyphs of the site's background texture (scripts/dither.ts), lightest to densest, one bit per dot, row by row
-const int GLYPHS[6] = int[6](0, 16, 325, 170, 341, 471);
+const int GLYPHS[7] = int[7](0, 16, 325, 170, 341, 471, 511);
+float lit(int lv, vec2 sub){ return float((GLYPHS[lv] >> int(sub.y * 3. + sub.x)) & 1); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
 // ASCII: every 3x3-dot cell takes one colour from the image and draws the glyph for its brightness
 vec4 ascii(vec2 px){
   vec2 dot3 = floor(px / DOT), cell = floor(dot3 / 3.), sub = dot3 - cell * 3.;
@@ -66,39 +71,43 @@ vec4 ascii(vec2 px){
   float l = dot(g.rgb, vec3(.299, .587, .114));
   float v = smoothstep(.02, .95, pow(l, .9));
   int lv = int(clamp(floor(v * 4.7 + bayer(cell)), 0., 5.));             // never solid, like the background
-  float on = float((GLYPHS[lv] >> int(sub.y * 3. + sub.x)) & 1);
+  float on = lit(lv, sub);
   vec3 c = g.rgb * min(2.6, mix(1., .8 / max(l, .05), .6));               // the glyph carries the light, the dot the colour
   return vec4(mix(BG, c, on), g.a);
 }
+// the image at rest: full quality, with the background's glyphs drawn over it in dark ink. Clouds of the pattern gather and thin
+// out like the background's, denser behind the text and in the dark parts of the photo.
+vec3 rest(vec2 px, vec3 full, float top, float grad){
+  vec2 dot3 = floor(px / DOT), cell = floor(dot3 / 3.), sub = dot3 - cell * 3.;
+  vec2 seed = floor(uCam + .5) * vec2(17.3, 31.7) + 40.;                  // other clouds for every image
+  float n = .65 * noise(cell / 26. + seed) + .35 * noise(cell / 10. + seed * 1.7);
+  float l = dot(grid((cell + .5) * 3. * DOT, 2.5 * DOT).rgb, vec3(.299, .587, .114));
+  // how much ink: never none, so the photo always carries the pattern
+  float ink = max(.09, .2 + (n - .5) * 1.25 - (l - .35) * .3 + .24 * grad + .1 * top) + 1.6 * uOut;
+  int lv = int(clamp(floor(ink * 5. + bayer(cell)), 0., uOut > 0. ? 6. : 5.));
+  return full * mix(1., .3, lit(lv, sub));                                // the background's glyphs, drawn dark on the photo
+}
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
-  float shut = max(uShut, uOut);
-  float k = ${f1(CELL)} * mix(1., 1.35, smoothstep(.25, 1., uShut)) * mix(1., 3., smoothstep(.5, 1., uOut));
-  vec2 cell = floor(px / k), block = floor(px / (2. * k));
-  float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
   vec4 g = grid(px, 0.);
-  vec3 full = g.rgb;
-  vec3 ht = grid((block + .5) * 2. * k, 0.).rgb * mix(mix(.25, .5, smoothstep(.3, 1., uShut)), 1., on);
   float top = 1. - smoothstep(uText + 6., uText + 180., px.y);            // the part behind the text
+  float grad = 1. - smoothstep(uText, uText + .45 * uRes.y, px.y);        // pattern strongest just under the intro
   float lift = mix(.62, .3, top) * mix(1., 1.25, smoothstep(.2, 1., uShut)) * mix(1., .15, smoothstep(.5, 1., uOut));
-  float grad = 1. - smoothstep(uText, uText + .45 * uRes.y, px.y);     // halftone strongest just under the intro, easing to 20% lower down
-  float amt = max(mix(.2, 1., grad), smoothstep(0., .45, shut));
-  // during the loader the gaps are see-through, so the name behind the grid shows until the tiles cover it
-  vec3 col = mix(full, ht, amt) * lift; float a = g.a;
+  vec3 col; float a = g.a;
   // the change: cell by cell, in dither order, the image turns into glyphs as the camera leaves and back as it lands
-  if (uShut > 0.) {
-    float th = bayer(floor(px / (3. * DOT))) * .8 + .1;
-    if (smoothstep(.04, .5, uShut) > th) { vec4 m = ascii(px); col = m.rgb * lift; a = m.a; }
-  }
+  float th = bayer(floor(px / (3. * DOT))) * .8 + .1;
+  if (uShut > 0. && smoothstep(.04, .5, uShut) > th) { vec4 m = ascii(px); col = m.rgb; a = m.a; }
+  else col = rest(px, g.rgb, top, grad);
+  // during the loader the gaps are see-through, so the name behind the grid shows until the tiles cover it
   float al = mix(1., a, uClear);
-  o = vec4(max(col, BG) * al, al);
+  o = vec4(max(col * lift, BG) * al, al);
 }`;
 
 type ReelWall = HTMLElement & { reelPause?: (b: boolean) => void; reelOut?: (v: number) => void; reelIntro?: (reveal: number, zoom: number) => void; reelPlay?: () => void; reelReady?: Promise<void> };
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { intro?: boolean } = {}): boolean {
   let renderer: Renderer;
-  try { renderer = new Renderer({ alpha: true, premultipliedAlpha: true, dpr: Math.min(2.5, devicePixelRatio) }); } catch { return false; }
+  try { renderer = new Renderer({ alpha: true, premultipliedAlpha: true, dpr: Math.min(3, devicePixelRatio) }); } catch { return false; }
   const gl = renderer.gl;
   if (!renderer.isWebgl2) return false;
   gl.clearColor(0, 0, 0, 0);
@@ -118,7 +127,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { 
       atlas.image = cv; u.uAtlas.value = 1;
     });
   const program = new Program(gl, { vertex, fragment, depthTest: false, uniforms: {
-    tA: { value: tex[0] }, tB: { value: tex[1] }, tAtlas: { value: atlas }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uText: { value: 0 }, uOut: { value: 0 },
+    tA: { value: tex[0] }, tB: { value: tex[1] }, tAtlas: { value: atlas }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uDot: { value: Math.round(CELL * renderer.dpr) / renderer.dpr }, uText: { value: 0 }, uOut: { value: 0 },
     uCam: { value: [0, 0] }, uKa: { value: [0, 0] }, uKb: { value: [1, 0] }, uZoom: { value: 1 }, uShut: { value: 0 }, uReveal: { value: 1 }, uAtlas: { value: 0 }, uClear: { value: 0 },
   } });
   if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) return false; // keep the image wall
