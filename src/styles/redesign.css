@@ -741,7 +741,7 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
   font-family: 'Bernini Ink', Georgia, serif; font-size: clamp(48px, 6.4vw, 112px); line-height: 1.02; letter-spacing: -0.01em; color: #fff; text-align: center; text-shadow: 0 2px 40px rgba(0,0,0,.55); }
 .ld-line { display: block; overflow: hidden; padding: 0 0.08em 0.06em; }
 .ld-line > span { display: block; will-change: transform; }
-.ld-sans { font-family: 'Geist Sans', system-ui, sans-serif; font-weight: 400; font-size: 0.62em; letter-spacing: -0.02em; line-height: 1.15; margin-top: 0.12em; }
+.ld-sans { font-family: 'Geist Sans', system-ui, sans-serif; font-weight: 400; letter-spacing: 0; margin-top: 6px; color: var(--text-2, #cfcfcf); }
 .dswipe { position: fixed; top: 50%; left: 0; z-index: 70; display: flex; opacity: 0; transform: translateY(-50%); transform-origin: 10px 10px; pointer-events: none; color: var(--accent); }
 .dswipe svg { flex: none; margin: -4px -5px 0 0; }
 .dswipe span { margin-top: 9px; padding: 3px 9px 4px; border-radius: 4px; background: var(--accent); color: #0e0e0e; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; }
