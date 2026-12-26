@@ -741,3 +741,4 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
   font-family: 'Bernini Ink', Georgia, serif; font-size: clamp(48px, 6.4vw, 112px); line-height: 1.02; letter-spacing: -0.01em; color: #fff; text-align: center; text-shadow: 0 2px 40px rgba(0,0,0,.55); }
 .ld-line { display: block; overflow: hidden; padding: 0 0.08em 0.06em; }
 .ld-line > span { display: block; will-change: transform; }
+.ld-sans { font-family: 'Geist Sans', system-ui, sans-serif; font-weight: 400; font-size: 0.62em; letter-spacing: -0.02em; line-height: 1.15; margin-top: 0.12em; }
