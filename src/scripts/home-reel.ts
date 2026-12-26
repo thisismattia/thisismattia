@@ -1,7 +1,6 @@
-// Phone home: one piece of work at a time fills the screen behind the intro, standing still.
-// Seen through a fine, even halftone screen (like garcy.studio): every other 1.5px cell is darkened, the rest
-// shows the image slightly pixelated and dimmed, so the work stays readable. Darker behind the text.
-// To change, the whole screen dims and coarsens for a moment and opens on the next image. Tap to open the case.
+// Phone home: one piece of work at a time fills the screen behind the intro, standing still, in full quality
+// under a dark overlay (darker behind the text). To change, a fine halftone (every other 1.5px cell darkened,
+// image pixelated) fades in and coarsens, the next image comes in under it, and it fades out completely. Tap to open the case.
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
 const WORK: [string, string][] = [
@@ -21,13 +20,14 @@ vec2 cover(vec2 px){ float ra = uRes.x / uRes.y; vec2 fit = ra > .625 ? vec2(1.,
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   float shut = clamp((abs(uF) - ${f1(0.5 - CLOSE / SECONDS)}) / ${f1(CLOSE / SECONDS)}, 0., 1.); // 0 open, 1 closed: the image changes there
-  float k = ${f1(CELL)} * mix(1., 3., smoothstep(.2, 1., shut));       // cell size, coarser while changing
+  float k = ${f1(CELL)} * mix(1., 3., smoothstep(.3, 1., shut));       // cell size, coarser while changing
   vec2 cell = floor(px / k), block = floor(px / (2. * k));
   float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
-  vec3 col = texture(tMap, cover((block + .5) * 2. * k)).rgb;              // the image, pixelated to the 2x2 block
-  float top = 1. - smoothstep(uText + 6., uText + 160., px.y);            // the part behind the text
-  float lift = mix(1., .42, top) * mix(1., .12, shut) + uTime * 0.;
-  o = vec4(max(col * mix(.2, .78, on) * lift, vec3(.055)), 1.);
+  vec3 full = texture(tMap, cover(px)).rgb;                               // the image, full quality
+  vec3 ht = texture(tMap, cover((block + .5) * 2. * k)).rgb * mix(.25, 1., on); // the halftone, only while changing
+  float top = 1. - smoothstep(uText + 6., uText + 180., px.y);            // the part behind the text
+  float lift = mix(.62, .3, top) * mix(1., .15, smoothstep(.5, 1., shut)) + uTime * 0.;
+  o = vec4(max(mix(full, ht, smoothstep(0., .45, shut)) * lift, vec3(.055)), 1.);
 }`;
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
