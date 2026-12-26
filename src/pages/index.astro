@@ -303,8 +303,23 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         nm.style.fontSize = getComputedStyle(h1).fontSize; nm.style.lineHeight = getComputedStyle(h1).lineHeight;
         if (intro) { const st = nm.querySelector<HTMLElement>('.ld-sans')!; st.style.fontSize = getComputedStyle(intro).fontSize; st.style.lineHeight = getComputedStyle(intro).lineHeight; }
         ld.appendChild(nm);
-        const lines = [...nm.querySelectorAll<HTMLElement>('.ld-line > span')];
-        gsap.set(lines, { yPercent: 110 });
+        // every letter is its own cell: it decodes out of the dither's ASCII ramp, and dissolves back into it
+        const cells: { el: HTMLElement; at: number; out: number }[] = [];
+        nm.querySelectorAll<HTMLElement>('.ld-line > span').forEach((line, li) => {
+          const txt = line.textContent || ''; line.textContent = '';
+          [...txt].forEach((ch, i) => {
+            const c = document.createElement('span'); c.className = 'ld-c'; c.textContent = ch; line.appendChild(c);
+            if (ch.trim()) cells.push({ el: c, at: li * 0.18 + (i / txt.length) * 0.5 + Math.random() * 0.12, out: Math.random() * 0.75 });
+          });
+        });
+        const RAMP = '.:-=+*#%@░▒▓█', rnd = () => RAMP[(Math.random() * RAMP.length) | 0];
+        const paint = (c: HTMLElement, state: 0 | 1 | 2) => { // 0 hidden, 1 a glyph, 2 the letter
+          if (state === 2) { c.removeAttribute('data-g'); c.style.opacity = '1'; }
+          else if (state === 1) { c.dataset.g = rnd(); c.classList.toggle('is-hot', Math.random() < 0.18); c.style.opacity = '1'; }
+          else { c.style.opacity = '0'; }
+        };
+        cells.forEach((c) => paint(c.el, 0));
+        const dec = { p: 0 }, dis = { p: 0 };
         gsap.set(h1, { autoAlpha: 0 });
         // the grid: a flat, tight 9-column grid over the whole screen. It starts spread wide on a curved surface
         // (big gaps, outer tiles leaning in and closer) and pulls together until it's flat and edge to edge.
@@ -344,10 +359,14 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         // each one is revealed through the halftone, like the phone home: coarse and dark, settling to a faint screen
         tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.70);
         tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.70);
-        // the title rises in line by line on its own, before any image
-        tl.to(lines, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.12 }, 0.05);
-        // no exit of its own: the images come in over it and cover it, then it's gone once the grid is flat
-        tl.to(nm, { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, 1.95);
+        // the title decodes on its own before any image: each cell flickers through the ramp, then locks to its letter
+        tl.to(dec, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => cells.forEach((c) => {
+          const d = dec.p - c.at; paint(c.el, d < -0.12 ? 0 : d < 0.14 ? 1 : 2);
+        }) }, 0.05);
+        // as the images close in over it, the letters break back into glyphs and drop out, scattered
+        tl.to(dis, { p: 1, duration: 0.7, ease: 'none', onUpdate: () => cells.forEach((c) => {
+          const d = dis.p - c.out; paint(c.el, d < 0 ? 2 : d < 0.18 ? 1 : 0);
+        }) }, 1.65);
         // 2. ...and the whole formation pulls in until it's a flat, tight grid
         tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.85);
         // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
