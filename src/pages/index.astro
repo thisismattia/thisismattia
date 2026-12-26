@@ -359,10 +359,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         fly.forEach((f, i) => {
           tl.add(() => {
             const m = media[f.to].getBoundingClientRect();
-            gsap.to(f.el, { left: m.left, top: m.top, width: m.width, height: m.height, borderRadius: 14, duration: 1.15, ease: 'expo.inOut' });
+            gsap.to(f.el, { left: m.left, top: m.top, width: m.width, height: m.height, duration: 1.15, ease: 'expo.inOut' });
             gsap.to(f.el.querySelectorAll('.ld-ht, .ld-dk'), { opacity: 0, duration: 0.9, ease: 'power2.inOut' });
             // straight from the grid to the card, the nearest first, each tucking in under the cover
-            stacks.get(f.el)!.forEach((t, j) => gsap.to(t, { left: m.left, top: m.top, width: m.width, height: m.height, x: 0, y: 0, borderRadius: 14, zIndex: 2,
+            stacks.get(f.el)!.forEach((t, j) => gsap.to(t, { left: m.left, top: m.top, width: m.width, height: m.height, x: 0, y: 0, zIndex: 2,
               duration: 1.2, delay: 0.04 + j * 0.018, ease: 'expo.inOut', onComplete: () => gsap.set(t, { autoAlpha: 0 }) }));
           }, 2.3 + i * 0.05);
         });
