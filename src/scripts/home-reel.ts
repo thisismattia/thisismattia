@@ -49,7 +49,8 @@ vec4 grid(vec2 px){
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   float shut = max(uShut, uOut);
-  float k = ${f1(CELL)} * mix(1., 3., smoothstep(.25, 1., shut));       // cell size, coarser while the camera is out
+  // the grid keeps the fine checker of the hero (not big pixels): the tiles stay readable under it
+  float k = ${f1(CELL)} * mix(1., 1.35, smoothstep(.25, 1., uShut)) * mix(1., 3., smoothstep(.5, 1., uOut));
   vec2 cell = floor(px / k), block = floor(px / (2. * k));
   float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
   vec4 g = grid(px);
