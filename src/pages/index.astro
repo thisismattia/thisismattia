@@ -512,16 +512,21 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       cur.innerHTML = document.querySelector('.swipe')?.innerHTML || '';
       document.body.appendChild(cur);
       const cols = Array.from(sc.querySelectorAll<HTMLElement>(':scope > section.col'));
-      const DRAG = 120, MS = 2300, running: Animation[] = []; let timer = 0, over = false;
+      const DRAG = 100, MS = 2300, running: Animation[] = []; let timer = 0, over = false;
       const quit = () => { if (over) return; over = true; clearTimeout(timer); running.forEach((r) => r.cancel()); cur.remove(); };
       const pass = (last: boolean) => {
         if (over || sc.scrollLeft > 10) return quit();
+        // only the column cut off on the right moves; the cursor sits in the empty space under its intro
+        const col = cols.filter((c) => c.getBoundingClientRect().left < innerWidth - 40).pop(); if (!col) return quit();
+        const head = col.querySelector<HTMLElement>('.col-head p') || col.querySelector<HTMLElement>('.col-head'), body = col.querySelector<HTMLElement>('.col-body');
+        const hb = head!.getBoundingClientRect(), bt = body?.firstElementChild?.getBoundingClientRect().top ?? hb.bottom + 120;
+        cur.style.left = `${Math.min(hb.left + 150, innerWidth - 140)}px`; cur.style.top = `${(hb.bottom + bt) / 2}px`;
         const pull = 'cubic-bezier(.6, 0, .2, 1)', at = (x: number, o: number, k: number) => ({ transform: `translate(${x}px, -50%) scale(${k})`, opacity: o });
         running.push(cur.animate([
           { ...at(26, 0, 1), offset: 0, easing: 'ease-out' }, { ...at(0, 1, 1), offset: 0.16 }, { ...at(0, 1, 0.9), offset: 0.28, easing: pull },
           { ...at(-DRAG, 1, 0.9), offset: 0.68 }, { ...at(-DRAG, last ? 0 : 1, last ? 0.9 : 1), offset: 0.76 }, { ...at(-DRAG, 0, 1), offset: 0.9 }, { ...at(-DRAG, 0, 1), offset: 1 },
         ], { duration: MS }));
-        cols.forEach((c) => running.push(c.animate([
+        [col].forEach((c) => running.push(c.animate([
           { transform: 'none', offset: 0 }, { transform: 'none', offset: 0.28, easing: pull }, { transform: `translateX(${-DRAG}px)`, offset: 0.68, easing: 'cubic-bezier(.4, 0, .2, 1)' }, { transform: 'none', offset: 1 },
         ], { duration: MS })));
         timer = window.setTimeout(last ? quit : () => pass(true), last ? MS : MS + 350);
