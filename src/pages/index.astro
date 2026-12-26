@@ -294,11 +294,14 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         // full-screen dither under the grid; the name copied on top of it, exactly over the real one
         const ldBg = ld.querySelector<HTMLCanvasElement>('[data-ld-bg]');
         if (ldBg) initDither(ldBg, { host: ld, shape: 'field', pixel: 3 });
-        const h1 = side.querySelector<HTMLElement>('h1')!, hr = h1.getBoundingClientRect(), hs = getComputedStyle(h1);
-        const nm = h1.cloneNode(true) as HTMLElement;
-        Object.assign(nm.style, { position: 'absolute', margin: '0', left: `${hr.left}px`, top: `${hr.top}px`, width: `${hr.width}px`, font: hs.font, letterSpacing: hs.letterSpacing, color: hs.color, zIndex: '3' });
-        nm.querySelectorAll('a').forEach((a) => { a.style.textDecoration = 'none'; a.style.color = 'inherit'; });
+        // the name, big in the middle of the screen over the grid; the real one waits in the side column
+        const h1 = side.querySelector<HTMLElement>('h1')!;
+        const nm = document.createElement('div'); nm.className = 'ld-title';
+        nm.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini.</span></span><span class="ld-line ld-sans"><span>Senior Designer.</span></span>`;
         ld.appendChild(nm);
+        const lines = [...nm.querySelectorAll<HTMLElement>('.ld-line > span')];
+        gsap.set(lines, { yPercent: 110 });
+        gsap.set(h1, { autoAlpha: 0 });
         // the grid: a flat, tight 9-column grid over the whole screen. It starts spread wide on a curved surface
         // (big gaps, outer tiles leaning in and closer) and pulls together until it's flat and edge to edge.
         const pool = (ld.dataset.pool || '').split(',').map((n) => `/images/wall/xl/${n}.webp`);
@@ -329,16 +332,20 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         gsap.set(media, { autoAlpha: 0 });
         gsap.set(rest, { autoAlpha: 0 });
         root.classList.remove('ld-on');
-        const tl = gsap.timeline({ onComplete: () => { ld.remove(); gsap.set([...sideBits, head, ...bodies, ...media, ...rest], { clearProps: 'all' }); } });
+        const tl = gsap.timeline({ onComplete: () => { ld.remove(); gsap.set([h1, ...sideBits, head, ...bodies, ...media, ...rest], { clearProps: 'all' }); } });
         if (location.search.includes('ldslow')) tl.timeScale(0.2);
         const byD = [...tiles].sort((a, b) => +a.dataset.d! - +b.dataset.d!);
         // 1. the middle appears first, the rest fade in from the edges of the curve...
-        tl.to(byD, { autoAlpha: 1, duration: 0.5, ease: 'power1.out', stagger: 0.012 }, 0.1);
+        tl.to(byD, { autoAlpha: 1, duration: 0.5, ease: 'power1.out', stagger: 0.012 }, 0.70);
         // each one is revealed through the halftone, like the phone home: coarse and dark, settling to a faint screen
-        tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.1);
-        tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.1);
+        tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.70);
+        tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.70);
+        // the title rises in line by line on its own, before any image
+        tl.to(lines, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.12 }, 0.05);
+        // no exit of its own: the images come in over it and cover it, then it's gone once the grid is flat
+        tl.to(nm, { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, 1.95);
         // 2. ...and the whole formation pulls in until it's a flat, tight grid
-        tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.25);
+        tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.85);
         // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
         const flyEls = fly.map((f) => f.el);
         // the rest gather behind the covers as small askew stacks: the upper half of the grid behind the two cards on
@@ -364,20 +371,20 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             // straight from the grid to the card, the nearest first, each tucking in under the cover
             stacks.get(f.el)!.forEach((t, j) => gsap.to(t, { left: m.left, top: m.top, width: m.width, height: m.height, x: 0, y: 0, zIndex: 2,
               duration: 1.2, delay: 0.04 + j * 0.018, ease: 'expo.inOut', onComplete: () => gsap.set(t, { autoAlpha: 0 }) }));
-          }, 2.3 + i * 0.05);
+          }, 2.90 + i * 0.05);
         });
         // 5. the interface builds around them; the full-screen texture hands over to the page's own
-        if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 3.20);
-        tl.to(sideBits, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', stagger: 0.05 }, 3.25);
-        tl.to(head, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 3.40);
-        tl.set(media, { autoAlpha: 1 }, 4.02);
-        tl.set([nm, ...flyEls], { autoAlpha: 0 }, 4.04);
-        tl.to(bodies, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', stagger: 0.06 }, 3.75);
+        if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 3.80);
+        tl.to([h1, ...sideBits], { autoAlpha: 1, duration: 0.6, ease: 'power1.out', stagger: 0.05 }, 3.85);
+        tl.to(head, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 4.00);
+        tl.set(media, { autoAlpha: 1 }, 4.62);
+        tl.set(flyEls, { autoAlpha: 0 }, 4.64);
+        tl.to(bodies, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', stagger: 0.06 }, 4.35);
         // 6. then the other columns open out from behind Shipped, as before
         // the other columns just appear, a soft fade that runs column by column and card by card, left to right
         const restItems = rest.map((c) => [c.querySelector<HTMLElement>('.col-head'), ...Array.from(c.querySelectorAll<HTMLElement>(':scope .col-body > *'))].filter(Boolean) as HTMLElement[]);
-        tl.set(rest, { autoAlpha: 1 }, 3.30);
-        restItems.forEach((items, ci) => items.forEach((el, ii) => tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity,visibility' }, 3.30 + ci * 0.12 + Math.min(ii, 12) * 0.05)));
+        tl.set(rest, { autoAlpha: 1 }, 3.90);
+        restItems.forEach((items, ci) => items.forEach((el, ii) => tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity,visibility' }, 3.90 + ci * 0.12 + Math.min(ii, 12) * 0.05)));
       } else {
         root.classList.remove('ld-on'); ld?.remove();
         if (desk && cols.length) accordion(document.querySelector<HTMLElement>('.side')!, cols, 0.25);
