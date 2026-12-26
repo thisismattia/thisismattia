@@ -754,3 +754,6 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
 .ld-c[data-g="3"]::after { background: repeating-conic-gradient(var(--d) 0 25%, transparent 0 50%) 0 0 / 2px 2px; }
 .ld-c[data-g="4"]::after { background: linear-gradient(var(--d) 0 0) 0 0 / 3px 3px; background-image: radial-gradient(var(--d) 0 1.4px, transparent 1.6px); background-size: 6px 6px; }
 .ld-c.is-hot[data-g]::after { --d: var(--accent); }
+
+/* Column intros: one line each on desktop */
+@media (min-width: 761px) { .col-head p { max-width: none; white-space: nowrap; letter-spacing: -0.01em; } }
