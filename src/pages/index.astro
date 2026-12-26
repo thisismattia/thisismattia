@@ -340,9 +340,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         // each one is revealed through the halftone, like the phone home: coarse and dark, settling to a faint screen
         tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.70);
         tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.70);
-        // the title rises in line by line while the grid gathers, and leaves upwards before the covers fly
+        // the title rises in line by line on its own, before any image
         tl.to(lines, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.12 }, 0.05);
-        tl.to(lines, { yPercent: -110, duration: 0.7, ease: 'expo.in', stagger: 0.08 }, 2.15);
+        // no exit of its own: the images come in over it and cover it, then it's gone once the grid is flat
+        tl.to(nm, { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, 1.95);
         // 2. ...and the whole formation pulls in until it's a flat, tight grid
         tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.85);
         // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
