@@ -20,18 +20,18 @@ const vertex = `#version 300 es
 in vec2 position; void main(){ gl_Position = vec4(position, 0., 1.); }`;
 const fragment = `#version 300 es
 precision highp float;
-uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform vec2 uCam, uKa, uKb; uniform float uDpr, uText, uOut, uZoom, uShut, uReveal, uAtlas; out vec4 o;
+uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform vec2 uCam, uKa, uKb; uniform float uClear, uDpr, uText, uOut, uZoom, uShut, uReveal, uAtlas; out vec4 o;
 const float N = ${f1(N)}, AC = ${f1(AC)}, AR = ${f1(AR)};
 const vec3 BG = vec3(.055);
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 // the colour of the grid at a point on screen (css px)
-vec3 grid(vec2 px){
+vec4 grid(vec2 px){
   float ra = uRes.x / uRes.y;
   vec2 S = ra > .625 ? vec2(uRes.x, uRes.x / .625) : vec2(uRes.y * .625, uRes.y); // a tile covers the screen at zoom 1
   vec2 P = S + S.x * .08;                                                          // pitch: tile + gap
   vec2 w = (px - uRes * .5) / uZoom + uCam * P;
   vec2 t = floor((w + P * .5) / P), l = w - t * P;
-  if (any(greaterThan(abs(l), S * .5))) return BG;
+  if (any(greaterThan(abs(l), S * .5))) return vec4(BG, 0.);
   vec2 lt = l / S + .5;                                                            // 0..1, top-down
   vec3 c;
   if (t == uKa) c = texture(tA, vec2(lt.x, 1. - lt.y)).rgb;
@@ -44,7 +44,7 @@ vec3 grid(vec2 px){
   // loader: tiles appear from the middle out, each at its own moment
   float d = length((t - floor(uCam + .5)) * vec2(1., 1.6));
   float a = clamp(uReveal * 3.2 - d * .38 - hash(t) * .7, 0., 1.);
-  return mix(BG, c, a);
+  return vec4(mix(BG, c, a), a);
 }
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
@@ -52,23 +52,26 @@ void main(){
   float k = ${f1(CELL)} * mix(1., 3., smoothstep(.25, 1., shut));       // cell size, coarser while the camera is out
   vec2 cell = floor(px / k), block = floor(px / (2. * k));
   float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
-  vec3 full = grid(px);
-  vec3 ht = grid((block + .5) * 2. * k) * mix(mix(.25, .5, smoothstep(.3, 1., uShut)), 1., on);
+  vec4 g = grid(px);
+  vec3 full = g.rgb;
+  vec3 ht = grid((block + .5) * 2. * k).rgb * mix(mix(.25, .5, smoothstep(.3, 1., uShut)), 1., on);
   float top = 1. - smoothstep(uText + 6., uText + 180., px.y);            // the part behind the text
   float lift = mix(.62, .3, top) * mix(1., 1.25, smoothstep(.2, 1., uShut)) * mix(1., .15, smoothstep(.5, 1., uOut));
   float grad = 1. - smoothstep(uText, uText + .45 * uRes.y, px.y);     // halftone strongest just under the intro, easing to 20% lower down
   float amt = max(mix(.2, 1., grad), smoothstep(0., .45, shut));
-  o = vec4(max(mix(full, ht, amt) * lift, BG), 1.);
+  // during the loader the gaps are see-through, so the name behind the grid shows until the tiles cover it
+  float al = mix(1., g.a, uClear);
+  o = vec4(max(mix(full, ht, amt) * lift, BG) * al, al);
 }`;
 
 type ReelWall = HTMLElement & { reelPause?: (b: boolean) => void; reelOut?: (v: number) => void; reelIntro?: (reveal: number, zoom: number) => void; reelPlay?: () => void; reelReady?: Promise<void> };
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { intro?: boolean } = {}): boolean {
   let renderer: Renderer;
-  try { renderer = new Renderer({ alpha: false, dpr: Math.min(2.5, devicePixelRatio) }); } catch { return false; }
+  try { renderer = new Renderer({ alpha: true, premultipliedAlpha: true, dpr: Math.min(2.5, devicePixelRatio) }); } catch { return false; }
   const gl = renderer.gl;
   if (!renderer.isWebgl2) return false;
-  gl.clearColor(0.055, 0.055, 0.055, 1);
+  gl.clearColor(0, 0, 0, 0);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ims: HTMLImageElement[] = [];
   const tex = WORK.map(([name], i) => {
@@ -86,7 +89,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { 
     });
   const program = new Program(gl, { vertex, fragment, depthTest: false, uniforms: {
     tA: { value: tex[0] }, tB: { value: tex[1] }, tAtlas: { value: atlas }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uText: { value: 0 }, uOut: { value: 0 },
-    uCam: { value: [0, 0] }, uKa: { value: [0, 0] }, uKb: { value: [1, 0] }, uZoom: { value: 1 }, uShut: { value: 0 }, uReveal: { value: 1 }, uAtlas: { value: 0 },
+    uCam: { value: [0, 0] }, uKa: { value: [0, 0] }, uKb: { value: [1, 0] }, uZoom: { value: 1 }, uShut: { value: 0 }, uReveal: { value: 1 }, uAtlas: { value: 0 }, uClear: { value: 0 },
   } });
   if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) return false; // keep the image wall
   const u = program.uniforms, mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
@@ -127,9 +130,9 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { 
   // Let's talk: the page closes the reel through the halftone (0 open → 1 shut, near black) before going to Contact.
   w.reelOut = (v) => { u.uOut.value = v; draw(); };
   // The loader: the page drives how much of the grid has appeared and how far in the camera is, then hands over.
-  if (opts.intro) { u.uReveal.value = 0; u.uZoom.value = 0.16; u.uShut.value = 1; }
+  if (opts.intro) { u.uClear.value = 1; u.uReveal.value = 0; u.uZoom.value = 0.16; u.uShut.value = 1; }
   w.reelIntro = (reveal, zoom) => { u.uReveal.value = reveal; u.uZoom.value = zoom; u.uShut.value = shutOf(zoom); draw(); };
-  w.reelPlay = () => { u.uReveal.value = 1; u.uZoom.value = 1; u.uShut.value = 0; playing = true; };
+  w.reelPlay = () => { u.uClear.value = 0; u.uReveal.value = 1; u.uZoom.value = 1; u.uShut.value = 0; playing = true; };
   wall.addEventListener('click', () => { location.href = `/work/${WORK[img(cur)][1]}`; });
 
   size(); new ResizeObserver(size).observe(wall); document.fonts?.ready.then(size);

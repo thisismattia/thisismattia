@@ -542,7 +542,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         box.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini.</span></span><span class="ld-line ld-sans"><span>Senior Designer.</span></span>`;
         box.style.fontSize = nameSize.fontSize; box.style.lineHeight = nameSize.lineHeight;
         if (introP) { const st = box.querySelector<HTMLElement>('.ld-sans')!; st.style.fontSize = getComputedStyle(introP).fontSize; st.style.lineHeight = getComputedStyle(introP).lineHeight; }
-        document.body.appendChild(box);
+        w.prepend(box); // behind the reel's canvas: the grid comes in over it
         const cells: { el: HTMLElement; at: number; out: number }[] = [];
         box.querySelectorAll<HTMLElement>('.ld-line > span').forEach((line, li) => {
           const txt = line.textContent || ''; line.textContent = '';
