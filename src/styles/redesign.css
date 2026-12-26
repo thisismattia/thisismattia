@@ -754,3 +754,9 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
 .ld-c[data-g="3"]::after { background: repeating-conic-gradient(var(--d) 0 25%, transparent 0 50%) 0 0 / 2px 2px; }
 .ld-c[data-g="4"]::after { background: linear-gradient(var(--d) 0 0) 0 0 / 3px 3px; background-image: radial-gradient(var(--d) 0 1.4px, transparent 1.6px); background-size: 6px 6px; }
 .ld-c.is-hot[data-g]::after { --d: var(--accent); }
+
+/* Phone loader: the home UI waits while the name resolves and the camera dives into the first image */
+html.mld-on .side > :not(.wall), html.mld-on .mtop { opacity: 0; }
+.mld-title { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
+  font-family: 'Bernini Ink', Georgia, serif; color: #fff; text-align: center; }
+.mld-title .ld-line { display: block; }
