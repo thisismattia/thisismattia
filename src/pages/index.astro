@@ -595,22 +595,34 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       document.querySelectorAll('section.col[id]').forEach((s) => io.observe(s));
     }
 
-  // Scroll hint: the right-most visible column nudges left every few seconds until the user scrolls sideways.
+  // Scroll hint, desktop: the same cursor as on the phone. It arrives over the cut-off column on the right, presses
+  // and drags the columns to the left, twice, then lets go. Scrolling sideways at any moment ends it.
   {
     const sc = document.querySelector<HTMLElement>('.cols');
     const wide = matchMedia('(min-width: 761px)').matches;
     if (sc && wide && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const edge = () => Array.from(sc.querySelectorAll<HTMLElement>(':scope > section.col'))
-        .filter((c) => c.getBoundingClientRect().left < innerWidth - 40).pop();
-      const nudge = () => {
-        if (sc.scrollLeft > 20) return stop();
-        const c = edge(); if (!c) return;
-        c.classList.remove('is-nudge'); void c.offsetWidth; c.classList.add('is-nudge');
+      const cur = document.createElement('div'); cur.className = 'dswipe'; cur.setAttribute('aria-hidden', 'true');
+      cur.innerHTML = document.querySelector('.swipe')?.innerHTML || '';
+      document.body.appendChild(cur);
+      const cols = Array.from(sc.querySelectorAll<HTMLElement>(':scope > section.col'));
+      const DRAG = 120, MS = 2300, running: Animation[] = []; let timer = 0, over = false;
+      const quit = () => { if (over) return; over = true; clearTimeout(timer); running.forEach((r) => r.cancel()); cur.remove(); };
+      const pass = (last: boolean) => {
+        if (over || sc.scrollLeft > 10) return quit();
+        const pull = 'cubic-bezier(.6, 0, .2, 1)', at = (x: number, o: number, k: number) => ({ transform: `translate(${x}px, -50%) scale(${k})`, opacity: o });
+        running.push(cur.animate([
+          { ...at(26, 0, 1), offset: 0, easing: 'ease-out' }, { ...at(0, 1, 1), offset: 0.16 }, { ...at(0, 1, 0.9), offset: 0.28, easing: pull },
+          { ...at(-DRAG, 1, 0.9), offset: 0.68 }, { ...at(-DRAG, last ? 0 : 1, last ? 0.9 : 1), offset: 0.76 }, { ...at(-DRAG, 0, 1), offset: 0.9 }, { ...at(-DRAG, 0, 1), offset: 1 },
+        ], { duration: MS }));
+        cols.forEach((c) => running.push(c.animate([
+          { transform: 'none', offset: 0 }, { transform: 'none', offset: 0.28, easing: pull }, { transform: `translateX(${-DRAG}px)`, offset: 0.68, easing: 'cubic-bezier(.4, 0, .2, 1)' }, { transform: 'none', offset: 1 },
+        ], { duration: MS })));
+        timer = window.setTimeout(last ? quit : () => pass(true), last ? MS : MS + 350);
       };
-      const first = setTimeout(nudge, 2600);
-      const loop = setInterval(nudge, 4200);
-      const stop = () => { clearTimeout(first); clearInterval(loop); sc.querySelectorAll('.is-nudge').forEach((c) => c.classList.remove('is-nudge')); };
-      sc.addEventListener('scroll', () => { if (sc.scrollLeft > 20) stop(); }, { passive: true });
+      // after the loader when it plays, otherwise a few seconds after the page opens
+      timer = window.setTimeout(() => pass(false), document.querySelector('.ld') ? 6500 : 3500);
+      sc.addEventListener('scroll', () => { if (sc.scrollLeft > 10) quit(); }, { passive: true });
+      sc.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > 2 || e.shiftKey) quit(); }, { passive: true });
     }
   }
 
