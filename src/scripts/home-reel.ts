@@ -27,7 +27,7 @@ void main(){
   vec3 ht = texture(tMap, cover((block + .5) * 2. * k)).rgb * mix(.25, 1., on); // the halftone, only while changing
   float top = 1. - smoothstep(uText + 6., uText + 180., px.y);            // the part behind the text
   float lift = mix(.62, .3, top) * mix(1., .15, smoothstep(.5, 1., shut)) + uTime * 0.;
-  o = vec4(max(mix(full, ht, mix(.1, 1., smoothstep(0., .45, shut))) * lift, vec3(.055)), 1.); // 10% halftone at rest
+  o = vec4(max(mix(full, ht, mix(.2, 1., smoothstep(0., .45, shut))) * lift, vec3(.055)), 1.); // 20% halftone at rest
 }`;
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean) {
