@@ -722,3 +722,12 @@ a.ship:hover { color: var(--text); }
 
 /* Intro: keep "Precious Plastic" in one piece */
 .intro-phone a { white-space: nowrap; }
+
+/* Desktop loader (index): hidden UI until the script takes over; tiles live in a fixed layer above the page */
+.ld { display: none; }
+html.ld-on .ld, .ld:has(.ld-tile[style]) { display: block; }
+.ld { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.ld-tile { position: absolute; overflow: hidden; border-radius: 6px; background: #161616; will-change: transform, left, top, width, height; }
+.ld-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ld-tile i { position: absolute; inset: 0; background: rgba(14, 14, 14, 0.82); opacity: 0; }
+html.ld-on .cols > section.col, html.ld-on .side > :not(h1):not(.wall), html.ld-on .stack-bg { visibility: hidden; }
