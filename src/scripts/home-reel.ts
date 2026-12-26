@@ -4,8 +4,8 @@
 import { Renderer, Program, Mesh, Texture, Triangle } from 'ogl';
 
 const WORK: [string, string][] = [
-  ['pm-boxes', 'pure-melt'], ['gg-phone', 'genki-greens'], ['pp-patch', 'precious-plastic'], ['mg-chef', 'maggese'], ['pm-pure', 'pure-melt'],
-  ['pp-map', 'precious-plastic'], ['pm-range', 'pure-melt'], ['pm-almond', 'pure-melt'], ['pp-fund', 'precious-plastic'], ['gg-greens', 'genki-greens'], ['mg-dish', 'maggese'],
+  ['pm-pure', 'pure-melt'], ['gg-phone', 'genki-greens'], ['pp-fund', 'precious-plastic'], ['mg-chef', 'maggese'], ['pm-range', 'pure-melt'], ['pp-patch', 'precious-plastic'],
+  ['gg-greens', 'genki-greens'], ['pm-almond', 'pure-melt'], ['pp-map', 'precious-plastic'], ['mg-dish', 'maggese'], ['pm-boxes', 'pure-melt'],
 ]; // vertical, 1000x1600
 const SECONDS = 5, CLOSE = 0.7, CELL = 1.5; // per image; time to close (and to open again); css px per halftone cell
 const mod = (a: number, n: number) => ((a % n) + n) % n;
