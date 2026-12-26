@@ -301,7 +301,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         // the name, big in the middle of the screen over the grid; the real one waits in the side column
         const h1 = side.querySelector<HTMLElement>('h1')!;
         const nm = document.createElement('div'); nm.className = 'ld-title';
-        nm.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini.</span></span><span class="ld-line ld-sans"><span>Senior Designer.</span></span>`;
+        nm.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini</span></span><span class="ld-line ld-sans"><span>Senior Designer</span></span>`;
         // same size as the name in the side column; the role at the size of the intro text under it
         const intro = side.querySelector<HTMLElement>(':scope > p');
         nm.style.fontSize = getComputedStyle(h1).fontSize; nm.style.lineHeight = getComputedStyle(h1).lineHeight;
@@ -542,7 +542,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const nameSize = getComputedStyle(document.querySelector('.mtabs-name') || document.body);
         const introP = document.querySelector<HTMLElement>('.side > p');
         const box = document.createElement('div'); box.className = 'mld-title';
-        box.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini.</span></span><span class="ld-line ld-sans"><span>Senior Designer.</span></span>`;
+        box.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini</span></span><span class="ld-line ld-sans"><span>Senior Designer</span></span>`;
         box.style.fontSize = nameSize.fontSize; box.style.lineHeight = nameSize.lineHeight;
         if (introP) { const st = box.querySelector<HTMLElement>('.ld-sans')!; st.style.fontSize = getComputedStyle(introP).fontSize; st.style.lineHeight = getComputedStyle(introP).lineHeight; }
         w.prepend(box); // behind the reel's canvas: the grid comes in over it
