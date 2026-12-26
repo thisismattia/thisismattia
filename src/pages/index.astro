@@ -427,7 +427,24 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     // Contact (nav) and the main CTA: slide all the way to the end, where the form opens.
     document.querySelectorAll<HTMLAnchorElement>('a[href="#chat"]').forEach((a) => {
       a.addEventListener('click', (e) => {
-        if (!stackScroller || matchMedia('(max-width: 760px)').matches) return;
+        if (!stackScroller) return;
+        if (matchMedia('(max-width: 760px)').matches) {
+          // Phone, from home: the reel closes through its halftone and the intro fades, then Contact opens.
+          const wall = document.querySelector<HTMLElement & { reelOut?: (v: number) => void }>('.wall.is-reel');
+          const chatEl = document.getElementById('chat');
+          if (!wall?.reelOut || !chatEl || stackScroller.scrollLeft > 10 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          e.preventDefault();
+          const bits = Array.from(document.querySelectorAll<HTMLElement>('.side > :not(.wall):not(canvas), .mtop'));
+          const k = { v: 0 };
+          gsap.timeline({ onComplete: () => {
+            chatEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start', inline: 'start' });
+            history.replaceState(null, '', '#chat');
+            requestAnimationFrame(() => { wall.reelOut!(0); gsap.set(bits, { clearProps: 'opacity' }); });
+          } })
+            .to(bits, { opacity: 0, duration: 0.45, ease: 'power2.in' }, 0)
+            .to(k, { v: 1, duration: 0.8, ease: 'power2.in', onUpdate: () => wall.reelOut!(k.v) }, 0);
+          return;
+        }
         e.preventDefault();
         stackScroller.scrollTo({ left: stackScroller.scrollWidth, behavior: 'smooth' });
       });

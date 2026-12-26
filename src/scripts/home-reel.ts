@@ -15,11 +15,11 @@ const vertex = `#version 300 es
 in vec2 position; void main(){ gl_Position = vec4(position, 0., 1.); }`;
 const fragment = `#version 300 es
 precision highp float;
-uniform sampler2D tMap; uniform vec2 uRes; uniform float uDpr, uF, uText, uTime; out vec4 o;
+uniform sampler2D tMap; uniform vec2 uRes; uniform float uDpr, uF, uText, uTime, uOut; out vec4 o;
 vec2 cover(vec2 px){ float ra = uRes.x / uRes.y; vec2 fit = ra > .625 ? vec2(1., .625 / ra) : vec2(ra / .625, 1.), uv = px / uRes; return (vec2(uv.x, 1. - uv.y) - .5) * fit + .5; }
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
-  float shut = clamp((abs(uF) - ${f1(0.5 - CLOSE / SECONDS)}) / ${f1(CLOSE / SECONDS)}, 0., 1.); // 0 open, 1 closed: the image changes there
+  float shut = max(clamp((abs(uF) - ${f1(0.5 - CLOSE / SECONDS)}) / ${f1(CLOSE / SECONDS)}, 0., 1.), uOut); // 0 open, 1 closed: the image changes there; uOut closes it on the way to Contact
   float k = ${f1(CELL)} * mix(1., 3., smoothstep(.3, 1., shut));       // cell size, coarser while changing
   vec2 cell = floor(px / k), block = floor(px / (2. * k));
   float on = mod(cell.x + cell.y, 2.);                                    // checker: every other cell darkened
@@ -44,7 +44,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean): boolean
     im.onload = () => { t.image = im; }; im.src = `/images/wall/xl/${name}.webp`; return t;
   });
   const program = new Program(gl, { vertex, fragment, depthTest: false, uniforms: {
-    tMap: { value: tex[0] }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uF: { value: 0 }, uText: { value: 0 }, uTime: { value: 0 },
+    tMap: { value: tex[0] }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uF: { value: 0 }, uText: { value: 0 }, uTime: { value: 0 }, uOut: { value: 0 },
   } });
   if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) return false; // keep the image wall
   const u = program.uniforms, mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
@@ -60,6 +60,8 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean): boolean
   };
 
   let p = 0.2, now = 0, clock = 0; // p counts images: .5 = the first one, open
+  // Let's talk: the page closes the reel through the halftone (0 open → 1 shut, near black) before going to Contact.
+  (wall as HTMLElement & { reelOut?: (v: number) => void }).reelOut = (v) => { u.uOut.value = v; draw(clock); };
   wall.addEventListener('click', () => { location.href = `/work/${WORK[mod(Math.floor(p), WORK.length)][1]}`; });
 
   size(); new ResizeObserver(size).observe(wall); document.fonts?.ready.then(size);

@@ -289,10 +289,16 @@ export function initChat(root: HTMLElement) {
     if (revealed) return; revealed = true;
     if (REDUCED) return start();
     // Mechanical: a dot opens to a line from the centre, the line opens to the box, in hard steps.
+    // The dot sits at the centre of what's on screen (on a phone the panel can be taller than the screen).
+    const origin = () => {
+      const r = root.getBoundingClientRect();
+      const y = Math.min(r.height, Math.max(0, (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2 - r.top));
+      return `50% ${y.toFixed(0)}px`;
+    };
     const kids = Array.from(root.children);
     gsap.set(kids, { autoAlpha: 0 });
     gsap.timeline({ delay: 0.6, onComplete: start })
-      .set(root, { autoAlpha: 1, transformOrigin: '50% 50%', scaleX: 0.01, scaleY: 0.006, '--ret': '-4px' })
+      .set(root, { autoAlpha: 1, transformOrigin: origin(), scaleX: 0.01, scaleY: 0.006, '--ret': '-4px' })
       .to(root, { scaleX: 1, duration: 0.42, ease: 'steps(7)' })
       .to(root, { scaleY: 1, duration: 0.42, ease: 'steps(7)' }, '+=.12')
       .set(root, { clearProps: 'transform' })
