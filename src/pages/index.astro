@@ -400,7 +400,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
           setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, MS + 60);
           timer = window.setTimeout(last ? done : () => pass(true), last ? MS * 0.36 : MS + 350);
         };
-        timer = window.setTimeout(() => pass(false), 900);
+        timer = window.setTimeout(() => pass(false), 3500); // waits a few seconds before the first drag
         stackScroller.addEventListener('touchstart', quit, { passive: true, once: true });
         stackScroller.addEventListener('scroll', () => { if (stackScroller.scrollLeft > 10) quit(); }, { passive: true });
       }
