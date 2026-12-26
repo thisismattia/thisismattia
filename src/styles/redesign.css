@@ -771,3 +771,6 @@ html.ld-on .cols > section.col, html.ld-on .side > :not(.wall), html.ld-on .stac
   .ship-m__t span { text-wrap: pretty; }
   .ship-m__t i { margin-top: auto; padding-top: 4px; font-style: normal; color: #6a6a6a; }
 }
+
+/* Phones: intros use the full width, so short ones stay on one line */
+@media (max-width: 760px) { .col-head p { max-width: none; } }
