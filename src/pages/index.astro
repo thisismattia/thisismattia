@@ -312,7 +312,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
             if (ch.trim()) cells.push({ el: c, at: li * 0.18 + (i / txt.length) * 0.5 + Math.random() * 0.12, out: Math.random() * 0.75 });
           });
         });
-        const RAMP = '.:-=+*#%@░▒▓█', rnd = () => RAMP[(Math.random() * RAMP.length) | 0];
+        const RAMP = '.:-=+*#%@', rnd = () => RAMP[(Math.random() * RAMP.length) | 0];
         const paint = (c: HTMLElement, state: 0 | 1 | 2) => { // 0 hidden, 1 a glyph, 2 the letter
           if (state === 2) { c.removeAttribute('data-g'); c.style.opacity = '1'; }
           else if (state === 1) { c.dataset.g = rnd(); c.classList.toggle('is-hot', Math.random() < 0.18); c.style.opacity = '1'; }
