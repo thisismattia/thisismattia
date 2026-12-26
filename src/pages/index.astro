@@ -93,6 +93,8 @@ const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" ar
 const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .6l1.3 2.8 3 .3-2.3 2 .7 3L5 7.2 2.3 8.7l.7-3-2.3-2 3-.3z" fill="currentColor"/></svg>';
 ---
 <Redesign>
+  {/* Phone home: the tabs wait until the swipe hint has pulled them in */}
+  <script is:inline>if (matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('is-hinting');</script>
   <header class="mtop"><div class="mtrack">
   <a href="#home" class="mtabs-name" aria-current="true">Mattia Bernini</a>
   <nav class="mtabs" aria-label="Sections">
@@ -102,7 +104,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     <a href="#resume">Resume</a>
     <a href="#chat">Contact</a>
   </nav>
-  </div></header>
+  </div>
+  <div class="swipe" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3.1 1.9 16.9 6.6c1.2.4 1.2 2 .1 2.5l-5 2.3a1.6 1.6 0 0 0-.8.8l-2.2 5c-.5 1.1-2.1 1-2.5-.1L1.7 3.4c-.3-.9.5-1.8 1.4-1.5Z" fill="currentColor"/></svg><span>Swipe left</span></div>
+  </header>
   <main class="cols stack">
     <canvas class="stack-bg" data-stack-bg aria-hidden="true"></canvas>
     <aside id="home" class="col side" aria-label="About Mattia">
@@ -376,23 +380,30 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         document.body.append(box);
       }
 
-      // Swipe hint: on every load Work bounces in over the home (which stays put) and the tabs bounce with it.
-      // Two smaller reminders follow, until the first swipe or tap on a tab.
-      let hints = 0, timer = 0;
-      const stop = () => { clearTimeout(timer); hints = 9; };
-      const bounce = (els: Element[], d: number, ms: number, delay: number) => els.forEach((el) => el.animate(
-        [0, -d, 0, -d * 0.38, 0, -d * 0.12, 0].map((x, k) => ({ transform: `translateX(${x}px)`, offset: [0, 0.26, 0.52, 0.68, 0.82, 0.91, 1][k], easing: k % 2 ? 'cubic-bezier(.5, 0, .8, .4)' : 'cubic-bezier(.2, .7, .4, 1)' })),
-        { duration: ms, delay }));
-      const hint = () => {
-        if (!phone.matches || cur !== 0 || hints >= 3) return;
-        const first = hints++ === 0, ms = first ? 1600 : 1200;
-        bounce(tabs.slice(1), first ? 60 : 40, ms, 0); bounce([panels[1]], first ? 140 : 84, ms, 60);
-        stackScroller.classList.add('is-sliding'); setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, ms + 80);
-        timer = window.setTimeout(hint, 5500);
-      };
-      if (phone.matches && from <= 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(hint, 450);
-      stackScroller.addEventListener('scroll', () => { if (phone.matches && stackScroller.scrollLeft > 40) stop(); }, { passive: true });
-      bar.addEventListener('scroll', () => { if (bar.scrollLeft > 20) stop(); }, { passive: true });
+      // Swipe hint, on every load: a cursor drags to the left and Work peeks in with it.
+      // The second drag pulls the tabs in too. A swipe or tap at any moment ends it and shows the tabs.
+      const root = document.documentElement, cursor = document.querySelector<HTMLElement>('.swipe');
+      if (cursor && root.classList.contains('is-hinting')) {
+        const DRAG = Math.max(20, Math.min(92, cursor.offsetLeft - tabs[0].offsetWidth - 10)), MS = 2300, running: Animation[] = []; let timer = 0; // stops before the name
+        const done = () => { clearTimeout(timer); root.classList.remove('is-hinting'); };
+        const quit = () => { done(); running.forEach((a) => a.cancel()); };
+        const pass = (last: boolean) => {
+          const pull = 'cubic-bezier(.6, 0, .2, 1)', at = (x: number, o: number, sc: number) => ({ transform: `translate(${x}px, -50%) scale(${sc})`, opacity: o });
+          running.push(cursor.animate([
+            { ...at(26, 0, 1), offset: 0, easing: 'ease-out' }, { ...at(0, 1, 1), offset: 0.16 }, { ...at(0, 1, 0.9), offset: 0.28, easing: pull }, // arrives, presses
+            { ...at(-DRAG, 1, 0.9), offset: 0.68 }, { ...at(-DRAG, last ? 0 : 1, last ? 0.9 : 1), offset: 0.76 }, { ...at(-DRAG, 0, 1), offset: 0.9 }, { ...at(-DRAG, 0, 1), offset: 1 }, // drags, lets go
+          ], { duration: MS }));
+          running.push(panels[1].animate([
+            { transform: 'none', offset: 0 }, { transform: 'none', offset: 0.28, easing: pull }, { transform: `translateX(${-DRAG}px)`, offset: 0.68, easing: 'cubic-bezier(.4, 0, .2, 1)' }, { transform: 'none', offset: 1 },
+          ], { duration: MS }));
+          stackScroller.classList.add('is-sliding');
+          setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, MS + 60);
+          timer = window.setTimeout(last ? done : () => pass(true), last ? MS * 0.36 : MS + 350);
+        };
+        timer = window.setTimeout(() => pass(false), 900);
+        stackScroller.addEventListener('touchstart', quit, { passive: true, once: true });
+        stackScroller.addEventListener('scroll', () => { if (stackScroller.scrollLeft > 10) quit(); }, { passive: true });
+      }
     }
 
     // Contact (nav) and the main CTA: slide all the way to the end, where the form opens.
