@@ -20,7 +20,7 @@ const vertex = `#version 300 es
 in vec2 position; void main(){ gl_Position = vec4(position, 0., 1.); }`;
 const fragment = `#version 300 es
 precision highp float;
-uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform float uDpr, uText, uOut, uCam, uKa, uZoom, uShut, uReveal, uAtlas; out vec4 o;
+uniform sampler2D tA, tB, tAtlas; uniform vec2 uRes; uniform vec2 uCam, uKa, uKb; uniform float uDpr, uText, uOut, uZoom, uShut, uReveal, uAtlas; out vec4 o;
 const float N = ${f1(N)}, AC = ${f1(AC)}, AR = ${f1(AR)};
 const vec3 BG = vec3(.055);
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -29,20 +29,20 @@ vec3 grid(vec2 px){
   float ra = uRes.x / uRes.y;
   vec2 S = ra > .625 ? vec2(uRes.x, uRes.x / .625) : vec2(uRes.y * .625, uRes.y); // a tile covers the screen at zoom 1
   vec2 P = S + S.x * .08;                                                          // pitch: tile + gap
-  vec2 w = (px - uRes * .5) / uZoom + vec2(uCam * P.x, 0.);
+  vec2 w = (px - uRes * .5) / uZoom + uCam * P;
   vec2 t = floor((w + P * .5) / P), l = w - t * P;
   if (any(greaterThan(abs(l), S * .5))) return BG;
   vec2 lt = l / S + .5;                                                            // 0..1, top-down
   vec3 c;
-  if (t.y == 0. && t.x == uKa) c = texture(tA, vec2(lt.x, 1. - lt.y)).rgb;
-  else if (t.y == 0. && t.x == uKa + 1.) c = texture(tB, vec2(lt.x, 1. - lt.y)).rgb;
+  if (t == uKa) c = texture(tA, vec2(lt.x, 1. - lt.y)).rgb;
+  else if (t == uKb) c = texture(tB, vec2(lt.x, 1. - lt.y)).rgb;
   else if (uAtlas > .5) {
     float i = mod(t.x + 5. * t.y, N), col = mod(i, AC), row = floor(i / AC);
     vec2 q = clamp(lt, .004, .996);
     c = texture(tAtlas, vec2((col + q.x) / AC, 1. - (row + q.y) / AR)).rgb;
   } else c = vec3(.09);
   // loader: tiles appear from the middle out, each at its own moment
-  float d = length((t - vec2(floor(uCam + .5), 0.)) * vec2(1., 1.6));
+  float d = length((t - floor(uCam + .5)) * vec2(1., 1.6));
   float a = clamp(uReveal * 3.2 - d * .38 - hash(t) * .7, 0., 1.);
   return mix(BG, c, a);
 }
@@ -61,7 +61,7 @@ void main(){
   o = vec4(max(mix(full, ht, amt) * lift, BG), 1.);
 }`;
 
-type ReelWall = HTMLElement & { reelOut?: (v: number) => void; reelIntro?: (reveal: number, zoom: number) => void; reelPlay?: () => void; reelReady?: Promise<void> };
+type ReelWall = HTMLElement & { reelPause?: (b: boolean) => void; reelOut?: (v: number) => void; reelIntro?: (reveal: number, zoom: number) => void; reelPlay?: () => void; reelReady?: Promise<void> };
 
 export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { intro?: boolean } = {}): boolean {
   let renderer: Renderer;
@@ -86,7 +86,7 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { 
     });
   const program = new Program(gl, { vertex, fragment, depthTest: false, uniforms: {
     tA: { value: tex[0] }, tB: { value: tex[1] }, tAtlas: { value: atlas }, uRes: { value: [1, 1] }, uDpr: { value: renderer.dpr }, uText: { value: 0 }, uOut: { value: 0 },
-    uCam: { value: 0 }, uKa: { value: 0 }, uZoom: { value: 1 }, uShut: { value: 0 }, uReveal: { value: 1 }, uAtlas: { value: 0 },
+    uCam: { value: [0, 0] }, uKa: { value: [0, 0] }, uKb: { value: [1, 0] }, uZoom: { value: 1 }, uShut: { value: 0 }, uReveal: { value: 1 }, uAtlas: { value: 0 },
   } });
   if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) return false; // keep the image wall
   const u = program.uniforms, mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
@@ -102,16 +102,35 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { 
   };
   const shutOf = (z: number) => Math.max(0, Math.min(1, (1 - z) / (1 - Z_OUT)));
 
-  let p = 0, now = 0, playing = !opts.intro; // p counts images: image i holds from i, the change to i+1 runs over its last TRANS seconds
+  let p = 0, now = 0, playing = !opts.intro; // p counts images: image i holds from i, the change to the next runs over its last TRANS seconds
+  // the walk through the grid: each change goes to a random neighbouring tile (any of the eight around it, now and
+  // then two away), never straight back and never to an image seen in the last few changes
+  const img = (t: number[]) => mod(t[0] + 5 * t[1], N);
+  let cur = [0, 0], nxt = [1, 0], zOut = Z_OUT, step = 0;
+  const seen: number[] = [0];
+  const pick = () => {
+    const opts: number[][] = [];
+    for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) {
+      const far = Math.max(Math.abs(dx), Math.abs(dy)); if (!far) continue;
+      const t = [cur[0] + dx, cur[1] + dy];
+      if (seen.includes(img(t))) continue;
+      for (let k = 0; k < (far === 1 ? 3 : 1); k++) opts.push(t); // neighbours more often than two away
+    }
+    nxt = opts.length ? opts[(Math.random() * opts.length) | 0] : [cur[0] + 1, cur[1]];
+    zOut = Z_OUT * (0.85 + Math.random() * 0.3) / Math.max(1, Math.hypot(nxt[0] - cur[0], nxt[1] - cur[1]) * 0.75); // pulls back further for a longer trip
+  };
+  const setTiles = () => { u.uKa.value = cur; u.uKb.value = nxt; tex[img(cur)] && (u.tA.value = tex[img(cur)]); u.tB.value = tex[img(nxt)]; };
+  pick(); setTiles();
   const w = wall as ReelWall;
   w.reelReady = ready;
+  let paused = false; w.reelPause = (b) => { paused = b; }; // the page holds the image still while its swipe hint plays
   // Let's talk: the page closes the reel through the halftone (0 open → 1 shut, near black) before going to Contact.
   w.reelOut = (v) => { u.uOut.value = v; draw(); };
   // The loader: the page drives how much of the grid has appeared and how far in the camera is, then hands over.
   if (opts.intro) { u.uReveal.value = 0; u.uZoom.value = 0.16; u.uShut.value = 1; }
   w.reelIntro = (reveal, zoom) => { u.uReveal.value = reveal; u.uZoom.value = zoom; u.uShut.value = shutOf(zoom); draw(); };
   w.reelPlay = () => { u.uReveal.value = 1; u.uZoom.value = 1; u.uShut.value = 0; playing = true; };
-  wall.addEventListener('click', () => { location.href = `/work/${WORK[mod(Math.floor(p), N)][1]}`; });
+  wall.addEventListener('click', () => { location.href = `/work/${WORK[img(cur)][1]}`; });
 
   size(); new ResizeObserver(size).observe(wall); document.fonts?.ready.then(size);
   if (still) { const wait = () => (tex[0].image ? draw() : requestAnimationFrame(wait)); wait(); return true; }
@@ -119,16 +138,19 @@ export function initHomeReel(wall: HTMLElement, visible: () => boolean, opts: { 
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (time - (now || time)) / 1000); now = time;
     if (document.hidden || !visible()) return;
-    const i = Math.floor(p);
-    u.tA.value = tex[mod(i, N)]; u.tB.value = tex[mod(i + 1, N)]; u.uKa.value = i;
-    if (!playing) { u.uCam.value = i; draw(); return; }
-    if (!tex[mod(i, N)].image) { draw(); return; }
+    if (!playing) { u.uCam.value = cur; draw(); return; }
+    if (!tex[img(cur)].image || paused) { draw(); return; }
     p += dt / SECONDS;
-    const f = p - Math.floor(p), s = Math.max(0, (f - (1 - TRANS / SECONDS)) / (TRANS / SECONDS)); // 0 holding, 0..1 changing
+    if (Math.floor(p) > step) { // arrived: the next tile is home now, choose where to go after it
+      step = Math.floor(p); cur = nxt; seen.push(img(cur)); if (seen.length > 5) seen.shift(); pick(); setTiles();
+      wall.dispatchEvent(new CustomEvent('reel-swap', { detail: step }));
+    }
+    const f = p - step, s = Math.max(0, (f - (1 - TRANS / SECONDS)) / (TRANS / SECONDS)); // 0 holding, 0..1 changing
     const out = band(0, 0.42, s) * (1 - band(0.58, 1, s));
-    const z = Math.exp(Math.log(Z_OUT) * out);
+    const z = Math.exp(Math.log(zOut) * out);
     u.uZoom.value = z; u.uShut.value = shutOf(z);
-    u.uCam.value = Math.floor(p) + ease(band(0.28, 0.72, s));
+    const m = ease(band(0.28, 0.72, s));
+    u.uCam.value = [cur[0] + (nxt[0] - cur[0]) * m, cur[1] + (nxt[1] - cur[1]) * m];
     draw();
   };
   requestAnimationFrame(loop);

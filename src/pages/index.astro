@@ -591,7 +591,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const root = document.documentElement, cursor = document.querySelector<HTMLElement>('.swipe');
       if (cursor && root.classList.contains('is-hinting')) {
         const DRAG = Math.max(20, Math.min(92, cursor.offsetLeft - tabs[0].offsetWidth - 10)), MS = 2300, running: Animation[] = []; let timer = 0; // stops before the name
-        const done = () => { clearTimeout(timer); root.classList.remove('is-hinting'); };
+        const reelWall = document.querySelector<HTMLElement & { reelPause?: (b: boolean) => void }>('.wall');
+        const done = () => { clearTimeout(timer); root.classList.remove('is-hinting'); reelWall?.reelPause?.(false); };
         const quit = () => { done(); running.forEach((a) => a.cancel()); };
         const pass = (last: boolean) => {
           const pull = 'cubic-bezier(.6, 0, .2, 1)', at = (x: number, o: number, sc: number) => ({ transform: `translate(${x}px, -50%) scale(${sc})`, opacity: o });
@@ -606,8 +607,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
           setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, MS + 60);
           timer = window.setTimeout(last ? done : () => pass(true), last ? MS * 0.36 : MS + 350);
         };
-        if (root.classList.contains('mld-on')) addEventListener('mld-done', () => { timer = window.setTimeout(() => pass(false), 900); }, { once: true });
-        else timer = window.setTimeout(() => pass(false), 3500); // waits a few seconds before the first drag
+        // it waits until the home has changed image twice, and plays while the image holds still (the reel pauses for it),
+        // so it never crosses the grid. Without the reel, a few seconds after load.
+        const start = () => { reelWall?.reelPause?.(true); pass(false); };
+        const onSwap = (e: Event) => { if ((e as CustomEvent).detail >= 2) { reelWall!.removeEventListener('reel-swap', onSwap); timer = window.setTimeout(start, 400); } };
+        if (reelWall) reelWall.addEventListener('reel-swap', onSwap);
+        setTimeout(() => { if (!reelWall?.classList.contains('is-reel') && root.classList.contains('is-hinting')) timer = window.setTimeout(start, 3500); }, 1500);
         stackScroller.addEventListener('touchstart', quit, { passive: true, once: true });
         stackScroller.addEventListener('scroll', () => { if (stackScroller.scrollLeft > 10) quit(); }, { passive: true });
       }
