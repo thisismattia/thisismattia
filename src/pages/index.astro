@@ -294,11 +294,14 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         // full-screen dither under the grid; the name copied on top of it, exactly over the real one
         const ldBg = ld.querySelector<HTMLCanvasElement>('[data-ld-bg]');
         if (ldBg) initDither(ldBg, { host: ld, shape: 'field', pixel: 3 });
-        const h1 = side.querySelector<HTMLElement>('h1')!, hr = h1.getBoundingClientRect(), hs = getComputedStyle(h1);
-        const nm = h1.cloneNode(true) as HTMLElement;
-        Object.assign(nm.style, { position: 'absolute', margin: '0', left: `${hr.left}px`, top: `${hr.top}px`, width: `${hr.width}px`, font: hs.font, letterSpacing: hs.letterSpacing, color: hs.color, zIndex: '3' });
-        nm.querySelectorAll('a').forEach((a) => { a.style.textDecoration = 'none'; a.style.color = 'inherit'; });
+        // the name, big in the middle of the screen over the grid; the real one waits in the side column
+        const h1 = side.querySelector<HTMLElement>('h1')!;
+        const nm = document.createElement('div'); nm.className = 'ld-title';
+        nm.innerHTML = ['Mattia Bernini.', 'Senior Designer.'].map((l) => `<span class="ld-line"><span>${l}</span></span>`).join('');
         ld.appendChild(nm);
+        const lines = [...nm.querySelectorAll<HTMLElement>('.ld-line > span')];
+        gsap.set(lines, { yPercent: 110 });
+        gsap.set(h1, { autoAlpha: 0, y: 14 });
         // the grid: a flat, tight 9-column grid over the whole screen. It starts spread wide on a curved surface
         // (big gaps, outer tiles leaning in and closer) and pulls together until it's flat and edge to edge.
         const pool = (ld.dataset.pool || '').split(',').map((n) => `/images/wall/xl/${n}.webp`);
@@ -329,7 +332,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         gsap.set(media, { autoAlpha: 0 });
         gsap.set(rest, { autoAlpha: 0 });
         root.classList.remove('ld-on');
-        const tl = gsap.timeline({ onComplete: () => { ld.remove(); gsap.set([...sideBits, head, ...bodies, ...media, ...rest], { clearProps: 'all' }); } });
+        const tl = gsap.timeline({ onComplete: () => { ld.remove(); gsap.set([h1, ...sideBits, head, ...bodies, ...media, ...rest], { clearProps: 'all' }); } });
         if (location.search.includes('ldslow')) tl.timeScale(0.2);
         const byD = [...tiles].sort((a, b) => +a.dataset.d! - +b.dataset.d!);
         // 1. the middle appears first, the rest fade in from the edges of the curve...
@@ -337,6 +340,9 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         // each one is revealed through the halftone, like the phone home: coarse and dark, settling to a faint screen
         tl.fromTo(byD.map((t) => t.querySelector('.ld-ht')), { backgroundSize: '12px 12px', opacity: 1 }, { backgroundSize: '3px 3px', opacity: 0.22, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.1);
         tl.fromTo(byD.map((t) => t.querySelector('.ld-dk')), { opacity: 0.9 }, { opacity: 0.38, duration: 1.1, ease: 'power2.out', stagger: 0.012 }, 0.1);
+        // the title rises in line by line while the grid gathers, and leaves upwards before the covers fly
+        tl.to(lines, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.12 }, 0.35);
+        tl.to(lines, { yPercent: -110, duration: 0.7, ease: 'expo.in', stagger: 0.08 }, 1.55);
         // 2. ...and the whole formation pulls in until it's a flat, tight grid
         tl.to(tiles, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.7, ease: 'expo.inOut' }, 0.25);
         // 3. it holds for a beat, then the two Work posters leave for their cards and the rest drops away
@@ -368,10 +374,10 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         });
         // 5. the interface builds around them; the full-screen texture hands over to the page's own
         if (ldBg) tl.to(ldBg, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 3.20);
-        tl.to(sideBits, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05 }, 3.25);
+        tl.to([h1, ...sideBits], { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05 }, 3.25);
         tl.to(head, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 3.40);
         tl.set(media, { autoAlpha: 1 }, 4.02);
-        tl.set([nm, ...flyEls], { autoAlpha: 0 }, 4.04);
+        tl.set(flyEls, { autoAlpha: 0 }, 4.04);
         tl.to(bodies, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.06 }, 3.75);
         // 6. then the other columns open out from behind Shipped, as before
         tl.add(() => { gsap.set(rest, { autoAlpha: 1 }); accordion(rest[0], rest, 0); }, 3.70);
