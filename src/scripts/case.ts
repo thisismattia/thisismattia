@@ -251,7 +251,7 @@ export function initCase() {
         const d = ((((i - p + n / 2) % n) + n) % n) - n / 2, k = Math.abs(d), near = Math.min(k, 1), s = 1 - .2 * near;
         const x = Math.sign(d) * (near * (.9 * w + gap) + Math.max(k - 1, 0) * (.8 * w + gap));
         c.style.transform = `translate3d(${x}px,0,0) scale(${s})`;
-        c.style.opacity = k < 2 ? '1' : '0';
+        c.style.opacity = k < 2 ? String(1 - .7 * Math.min(1, k)) : '0'; // full in the middle, in shadow (30%) on the sides; the pattern does the leaving
       });
     };
     // the fade: the site's ASCII pattern lies over the stage in the page's colour. It only eats into the outer fifth of the
