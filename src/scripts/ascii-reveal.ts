@@ -37,18 +37,19 @@ const loaded = (el: HTMLElement) => new Promise<void>((r) => {
   m.addEventListener('load', () => r(), { once: true }); m.addEventListener('error', () => r(), { once: true }); setTimeout(r, 4000);
 });
 
-export const asciiReveal = async (el: HTMLElement) => {
+// always: also animate high up on the screen; step: ms per frame
+export const asciiReveal = async (el: HTMLElement, { always = false, step: ms = STEP } = {}) => {
   if (still || !CSS.supports('(mask-image: none) or (-webkit-mask-image: none)')) { el.classList.add('in'); return; }
   let f: string[] = [];
   try { f = await (frames ||= build()); await loaded(el); } catch { el.classList.add('in'); return; }
   const set = (k: string, v: string) => { el.style.setProperty(`-webkit-mask-${k}`, v); el.style.setProperty(`mask-${k}`, v); };
   const r = el.getBoundingClientRect();
-  if (r.top < innerHeight * 0.4) { el.classList.add('in'); return; } // scrolled past quickly, or loaded late: just show it, never animate mid-page
+  if (!always && r.top < innerHeight * 0.4) { el.classList.add('in'); return; } // scrolled past quickly, or loaded late: just show it, never animate mid-page
   // each image starts elsewhere in the tile, so neighbours don't match
   set('size', `${SIZE}px ${SIZE}px`); set('repeat', 'repeat'); set('position', `${-6 * Math.round((r.left * 7) % CELLS)}px ${-6 * Math.round(Math.random() * CELLS)}px`);
   const t0 = performance.now(); let last = -1;
   const step = (t: number) => {
-    const i = Math.floor(Math.max(0, t - t0) / STEP);
+    const i = Math.floor(Math.max(0, t - t0) / ms);
     if (i >= f.length) { ['image', 'size', 'repeat', 'position'].forEach((k) => { el.style.removeProperty(`-webkit-mask-${k}`); el.style.removeProperty(`mask-${k}`); }); return; }
     if (i !== last) { last = i; set('image', `url(${f[i]})`); el.classList.add('in'); }
     requestAnimationFrame(step);

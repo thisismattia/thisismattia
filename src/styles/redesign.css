@@ -776,6 +776,12 @@ html.mld-on .side > :not(.wall), html.mld-on .mtop { opacity: 0; }
   .ship-m__t b { font-weight: 500; color: var(--text-2); margin-bottom: 3px; }
   .ship-m__t span { text-wrap: pretty; }
   .ship-m__t i { margin-top: auto; padding-top: 4px; font-style: normal; color: #6a6a6a; }
+  /* phone animation, scripts/ship-rows.ts: closed rows show only the name */
+  .ship-anim .ship { row-gap: 0; } .ship-anim .ship-m { height: 0; overflow: hidden; } .ship-anim .is-open .ship-m { height: auto; }
+  .ship-anim .ship-m > * { margin-top: 12px; } /* the gap under the name opens with the card */
+  .ship-anim .ship-m img, .ship-anim .ship-m__ph { opacity: 0; } .ship-anim .ship-m .in { opacity: 1; }
+  .ship-anim .ship-m__t > * { opacity: 0; } .ship-anim .is-open .ship-m__t > * { opacity: 1; transition: opacity .35s ease .62s; } .ship-anim .is-open .ship-m__t > b { transition-delay: .42s; }
+  .ship-anim .is-open .ship-m__t > i { transition-delay: .74s; } .ship-anim .is-done .ship-m__t > * { transition: none; }
 }
 
 /* Phones: intros use the full width, so short ones stay on one line */
