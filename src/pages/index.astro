@@ -97,6 +97,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
 <Redesign>
   {/* Phone home: the tabs wait until the swipe hint has pulled them in */}
   <script is:inline>if (matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('is-hinting');</script>
+  <script is:inline>(function(){ try { if (matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches && (!location.hash || location.hash === '#home') && (location.search.indexOf('loader') > -1 || !sessionStorage.getItem('mld'))) document.documentElement.classList.add('mld-on'); } catch (e) {} })();</script>
   {/* Desktop loader: once per visit (or with ?loader), before first paint */}
   <script is:inline>try { if (matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches && (location.search.includes('loader') || !sessionStorage.getItem('ld')) && (!location.hash || location.hash === '#home')) document.documentElement.classList.add('ld-on'); } catch (e) {}</script>
   <div class="ld" aria-hidden="true" data-pool={ldPool.join(',')}><canvas class="ld-bg" data-ld-bg></canvas></div>
@@ -532,7 +533,54 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         set(); stackScroller.addEventListener('scroll', set, { passive: true });
       };
       const wall = document.querySelector<HTMLElement>('.wall'), preview = new URLSearchParams(location.search).has('home');
-      if (phone.matches && wall) import('../scripts/home-reel').then((m) => { if (m.initHomeReel(wall, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98)) clearBar(); else wall.classList.add('no-reel'); }).catch(() => wall.classList.add('no-reel'));
+      // Phone loader (first visit per session, or ?loader): the name resolves out of dither on its own, then the grid of
+      // work appears far out behind it, tile by tile, and the camera dives into the first image, which is the home.
+      const mroot = document.documentElement, mld = mroot.classList.contains('mld-on');
+      const mldEnd = () => { mroot.classList.remove('mld-on'); dispatchEvent(new Event('mld-done')); };
+      const mobileLoader = (w: HTMLElement & { reelIntro?: (r: number, z: number) => void; reelPlay?: () => void; reelReady?: Promise<void> }) => {
+        try { sessionStorage.setItem('mld', '1'); } catch {}
+        const nameSize = getComputedStyle(document.querySelector('.mtabs-name') || document.body);
+        const introP = document.querySelector<HTMLElement>('.side > p');
+        const box = document.createElement('div'); box.className = 'mld-title';
+        box.innerHTML = `<span class="ld-line ld-serif"><span>Mattia Bernini</span></span><span class="ld-line ld-sans"><span>Senior Designer</span></span>`;
+        box.style.fontSize = nameSize.fontSize; box.style.lineHeight = nameSize.lineHeight;
+        if (introP) { const st = box.querySelector<HTMLElement>('.ld-sans')!; st.style.fontSize = getComputedStyle(introP).fontSize; st.style.lineHeight = getComputedStyle(introP).lineHeight; }
+        w.prepend(box); // behind the reel's canvas: the grid comes in over it
+        const cells: { el: HTMLElement; at: number; out: number }[] = [];
+        box.querySelectorAll<HTMLElement>('.ld-line > span').forEach((line, li) => {
+          const txt = line.textContent || ''; line.textContent = '';
+          [...txt].forEach((ch, i) => {
+            const c = document.createElement('span'); c.className = 'ld-c'; c.textContent = ch; line.appendChild(c);
+            if (ch.trim()) cells.push({ el: c, at: li * 0.18 + (i / txt.length) * 0.5 + Math.random() * 0.12, out: Math.random() * 0.75 });
+          });
+        });
+        const paint = (c: HTMLElement, st: 0 | 1 | 2) => {
+          if (st === 2) { c.removeAttribute('data-g'); c.style.opacity = '1'; }
+          else if (st === 1) { c.dataset.g = String(1 + ((Math.random() * 4) | 0)); c.classList.toggle('is-hot', Math.random() < 0.18); c.style.opacity = '1'; }
+          else c.style.opacity = '0';
+        };
+        cells.forEach((c) => paint(c.el, 0));
+        const ui = Array.from(document.querySelectorAll<HTMLElement>('.side > :not(.wall):not(canvas), .mtop'));
+        const dec = { p: 0 }, dis = { p: 0 }, cam = { r: 0, z: 0 };
+        const slow = location.search.includes('ldslow') ? 0.2 : 1;
+        const t1 = gsap.timeline().timeScale(slow);
+        t1.to(dec, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => cells.forEach((c) => { const d = dec.p - c.at; paint(c.el, d < -0.12 ? 0 : d < 0.14 ? 1 : 2); }) }, 0.05);
+        const go = () => {
+          const t2 = gsap.timeline({ onComplete: () => { w.reelPlay?.(); box.remove(); gsap.set(ui, { clearProps: 'opacity' }); mldEnd(); } }).timeScale(slow);
+          const Z0 = 0.16, apply = () => w.reelIntro?.(cam.r, Math.exp(Math.log(Z0) * (1 - cam.z)));
+          t2.to(cam, { r: 1, duration: 1.3, ease: 'power1.out', onUpdate: apply }, 0);
+          t2.to(dis, { p: 1, duration: 0.7, ease: 'none', onUpdate: () => cells.forEach((c) => { const d = dis.p - c.out; paint(c.el, d < 0 ? 2 : d < 0.18 ? 1 : 0); }) }, 0.55);
+          t2.to(cam, { z: 1, duration: 1.9, ease: 'expo.inOut', onUpdate: apply }, 0.8);
+          t2.fromTo(ui, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power1.out', stagger: 0.06 }, 2.35);
+        };
+        // the grid needs its images: wait for them (a little), and for the name to finish
+        Promise.all([Promise.race([w.reelReady, new Promise((r) => setTimeout(r, 2500))]), new Promise((r) => setTimeout(r, 1300 / slow))]).then(go);
+      };
+      if (phone.matches && wall) import('../scripts/home-reel').then((m) => {
+        if (m.initHomeReel(wall, () => stackScroller.scrollLeft < stackScroller.clientWidth * 0.98, { intro: mld })) { clearBar(); if (mld) mobileLoader(wall); }
+        else { wall.classList.add('no-reel'); mldEnd(); }
+      }).catch(() => { wall.classList.add('no-reel'); mldEnd(); });
+      else if (mld) mldEnd();
 
       // ?home on a computer opens the phone version in a phone-sized frame.
       if (!phone.matches && preview && self === top) {
@@ -546,7 +594,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const root = document.documentElement, cursor = document.querySelector<HTMLElement>('.swipe');
       if (cursor && root.classList.contains('is-hinting')) {
         const DRAG = Math.max(20, Math.min(92, cursor.offsetLeft - tabs[0].offsetWidth - 10)), MS = 2300, running: Animation[] = []; let timer = 0; // stops before the name
-        const done = () => { clearTimeout(timer); root.classList.remove('is-hinting'); };
+        const reelWall = document.querySelector<HTMLElement & { reelPause?: (b: boolean) => void }>('.wall');
+        const done = () => { clearTimeout(timer); root.classList.remove('is-hinting'); reelWall?.reelPause?.(false); };
         const quit = () => { done(); running.forEach((a) => a.cancel()); };
         const pass = (last: boolean) => {
           const pull = 'cubic-bezier(.6, 0, .2, 1)', at = (x: number, o: number, sc: number) => ({ transform: `translate(${x}px, -50%) scale(${sc})`, opacity: o });
@@ -561,7 +610,12 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
           setTimeout(() => { if (stackScroller.scrollLeft < 2) stackScroller.classList.remove('is-sliding'); }, MS + 60);
           timer = window.setTimeout(last ? done : () => pass(true), last ? MS * 0.36 : MS + 350);
         };
-        timer = window.setTimeout(() => pass(false), 3500); // waits a few seconds before the first drag
+        // it waits until the home has changed image twice, and plays while the image holds still (the reel pauses for it),
+        // so it never crosses the grid. Without the reel, a few seconds after load.
+        const start = () => { reelWall?.reelPause?.(true); pass(false); };
+        const onSwap = (e: Event) => { if ((e as CustomEvent).detail >= 2) { reelWall!.removeEventListener('reel-swap', onSwap); timer = window.setTimeout(start, 400); } };
+        if (reelWall) reelWall.addEventListener('reel-swap', onSwap);
+        setTimeout(() => { if (!reelWall?.classList.contains('is-reel') && root.classList.contains('is-hinting')) timer = window.setTimeout(start, 3500); }, 1500);
         stackScroller.addEventListener('touchstart', quit, { passive: true, once: true });
         stackScroller.addEventListener('scroll', () => { if (stackScroller.scrollLeft > 10) quit(); }, { passive: true });
       }
