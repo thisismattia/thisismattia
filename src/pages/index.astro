@@ -713,6 +713,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       const quit = () => { if (over) return; over = true; clearTimeout(timer); running.forEach((r) => r.cancel()); cur.remove(); };
       const pass = (last: boolean) => {
         if (over || sc.scrollLeft > 10) return quit();
+        if (document.querySelector('.take')) { timer = window.setTimeout(() => pass(last), 1500); return; } // a case is open (or reloaded): wait until it closes
         // only the column cut off on the right moves; the cursor sits in the empty space under its intro
         const col = cols.filter((c) => c.getBoundingClientRect().left < innerWidth - 40).pop(); if (!col) return quit();
         const head = col.querySelector<HTMLElement>('.col-head p') || col.querySelector<HTMLElement>('.col-head'), body = col.querySelector<HTMLElement>('.col-body');
@@ -731,6 +732,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
       // after the loader when it plays, otherwise a few seconds after the page opens
       if (document.querySelector('.ld')) addEventListener('ld-done', () => { timer = window.setTimeout(() => pass(false), 900); }, { once: true });
       else timer = window.setTimeout(() => pass(false), 3500);
+      addEventListener('take-open', () => { if (running.length) quit(); }); // a case opened while the hint was playing
       sc.addEventListener('scroll', () => { if (sc.scrollLeft > 10) quit(); }, { passive: true });
       sc.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > 2 || e.shiftKey) quit(); }, { passive: true });
     }
