@@ -57,7 +57,7 @@ html:not(.embed) .cs-hero { max-width: 1100px; margin: 0 auto; }
 html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 
 /* reveal */
-.cs-rv { opacity: 0; translate: 0 18px; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); }
+.cs-rv { opacity: 0; translate: 0 8px; transition: opacity .4s cubic-bezier(.2,.7,.2,1), translate .4s cubic-bezier(.2,.7,.2,1); }
 .cs-rv.in { opacity: 1; translate: 0 0; }
 
 /* blocks */
@@ -119,13 +119,27 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-dots { display: grid; grid-template-columns: repeat(28, 1fr); gap: 6px; margin-top: 16px; }
 .cs-dots i { aspect-ratio: 1; border-radius: 50%; background: #262626; transition: background .3s; } .cs-dots i.on { background: var(--y); }
 
-/* browser frame (components/case/Browser.astro) */
-.bw { position: relative; border-radius: 12px; overflow: hidden; background: #171717; container-type: inline-size; }
-.bw::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); pointer-events: none; } /* hairline over the page too, so light sites keep a clean edge */
-.bw__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 40px; padding: 0 16px; }
-.bw__dots { display: flex; gap: 7px; } .bw__dots i { width: 9px; height: 9px; border-radius: 50%; background: #383838; }
-.bw__url { font-size: 12px; line-height: 1; color: #8d8d8d; white-space: nowrap; }
-@container (max-width: 460px) { .bw__bar { height: 32px; padding: 0 12px; } .bw__dots { gap: 5px; } .bw__dots i { width: 7px; height: 7px; } .bw__url { font-size: 11px; } }
+/* browser frame (components/case/Browser.astro): plain colours only, no gradients */
+.bw { --shell: #131313; --bar: #1b1b1b; --pill: #212121; --line: #3d3d3d; --r: 10px; position: relative; padding: 0 7px 7px; border: 1px solid var(--line); border-radius: 16px; background: var(--shell); container-type: inline-size; }
+.bw svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.bw__top { display: flex; align-items: center; gap: 8px; height: 46px; color: #b4b4b4; }
+.bw__lights { display: flex; gap: 6px; padding: 0 6px 0 9px; } .bw__lights i { width: 10px; height: 10px; border-radius: 50%; background: #ed6a5e; } .bw__lights i:nth-child(2) { background: #f4bf4f; } .bw__lights i:nth-child(3) { background: #61c554; }
+.bw__pill { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; border-radius: 9px; background: var(--pill); } .bw__pill img { width: 14px; height: 14px; }
+.bw__acts { display: flex; gap: 6px; margin-left: auto; }
+/* the tab has no bottom line and covers the screen's top line, so the two read as one outline */
+.bw__tab { position: relative; z-index: 2; align-self: flex-end; display: flex; align-items: center; gap: 8px; height: 38px; margin: 0 0 -1px 4px; padding: 0 11px; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; background: var(--bar); color: #ececec; font-size: 12.5px; line-height: 1; white-space: nowrap; }
+.bw__tab::before, .bw__tab::after { content: ''; position: absolute; bottom: 0; width: var(--r); height: var(--r); border-bottom: 1px solid var(--line); }
+.bw__tab::before { right: 100%; border-right: 1px solid var(--line); border-bottom-right-radius: var(--r); box-shadow: 4px 4px 0 2px var(--bar); clip-path: inset(0 -1px 0 0); }
+.bw__tab::after { left: 100%; border-left: 1px solid var(--line); border-bottom-left-radius: var(--r); box-shadow: -4px 4px 0 2px var(--bar); clip-path: inset(0 0 0 -1px); }
+.bw__tab img { width: 16px; height: 16px; border-radius: 50%; } .bw__x { margin-left: 8px; color: #b4b4b4; }
+.bw__screen { position: relative; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bar); }
+.bw__nav { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; color: #7d7d7d; } .bw__nav i { width: 1px; height: 10px; background: #4a4a4a; } .bw__nav .on { color: #d8d8d8; } .bw__share { margin: 0 7px; }
+@container (max-width: 500px) { .bw__pin, .bw__opt { display: none; } }
+@container (max-width: 420px) {
+  .bw svg { width: 12px; height: 12px; }
+  .bw__top { height: 38px; gap: 6px; } .bw__lights { gap: 5px; padding: 0 4px 0 6px; } .bw__lights i { width: 7px; height: 7px; } .bw__tab { height: 31px; padding: 0 9px; gap: 6px; font-size: 11.5px; } .bw__x { margin-left: 3px; }
+  .bw__pill { height: 24px; padding: 0 6px; border-radius: 7px; } .bw__nav { height: 28px; padding: 0 9px; gap: 5px; }
+}
 
 /* upload */
 .cs-up { text-align: center; padding: 40px 24px; }
