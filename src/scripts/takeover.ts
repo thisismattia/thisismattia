@@ -73,7 +73,7 @@ export function initTakeover() {
     clone.className = 'take-img';
     panel.querySelector('.take-media')!.appendChild(clone);
     if (clone instanceof HTMLVideoElement) { clone.muted = true; clone.currentTime = (src as HTMLVideoElement).currentTime; clone.play().catch(() => {}); }
-    document.body.appendChild(panel);
+    document.body.appendChild(panel); dispatchEvent(new Event('take-open'));
     // the empty black column that sits to the right of the case
     const rest = document.createElement('aside'); rest.className = 'take-rest'; rest.setAttribute('aria-label', 'Project recap');
     const linkIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 5H4.5a3 3 0 000 6h2M9.5 5h2a3 3 0 010 6h-2M5.5 8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
