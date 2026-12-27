@@ -10,7 +10,7 @@ const WORK: [string, string][] = [
   ['gg-greens', 'genki-greens'], ['pm-almond', 'pure-melt'], ['pp-map', 'precious-plastic'], ['mg-dish', 'maggese'], ['pm-boxes', 'pure-melt'],
 ]; // vertical, 1000x1600
 const N = WORK.length, AC = 4, AR = Math.ceil(N / AC), AW = 320, AH = 512; // atlas of small copies for the grid
-const SECONDS = 5, TRANS = 1.9, Z_OUT = 0.3, CELL = 1.5; // per image; of which the change; how far it pulls back; css px per dot of the pattern (rounded to whole device pixels)
+const SECONDS = 4.5, TRANS = 1.71, Z_OUT = 0.3, CELL = 1.5; // per image; of which the change; how far it pulls back; css px per dot of the pattern (rounded to whole device pixels)
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const f1 = (v: number) => v.toFixed(4);
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
