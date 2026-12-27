@@ -6,8 +6,7 @@ export const NAMES: Record<string, string> = { 'precious-plastic': 'Precious Pla
 export const INTROS: Record<string, string> = {
   'precious-plastic': `Nine years building a global open-source recycling movement.
 I joined as the first designer and left as Director, helping turn an idea into a new recycling economy.`,
-  'pure-melt': `Taking a Byron Bay chocolate brand nationwide.
-As Creative Director, I guided the founders from idea to launch.
+  'pure-melt': `As Creative Director, I guided the founders in taking a Byron Bay chocolate brand nationwide.
 The full rebrand included strategy, identity, packaging, subscriptions and a new Shopify store.`,
   'genki-greens': `I guided Genki Greens in their transition from B2B to DTC, selling microgreens as a subscription.
 I helped shape the offer, the subscription and the landing page that launched it.`,
