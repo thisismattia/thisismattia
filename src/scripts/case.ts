@@ -1,3 +1,4 @@
+import { asciiReveal } from './ascii-reveal';
 // Behaviours shared by every case study page (see components/case and styles/case.css).
 const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
 const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
@@ -34,12 +35,11 @@ export function initCase() {
   $$('.cs-ch > *, .cs-close > *, .cs-end > *').forEach((el) => el.classList.add('cs-rv'));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.cs-rv').forEach((el) => io.observe(el));
-  // media fade-in as each image / video scrolls into view
-  // media fade-in, cascading in reading order: left, right, then the next row
+  // media resolves out of the ASCII pattern as it scrolls into view, cascading in reading order: left, right, then the next row
   let q: HTMLElement[] = [], qt = 0;
-  const flush = () => { qt = 0; q.sort((x, y) => { const a = x.getBoundingClientRect(), b = y.getBoundingClientRect(); return Math.abs(a.top - b.top) > 40 ? a.top - b.top : a.left - b.left; }); q.forEach((el, i) => { el.style.transitionDelay = `${i * 140}ms`; el.classList.add('in'); setTimeout(() => { el.style.transitionDelay = ''; }, i * 140 + 1300); }); q = []; };
+  const flush = () => { qt = 0; q.sort((x, y) => { const a = x.getBoundingClientRect(), b = y.getBoundingClientRect(); return Math.abs(a.top - b.top) > 40 ? a.top - b.top : a.left - b.left; }); q.forEach((el, i) => setTimeout(() => asciiReveal(el), i * 140)); q = []; };
   const mio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { q.push(e.target as HTMLElement); mio.unobserve(e.target); if (!qt) qt = requestAnimationFrame(flush); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img, .cs-cards--v .cs-card').filter((el) => !el.closest('.cs-gal, .cs-browser, .cs-marquee, .cs-card__img, .cs-card__t, .cs-press, .cs-box, .cs-left, .cs-ba')).forEach((el) => { el.classList.add('cs-fi'); mio.observe(el); });
+  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img, .cs-cards--v .cs-card').filter((el) => !el.closest('[data-car], .cs-gal, .cs-browser, .cs-marquee, .cs-card__img, .cs-card__t, .cs-press, .cs-box, .cs-left, .cs-ba')).forEach((el) => { el.classList.add('cs-fi'); el.closest('.cs-rv')?.classList.add('in'); mio.observe(el); }); // its block doesn't fade as well
 
   // chapter chip + progress (standalone page)
   const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');
