@@ -1,6 +1,7 @@
 ---
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Chapter from '../../components/case/Chapter.astro';
+import Browser from '../../components/case/Browser.astro';
 import Clip from '../../components/case/Clip.astro';
 import YouTube from '../../components/case/YouTube.astro';
 import ThenNow from '../../components/case/ThenNow.astro';
@@ -90,8 +91,7 @@ const partners = ['unhcr', 'grameen', 'unhabitat', 'moet', 'parley'].map((f) => 
       <li>The plan in four clear steps, so anyone could see where to start</li>
       <li>A standing call to spread the project, giving everyone a part to play</li>
     </ul>
-    <div class="cs-browser full">
-      <div class="cs-browser__bar"><i></i><i></i><i></i><span>preciousplastic.com/en</span></div>
+    <Browser full url="preciousplastic.com/en" icon="/images/pp/logo-v1.svg">
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" />
       <div class="v2site">
         <div class="v2site__nav"><img class="v2site__logo" src="/images/pp/logo-v1.svg" alt="Precious Plastic" /><span>Home</span><span>The plan</span><span>Machines</span><span>Creations</span><span>News</span><em>Start</em></div>
@@ -99,7 +99,7 @@ const partners = ['unhcr', 'grameen', 'unhabitat', 'moet', 'parley'].map((f) => 
         <div class="v2site__hero"><video src="/images/pp/machines-loop.mp4" poster="/images/pp/machines-loop.jpg" autoplay muted loop playsinline aria-label="The Precious Plastic V2 machines"></video></div>
         <div class="v2site__bar">Want to help us? <u>SPREAD</u> the project.</div>
       </div>
-    </div>
+    </Browser>
     <p class="cs-gap">The result: <b class="cs-hl">100M+</b> people reached in the first month. Within a year <b class="cs-hl">2000+</b> people built machines and started recycling on a small scale.</p>
     <div class="cs-press" aria-label="Featured in">
       <a href="https://www.forbes.com/sites/jeffkart/2020/02/12/this-open-source-precious-plastic-project-is-changing-what-waste-means-and-how-recycling-is-done/" target="_blank" rel="noopener" title="Forbes: This Open-Source ‘Precious Plastic’ Project Is Changing What Waste Means"><img src="/images/press/forbes.svg" alt="Forbes" style="height:26px" /></a>
