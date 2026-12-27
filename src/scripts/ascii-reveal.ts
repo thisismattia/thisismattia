@@ -1,10 +1,10 @@
 // Case images arrive like the loader: they resolve out of the site's ASCII pattern, in patches, instead of fading.
 // The pattern is a CSS mask that steps through a few frames of one tile (glyphs of dither.ts, 2px dots, seamless; about as wide as an image, so the patches don't repeat).
-const GLYPHS = [0, 16, 325, 170, 341, 471, 511];
+export const GLYPHS = [0, 16, 325, 170, 341, 471, 511];
 const CELLS = innerWidth < 761 ? 64 : 80, DOT = 2, SIZE = CELLS * 3 * DOT, FRAMES = 8, STEP = 45; // ms per frame
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const bayer = (x: number, y: number) => { let v = 0, s = 16; for (let i = 0; i < 3; i++) { const a = x & 1, b = y & 1; v += (a === b ? a : 3 - a) * s; x >>= 1; y >>= 1; s /= 4; } return v / 64; };
+export const bayer = (x: number, y: number) => { let v = 0, s = 16; for (let i = 0; i < 3; i++) { const a = x & 1, b = y & 1; v += (a === b ? a : 3 - a) * s; x >>= 1; y >>= 1; s /= 4; } return v / 64; };
 // value noise that wraps at the tile's edge
 const lattice = (n: number) => Array.from({ length: n * n }, () => Math.random());
 const noise = (g: number[], n: number, x: number, y: number) => {
