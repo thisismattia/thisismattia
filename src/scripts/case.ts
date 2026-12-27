@@ -254,8 +254,8 @@ export function initCase() {
         c.style.opacity = k < 2 ? '1' : '0';
       });
     };
-    // the fade: the site's ASCII pattern lies over the stage in the page's colour. Clear in the middle, it thins the pouches out
-    // to nothing at the edges, so they dissolve as they leave and resolve as they arrive. Its clouds drift, like on the phone home.
+    // the fade: the site's ASCII pattern lies over the stage in the page's colour. It only eats into the outer fifth of the
+    // side pouches, so they dissolve as they leave and resolve as they arrive. Its clouds drift, like on the phone home.
     const cv = document.createElement('canvas'); cv.className = 'pm-car__ascii'; el.appendChild(cv);
     const cx = cv.getContext('2d')!; let W = 0, H = 0, im: ImageData, ink = 0, lastA = -1e9;
     const size = () => {
@@ -271,11 +271,13 @@ export function initCase() {
       if (!W || !H || now - lastA < 60) return; lastA = now;
       const px = new Uint32Array(im.data.buffer), s = now / 1000; px.fill(0);
       for (let cy = 0; cy * 3 < H; cy++) for (let cc = 0; cc * 3 < W; cc++) {
-        const u = Math.abs(((cc + .5) * 3) / W - .5); if (u < .185) continue; // the middle pouch stays clear
-        const n = .6 * noise(cc / 11 + s * .22, cy / 11 - s * .1) + .4 * noise(cc / 5 - s * .2, cy / 5 - s * .38);
-        const v = u < .215 ? 1 - ((u - .185) / .03) * .4 : .6 - .55 * ((u - .215) / .285); // how much of the pouch shows
-        const g = GLYPHS[Math.max(0, Math.min(6, Math.floor((v + (n - .5) * .6 * Math.min(1, (u - .185) / .05)) * 6 + bayer(cc, cy))))];
-        for (let k = 0; k < 9; k++) if (!((g >> k) & 1)) { const x = cc * 3 + (k % 3), y = cy * 3 + Math.floor(k / 3); if (x < W && y < H) px[y * W + x] = ink; }
+        const u = Math.abs(((cc + .5) * 3) / W - .5); if (u < .33) continue; // only the outer fifth of a side pouch breaks up
+        // where it starts to break up wanders in and out like a coastline (big bays, then small ones), so it never reads as a line
+        const sd = cc * 6 < W ? 0 : 50, y = cy * 3 / W;
+        const coast = .435 + (noise(sd + 3, y * 9 + s * .16) - .5) * .13 + (noise(u * 26 + sd - s * .12, y * 26 - s * .22) - .5) * .09;
+        const v = Math.max((u - coast) / .085, 1 - (.5 - u) / .035 + (noise(sd + 9, y * 30 - s * .3) - .5) * .5); // ink: how much is eaten away; all of it at the stage's edge
+        const g = GLYPHS[Math.max(0, Math.min(6, Math.floor(v * 6 + bayer(cc, cy))))]; // single dots first, like the background
+        for (let k = 0; k < 9; k++) if ((g >> k) & 1) { const x = cc * 3 + (k % 3), y = cy * 3 + Math.floor(k / 3); if (x < W && y < H) px[y * W + x] = ink; }
       }
       cx.putImageData(im, 0, 0);
     };
