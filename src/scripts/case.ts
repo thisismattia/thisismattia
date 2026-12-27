@@ -1,4 +1,4 @@
-import { asciiReveal } from './ascii-reveal';
+import { asciiReveal, bayer, GLYPHS } from './ascii-reveal';
 // Behaviours shared by every case study page (see components/case and styles/case.css).
 const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
 const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
@@ -251,12 +251,37 @@ export function initCase() {
         const d = ((((i - p + n / 2) % n) + n) % n) - n / 2, k = Math.abs(d), near = Math.min(k, 1), s = 1 - .2 * near;
         const x = Math.sign(d) * (near * (.9 * w + gap) + Math.max(k - 1, 0) * (.8 * w + gap));
         c.style.transform = `translate3d(${x}px,0,0) scale(${s})`;
-        c.style.opacity = String(k < 1 ? 1 - .7 * k : Math.max(0, .3 * (2 - k))); // 100% in the middle, 30% on the sides
+        c.style.opacity = k < 2 ? '1' : '0';
       });
     };
+    // the fade: the site's ASCII pattern lies over the stage in the page's colour. Clear in the middle, it thins the pouches out
+    // to nothing at the edges, so they dissolve as they leave and resolve as they arrive. Its clouds drift, like on the phone home.
+    const cv = document.createElement('canvas'); cv.className = 'pm-car__ascii'; el.appendChild(cv);
+    const cx = cv.getContext('2d')!; let W = 0, H = 0, im: ImageData, ink = 0, lastA = -1e9;
+    const size = () => {
+      const dot = el.clientWidth < 500 ? 4 / 3 : 2; W = Math.round(el.clientWidth / dot); H = Math.round(el.clientHeight / dot); if (!W || !H) return; // one canvas pixel = one dot
+      cv.width = W; cv.height = H; im = cx.createImageData(W, H);
+      let e: HTMLElement | null = el, bg = ''; while (e && /^(|transparent|rgba\(.*, 0\))$/.test(bg)) { bg = getComputedStyle(e).backgroundColor; e = e.parentElement; }
+      const [r, g, b] = (bg.match(/\d+/g) || ['14', '14', '14']).map(Number); ink = (255 << 24) | (b << 16) | (g << 8) | r;
+    };
+    const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+    const noise = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y); let f = x - i, h = y - j; f = f * f * (3 - 2 * f); h = h * h * (3 - 2 * h);
+      return (hash(i, j) * (1 - f) + hash(i + 1, j) * f) * (1 - h) + (hash(i, j + 1) * (1 - f) + hash(i + 1, j + 1) * f) * h; };
+    const veil = (now: number) => {
+      if (!W || !H || now - lastA < 60) return; lastA = now;
+      const px = new Uint32Array(im.data.buffer), s = now / 1000; px.fill(0);
+      for (let cy = 0; cy * 3 < H; cy++) for (let cc = 0; cc * 3 < W; cc++) {
+        const u = Math.abs(((cc + .5) * 3) / W - .5); if (u < .185) continue; // the middle pouch stays clear
+        const n = .6 * noise(cc / 11 + s * .22, cy / 11 - s * .1) + .4 * noise(cc / 5 - s * .2, cy / 5 - s * .38);
+        const v = u < .215 ? 1 - ((u - .185) / .03) * .4 : .6 - .55 * ((u - .215) / .285); // how much of the pouch shows
+        const g = GLYPHS[Math.max(0, Math.min(6, Math.floor((v + (n - .5) * .6 * Math.min(1, (u - .185) / .05)) * 6 + bayer(cc, cy))))];
+        for (let k = 0; k < 9; k++) if (!((g >> k) & 1)) { const x = cc * 3 + (k % 3), y = cy * 3 + Math.floor(k / 3); if (x < W && y < H) px[y * W + x] = ink; }
+      }
+      cx.putImageData(im, 0, 0);
+    };
     let raf = 0, t = 0, last = 0;
-    const loop = (now: number) => { t += Math.min(now - last, 50); last = now; const c = Math.floor(t / CYCLE), r = t - c * CYCLE; draw(2 + c + (r > HOLD ? ease((r - HOLD) / MOVE) : 0)); raf = requestAnimationFrame(loop); };
-    draw(2); new ResizeObserver(() => { if (!raf) draw(2 + Math.floor(t / CYCLE)); }).observe(el);
+    const loop = (now: number) => { t += Math.min(now - last, 50); last = now; const c = Math.floor(t / CYCLE), r = t - c * CYCLE; draw(2 + c + (r > HOLD ? ease((r - HOLD) / MOVE) : 0)); veil(now); raf = requestAnimationFrame(loop); };
+    size(); draw(2); veil(0); new ResizeObserver(() => { size(); lastA = -1e9; veil(performance.now()); if (!raf) draw(2 + Math.floor(t / CYCLE)); }).observe(el);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting;
       if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: 0.2 }).observe(el);
