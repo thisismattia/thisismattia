@@ -1,23 +1,9 @@
 ---
-// Browser frame around a website: a shell with an inset screen, a tab that flows into it, and the site's ASCII pattern
-// (public/images/browser-ascii.svg, glyphs of scripts/dither.ts) in the client's colour. Styles: .bw in case.css.
-interface Props { name: string; url: string; tint: string; icon?: string; full?: boolean }
-const { name, url, tint, icon, full = false } = Astro.props;
+// Browser frame around a website: one quiet bar with the address in the middle. Styles: .bw in case.css.
+interface Props { url: string; full?: boolean }
+const { url, full = false } = Astro.props;
 ---
-<div class:list={['bw', full && 'full']} style={`--tint:${tint}`}>
-  <div class="bw__top" aria-hidden="true">
-    <span class="bw__lights"><i></i><i></i><i></i></span>
-    <span class="bw__tab">
-      {icon ? <img src={icon} alt="" /> : <b class="bw__dot"></b>}
-      <span>{name}</span>
-      <svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7m0-7l-7 7" /></svg>
-    </span>
-  </div>
-  <div class="bw__screen">
-    <div class="bw__nav" aria-hidden="true">
-      <svg viewBox="0 0 12 12"><path d="M7.5 2L3.5 6l4 4" /></svg><svg class="off" viewBox="0 0 12 12"><path d="M4.5 2l4 4-4 4" /></svg><svg viewBox="0 0 12 12"><path d="M10 6a4 4 0 1 1-1.2-2.8M10 1.2v2.3H7.7" /></svg>
-      <span class="bw__url">{url}</span>
-    </div>
-    <slot />
-  </div>
+<div class:list={['bw', full && 'full']}>
+  <div class="bw__bar" aria-hidden="true"><span class="bw__dots"><i></i><i></i><i></i></span><span class="bw__url">{url}</span></div>
+  <slot />
 </div>
