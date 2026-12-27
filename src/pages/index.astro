@@ -267,6 +267,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     import { initDither } from '../scripts/dither';
     import { initChat } from '../scripts/chat';
     import { initTakeover } from '../scripts/takeover';
+    import { initShipRows } from '../scripts/ship-rows';
     import { gsap } from 'gsap';
     initCursor();
     document.querySelectorAll<HTMLElement>('[data-spread]').forEach(initSpread);
@@ -773,7 +774,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
     if (!reduce) setTimeout(() => vids.forEach((v) => v.play().catch(() => {})), 2000);
   }
 
-  initTakeover();
+  initTakeover(); initShipRows();
 
   // Testimonials tabs
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));
