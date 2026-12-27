@@ -57,7 +57,7 @@ html:not(.embed) .cs-hero { max-width: 1100px; margin: 0 auto; }
 html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 
 /* reveal */
-.cs-rv { opacity: 0; translate: 0 18px; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); }
+.cs-rv { opacity: 0; translate: 0 8px; transition: opacity .4s cubic-bezier(.2,.7,.2,1), translate .4s cubic-bezier(.2,.7,.2,1); }
 .cs-rv.in { opacity: 1; translate: 0 0; }
 
 /* blocks */

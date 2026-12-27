@@ -1,7 +1,7 @@
 // Case images arrive like the loader: they resolve out of the site's ASCII pattern, in patches, instead of fading.
 // The pattern is a CSS mask that steps through a few frames of one tile (glyphs of dither.ts, 2px dots, seamless; about as wide as an image, so the patches don't repeat).
 const GLYPHS = [0, 16, 325, 170, 341, 471, 511];
-const CELLS = innerWidth < 761 ? 64 : 80, DOT = 2, SIZE = CELLS * 3 * DOT, FRAMES = 12, STEP = 80; // ms per frame
+const CELLS = innerWidth < 761 ? 64 : 80, DOT = 2, SIZE = CELLS * 3 * DOT, FRAMES = 8, STEP = 45; // ms per frame
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const bayer = (x: number, y: number) => { let v = 0, s = 16; for (let i = 0; i < 3; i++) { const a = x & 1, b = y & 1; v += (a === b ? a : 3 - a) * s; x >>= 1; y >>= 1; s /= 4; } return v / 64; };
@@ -42,7 +42,9 @@ export const asciiReveal = async (el: HTMLElement) => {
   let f: string[] = [];
   try { f = await (frames ||= build()); await loaded(el); } catch { el.classList.add('in'); return; }
   const set = (k: string, v: string) => { el.style.setProperty(`-webkit-mask-${k}`, v); el.style.setProperty(`mask-${k}`, v); };
-  const r = el.getBoundingClientRect(); // each image starts elsewhere in the tile, so neighbours don't match
+  const r = el.getBoundingClientRect();
+  if (r.top < innerHeight * 0.4) { el.classList.add('in'); return; } // scrolled past quickly, or loaded late: just show it, never animate mid-page
+  // each image starts elsewhere in the tile, so neighbours don't match
   set('size', `${SIZE}px ${SIZE}px`); set('repeat', 'repeat'); set('position', `${-6 * Math.round((r.left * 7) % CELLS)}px ${-6 * Math.round(Math.random() * CELLS)}px`);
   const t0 = performance.now(); let last = -1;
   const step = (t: number) => {
