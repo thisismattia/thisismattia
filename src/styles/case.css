@@ -497,3 +497,13 @@ html:not(.embed) .cs-q { max-width: var(--max); margin-inline: auto; }
   .cs-ba { grid-template-columns: 1fr; justify-items: center; gap: 12px; } .cs-ba img { aspect-ratio: 4 / 3; } .cs-ba span { rotate: 90deg; }
   .cs-stats--diag { grid-template-columns: 1fr; } .cs-stats--diag > div { padding: 18px 0 20px; } .cs-stats--diag b { white-space: nowrap; } .cs-stats--diag span { line-height: 20px; }
 }
+/* phones (Mattia, 29 Dec 2026): in Precious Plastic every image group and collab card is one column, full width */
+@media (max-width: 760px) {
+  .cs-prod { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; row-gap: 24px; }
+  .cs-prod figure:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .cs-prod img, .cs-prod video { flex: none; height: auto; aspect-ratio: 4 / 3; } .cs-prod .p-last img { aspect-ratio: 1; object-position: 50% 60%; }
+  .cs-prod :is([src*='v3-vase'], [src*='v3-diamond'], [src*='v3-tiles']) { aspect-ratio: 1; } /* upright pieces */
+  .cs-cards--v { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cs-cards--v .cs-card__img { aspect-ratio: 16 / 9; } /* also crops the black bars in the YouTube covers */
+  .cs-cards--v .cs-card__t b { display: block; line-height: 22px; } .cs-cards--v .cs-card__t span { display: block; line-height: 18px; }
+}
