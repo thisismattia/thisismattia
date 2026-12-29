@@ -137,14 +137,21 @@ export function initTakeover() {
     const onPop = () => { if (!history.state?.take) close(true); };
     addEventListener('popstate', onPop);
 
-    const close = (fromPop = false) => {
+    const close = (fromPop = false, then?: () => void) => {
+      side.removeEventListener('click', onSide, true);
       removeEventListener('popstate', onPop);
       if (!fromPop && history.state?.take) history.back();
       removeEventListener('keydown', onKey); removeEventListener('message', onMsg);
       if (frame) { frame.remove(); frame = null; }
-      tl.timeScale(fast ? 1.4 : 1.4).reverse();
-      tl.eventCallback('onReverseComplete', () => { panel.remove(); rest.remove(); gsap.set(cols, { clearProps: 'transform' }); });
+      tl.timeScale(then ? 2.2 : 1.4).reverse();
+      tl.eventCallback('onReverseComplete', () => { panel.remove(); rest.remove(); gsap.set(cols, { clearProps: 'transform' }); then?.(); });
     };
+    // menu links and Let's talk live on the home underneath: close the case first, then follow the link
+    const onSide = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]'); if (!a) return;
+      e.preventDefault(); e.stopImmediatePropagation(); close(false, () => a.click());
+    };
+    side.addEventListener('click', onSide, true);
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     const onMsg = (e: MessageEvent) => { if (e.origin === location.origin && e.data === 'take:close') close(); };
     pill.addEventListener('click', () => close());
