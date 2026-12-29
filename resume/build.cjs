@@ -55,6 +55,9 @@ ${strip([['8%', 'Pure Melt’s conversion rate, after the full rebrand'], ['8.6%
     await p.setContent(html(THEMES[k])); await p.evaluate(() => document.fonts.ready);
     const last = await p.evaluate(() => Math.round([...document.querySelectorAll('section')].pop().getBoundingClientRect().bottom));
     await p.pdf({ path: path.join(root, out), width: '794px', height: '1123px', printBackground: true, tagged: true });
+    // Chromium rounds the page up by half a point, which leaves a white hairline: trim the page box to the artwork (same length, so offsets stay valid)
+    const f = path.join(root, out), raw = fs.readFileSync(f).toString('latin1');
+    fs.writeFileSync(f, raw.replace(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/, (m, w, h) => { const box = `/MediaBox [0 ${(h - 841.5).toFixed(1)} 595 ${(h - 0.9).toFixed(1)}]`; return box.slice(0, -1).padEnd(m.length - 1) + ']'; }), 'latin1');
     console.log(k, out, 'content ends at', last, 'of 1123');
   }
   await b.close();
