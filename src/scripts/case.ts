@@ -93,8 +93,8 @@ export function initCase() {
     });
     const pin = g.closest<HTMLElement>('[data-tgpin]');
     if (small.matches) {
-      // phones: taps only, nothing moves on scroll. Opens on the last year, so the full result shows without a tap.
-      set(M);
+      // phones: taps only, nothing moves on scroll. Starts in 2015, when Mattia joined.
+      set(0);
     } else if (pin) {
       // scroll drives the face: hold at each year, glide between them
       const head = (pin.closest('.cs-head') as HTMLElement) || pin; const card = (head.querySelector('.cs-head__in') as HTMLElement) || pin;

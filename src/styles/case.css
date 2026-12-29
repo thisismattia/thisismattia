@@ -8,8 +8,8 @@ html.case::-webkit-scrollbar { display: none; }
 .cs-back { text-decoration: none; padding: 4px 12px; border: 1px dashed rgba(255,255,255,.35); border-radius: 999px; font-size: 14px; }
 .cs-chip { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--text-3); padding: 4px 6px 4px 12px; border: 1px solid var(--line); border-radius: 999px; }
 .cs-chip b { font-weight: 500; color: #fff; background: var(--y); border-radius: 999px; padding: 1px 10px; }
-.cs-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); }
-.cs-prog i { display: block; height: 100%; width: 0; background: var(--accent); }
+.cs-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 4px, transparent 4px 7px); } /* dashed 4/3, like the CTA */
+.cs-prog i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 4px, var(--bg) 4px 7px); }
 
 /* landing: identical to the takeover panel (hero 68vh in tone, cover centred, title block below) */
 .cs-hero { margin: 0; height: var(--hh, 68vh); background: var(--tone); position: relative; }
