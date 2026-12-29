@@ -1,9 +1,10 @@
 ---
 // Browser frame around a website: a flat dark shell, an inset screen and a tab that flows into it. Styles: .bw in case.css.
-interface Props { url: string; icon?: string; full?: boolean }
-const { url, icon, full = false } = Astro.props;
+interface Props { url: string; icon?: string; full?: boolean; caption?: string }
+const { url, icon, full = false, caption } = Astro.props;
 ---
-<div class:list={['bw', full && 'full']}>
+<figure class:list={['cs-fig', full && 'full']}>
+<div class="bw">
   <div class="bw__top" aria-hidden="true">
     <span class="bw__lights"><i></i><i></i><i></i></span>
     <span class="bw__pill bw__pin"><img src="/images/favicon.svg" alt="" /></span>
@@ -27,3 +28,5 @@ const { url, icon, full = false } = Astro.props;
     <slot />
   </div>
 </div>
+{caption && <figcaption class="cs-cap">{caption}</figcaption>}
+</figure>

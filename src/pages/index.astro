@@ -775,6 +775,8 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
   }
 
   initTakeover(); initShipRows();
+    // the case pages are fetched ahead, so opening one doesn't wait for the network
+    addEventListener('load', () => setTimeout(() => document.querySelectorAll<HTMLAnchorElement>('a.card.is-work').forEach((a) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.getAttribute('href')! + (matchMedia('(max-width: 760px)').matches ? '' : '?embed'); document.head.appendChild(l); }), 1500));
 
   // Testimonials tabs
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));

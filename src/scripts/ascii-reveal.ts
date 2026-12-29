@@ -32,7 +32,9 @@ const build = async () => {
 };
 
 const loaded = (el: HTMLElement) => new Promise<void>((r) => {
-  const m = (el.matches('img') ? el : null) as HTMLImageElement | null;
+  // a video or a card is ready when its poster or picture is
+  let m = (el.matches('img') ? el : el.querySelector('img')) as HTMLImageElement | null;
+  const poster = el instanceof HTMLVideoElement && el.poster; if (poster) { m = new Image(); m.src = poster; }
   if (!m || m.complete) return r();
   m.addEventListener('load', () => r(), { once: true }); m.addEventListener('error', () => r(), { once: true }); setTimeout(r, 4000);
 });
@@ -44,7 +46,8 @@ export const asciiReveal = async (el: HTMLElement, { always = false, step: ms = 
   try { f = await (frames ||= build()); await loaded(el); } catch { el.classList.add('in'); return; }
   const set = (k: string, v: string) => { el.style.setProperty(`-webkit-mask-${k}`, v); el.style.setProperty(`mask-${k}`, v); };
   const r = el.getBoundingClientRect();
-  if (!always && r.top < innerHeight * 0.4) { el.classList.add('in'); return; } // scrolled past quickly, or loaded late: just show it, never animate mid-page
+  // scrolled past quickly, or loaded late: a short plain fade instead of the pattern, so nothing pops in
+  if (!always && r.top < innerHeight * 0.4) { el.classList.add('in'); if (r.bottom > 0) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); return; }
   // each image starts elsewhere in the tile, so neighbours don't match
   set('size', `${SIZE}px ${SIZE}px`); set('repeat', 'repeat'); set('position', `${-6 * Math.round((r.left * 7) % CELLS)}px ${-6 * Math.round(Math.random() * CELLS)}px`);
   const t0 = performance.now(); let last = -1;

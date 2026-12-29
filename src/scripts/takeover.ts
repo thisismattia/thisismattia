@@ -105,31 +105,43 @@ export function initTakeover() {
     gsap.set(body.children, { autoAlpha: 0, y: 14 });
     gsap.set(pill, { autoAlpha: 0 });
 
-    const D = 0.9, E = 'expo.inOut';
+    const D = 0.65, E = 'power3.inOut';
     const tl = gsap.timeline({ defaults: { duration: D, ease: E } });
     if (fast) tl.timeScale(8);
     tl.to(cols, { x: innerWidth, stagger: { each: 0.05, from: 'end' } }, 0)
       .to(panel, { left, top: 0, width: W, height: H }, 0)
-      .to(rest, { x: 0, duration: 0.7, ease: 'expo.out' }, D - 0.1)
-      .to(rest.firstElementChild, { autoAlpha: 1, duration: 0.3, ease: 'steps(4)' }, D + 0.25)
+      .to(rest, { x: 0, duration: 0.5, ease: 'expo.out' }, D - 0.25)
+      .to(rest.firstElementChild, { autoAlpha: 1, duration: 0.24, ease: 'steps(4)' }, D - 0.05)
       .to(hero, { height: heroH, backgroundColor: tone }, 0)
       .to(mediaBox, { width: mW, height: mH, x: (W - mW) / 2, y: (heroH - mH) / 2 }, 0)
-      .to(body.children, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, D - 0.15)
-      .to(pill, { autoAlpha: 1, duration: 0.24, ease: 'steps(4)' }, D - 0.1);
+      .to(body.children, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out', stagger: 0.04 }, D - 0.3)
+      .to(pill, { autoAlpha: 1, duration: 0.24, ease: 'steps(4)' }, D - 0.2);
 
-    // the story page, embedded: its own top mirrors this hero, so the swap is invisible
-    let frame: HTMLIFrameElement | null = null;
+    // the story page, embedded: its own top mirrors this hero, so the swap is invisible.
+    // It starts loading on the click, at its final size, and takes over as soon as its top is ready ('take:ready' from case.ts).
+    let frame: HTMLIFrameElement | null = null, settled = false, ready = false, shown = false, ahead = 0;
+    // scrolling before the swap moves the opening screen; the page then continues from the same spot
+    const lead = () => { hero.style.translate = body.style.translate = `0 ${-ahead}px`; };
+    const onWheel = (e: WheelEvent) => { if (shown) return; e.preventDefault(); ahead = Math.max(0, Math.min(H, ahead + e.deltaY * (e.deltaMode === 1 ? 18 : 1))); if (settled) lead(); };
+    const swap = () => {
+      if (!frame || shown || !settled || !ready) return; shown = true;
+      const win = frame.contentWindow!, v = win.document.querySelector<HTMLVideoElement>('.cs-hero video');
+      if (v && clone instanceof HTMLVideoElement && Math.abs(v.currentTime - clone.currentTime) > 0.15) v.currentTime = clone.currentTime;
+      win.scrollTo(0, ahead);
+      gsap.set(frame, { width: '100%', height: '100%' });
+      gsap.to(frame, { autoAlpha: 1, duration: 0.2, ease: 'none' }); win.focus();
+    };
     if (STORY[title]) {
-      tl.call(() => {
-        frame = document.createElement('iframe');
-        frame.className = 'take-frame'; frame.title = title + ' case study';
-        const t = clone instanceof HTMLVideoElement ? clone.currentTime.toFixed(2) : '0';
-        frame.src = `${STORY[title]}?embed&r=${(mr.height / mr.width).toFixed(4)}&t=${t}`;
-        frame.addEventListener('load', () => { gsap.to(frame, { autoAlpha: 1, duration: 0.2, ease: 'steps(2)' }); frame!.contentWindow?.focus(); }, { once: true });
-        gsap.set(frame, { autoAlpha: 0 });
-        frame.addEventListener('pointerenter', () => document.querySelector('.px-cursor-el')?.classList.remove('is-on'));
-        panel.insertBefore(frame, pill);
-      }, undefined, D + 0.1);
+      panel.addEventListener('wheel', onWheel, { passive: false });
+      frame = document.createElement('iframe');
+      frame.className = 'take-frame'; frame.title = title + ' case study';
+      gsap.set(frame, { autoAlpha: 0, width: W, height: H });
+      const t = clone instanceof HTMLVideoElement ? clone.currentTime.toFixed(2) : '0';
+      frame.src = `${STORY[title]}?embed&r=${(mr.height / mr.width).toFixed(4)}&t=${t}`;
+      frame.addEventListener('load', () => { ready = true; swap(); }, { once: true }); // fallback
+      frame.addEventListener('pointerenter', () => document.querySelector('.px-cursor-el')?.classList.remove('is-on'));
+      panel.insertBefore(frame, pill);
+      tl.call(() => { settled = true; if (ahead) lead(); swap(); }, undefined, D + 0.06);
     }
 
     // the case has its own URL: show it in the address bar while open; Back closes it
@@ -143,6 +155,7 @@ export function initTakeover() {
       if (!fromPop && history.state?.take) history.back();
       removeEventListener('keydown', onKey); removeEventListener('message', onMsg);
       if (frame) { frame.remove(); frame = null; }
+      hero.style.translate = body.style.translate = '';
       tl.timeScale(then ? 2.2 : 1.4).reverse();
       tl.eventCallback('onReverseComplete', () => { panel.remove(); rest.remove(); gsap.set(cols, { clearProps: 'transform' }); then?.(); });
     };
@@ -153,7 +166,7 @@ export function initTakeover() {
     };
     side.addEventListener('click', onSide, true);
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-    const onMsg = (e: MessageEvent) => { if (e.origin === location.origin && e.data === 'take:close') close(); };
+    const onMsg = (e: MessageEvent) => { if (e.origin === location.origin && e.data === 'take:close') close(); if (e.origin === location.origin && e.data === 'take:ready' && e.source === frame?.contentWindow) { ready = true; swap(); } };
     pill.addEventListener('click', () => close());
     addEventListener('keydown', onKey);
     addEventListener('message', onMsg);

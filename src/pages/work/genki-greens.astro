@@ -21,7 +21,7 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
 
   <Chapter label="In short" kind="outline" title="From restaurants to people’s homes, every Monday" chip="In short">
     <p>I partnered with Genki Greens’ founder Annemarie de Graaff on both strategy and design. I helped her understand what she wanted first, and we defined the right strategy together. Then we moved into storytelling and user experience, through to launch, in an intensive 4-week sprint.</p>
-    <img class="cs-img full" src="/images/gg/team.jpg?v=2" alt="Three women from the Genki team holding trays of microgreens in front of their building" />
+    <figure class="cs-fig full"><img class="cs-img" src="/images/gg/team.jpg?v=2" alt="Three women from the Genki team holding trays of microgreens in front of their building" /><figcaption class="cs-cap">The Genki Greens team</figcaption></figure>
   </Chapter>
 
   <Chapter label="The problem" kind="outline" from={2025} title="“What problem are we solving?”" chip="The problem">
@@ -31,8 +31,8 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
       <div class="cs-box"><span>Mission</span><b>Make the community healthier</b></div>
       <div class="cs-box"><span>Problem</span><b>People don’t eat enough greens</b></div>
     </div>
-    <video class="cs-img full" data-inview src="/images/gg/workshop.mp4?v=3" poster="/images/gg/workshop.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Animation: the question What problem are we solving, three first answers, the mission behind them, the problem one step deeper, and the headline it became: You are not eating enough greens!"></video>
-    <div class="cs-pair full gg-tall"><img src="/images/gg/box.jpg?v=2" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /><img src="/images/gg/spar.jpg?v=2" alt="A Genki team member delivering a crate of microgreens to a supermarket" loading="lazy" /></div>
+    <figure class="cs-fig full"><video class="cs-img" data-inview src="/images/gg/workshop.mp4?v=3" poster="/images/gg/workshop.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Animation: the question What problem are we solving, three first answers, the mission behind them, the problem one step deeper, and the headline it became: You are not eating enough greens!"></video><figcaption class="cs-cap">From a mission to the problem to the headline</figcaption></figure>
+    <div class="cs-pair full gg-tall"><figure><img src="/images/gg/box.jpg?v=2" alt="A hand holding a Genki box above trays of growing microgreens" loading="lazy" /><figcaption class="cs-cap">A Genki box in the growing room</figcaption></figure><figure><img src="/images/gg/spar.jpg?v=2" alt="A Genki team member delivering a crate of microgreens to a supermarket" loading="lazy" /><figcaption class="cs-cap">Delivering to a supermarket</figcaption></figure></div>
   </Chapter>
 
   <Chapter label="The offer" from={2025} title="Finding the simplest unit of daily greens" chip="The offer">
@@ -47,20 +47,20 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
 
   <Chapter label="The message" from={2025} title="The whole campaign as one message" chip="The message">
     <p>Starting from the problem, we shaped the whole campaign around a single message: “Get your daily greens”. We bought the domain getyourdailygreens.com and designed the whole page and campaign around it.</p>
-    <video class="cs-img full" data-inview src="/images/gg/message.mp4" poster="/images/gg/message.jpg" muted loop playsinline preload="metadata" aria-label="The opening of the landing page: Get your daily (micro) greens, two boxes a week, €2,50 a day, free delivery"></video>
+    <figure class="cs-fig full"><video class="cs-img" data-inview src="/images/gg/message.mp4" poster="/images/gg/message.jpg" muted loop playsinline preload="metadata" aria-label="The opening of the landing page: Get your daily (micro) greens, two boxes a week, €2,50 a day, free delivery"></video><figcaption class="cs-cap">The opening of the landing page</figcaption></figure>
   </Chapter>
 
   <Chapter label="Landing page" from={2025} title="A funnel designed as a long story from discovery to “I need to try it”" chip="Landing page">
     <p>Building on the problem we identified in the strategy session, we built the page as a story. It explains the problem and the science behind it, and how it could be solved with Genki Greens’ microgreens subscription.</p>
-    <Browser full url="getyourdailygreens.com">
+    <Browser full caption="The landing page, from the problem to the offer" url="getyourdailygreens.com">
       <video class="gg-shot" src="/images/gg/page.mp4" poster="/images/gg/page.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the landing page: the offer, the problem, what microgreens are and how they compare to vegetables"></video>
     </Browser>
   </Chapter>
 
   <Chapter label="The launch" from={2025} title="First Alkmaar, then the rest of the Netherlands" chip="The launch">
     <p>The mission was local, so the MVP was local too. We launched in Alkmaar first and tested small to validate the idea.</p>
-    <img class="cs-img full" src="/images/gg/flyer.jpg?v=2" alt="Two sides of the flyer: a personal letter from Annemarie with customer reviews, and the subscription offer with a QR code" loading="lazy" />
-    <div class="gg-ads full">{ads.map(([f, a]) => <img src={`/images/gg/${f}.jpg?v=2`} alt={a} loading="lazy" />)}</div>
+    <figure class="cs-fig full"><img class="cs-img" src="/images/gg/flyer.jpg?v=2" alt="Two sides of the flyer: a personal letter from Annemarie with customer reviews, and the subscription offer with a QR code" loading="lazy" /><figcaption class="cs-cap">The launch flyer, both sides</figcaption></figure>
+    <figure class="cs-fig full"><div class="gg-ads">{ads.map(([f, a]) => <img src={`/images/gg/${f}.jpg?v=2`} alt={a} loading="lazy" />)}</div><figcaption class="cs-cap">Launch ads</figcaption></figure>
   </Chapter>
 
   <Chapter label="A/B test" from={2025} title="The polished design that wasn’t performing" chip="A/B test">

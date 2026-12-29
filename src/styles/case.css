@@ -45,7 +45,10 @@ html:not(.embed) .cs-hero { max-width: 1100px; margin: 0 auto; }
 .cs-list ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 5px; }
 .cs-list li { position: relative; padding-left: 14px; color: var(--text-2); }
 .cs-list li::before { content: ''; position: absolute; left: 0; top: calc(0.5lh - 2.5px); width: 5px; height: 5px; background: #5a5a5a; }
-.cs-cap { font-size: 13px; color: var(--dim); margin-top: 10px; }
+.cs-cap { font-size: 13px; line-height: 16px; color: var(--dim); margin-top: 8px; }
+.cs-fig { margin: 0; min-width: 0; } .cs-main > .cs-fig + .cs-fig, .cs-main > .cs-fig + .cs-pair, .cs-main > .cs-pair + .cs-fig { margin-top: 12px; }
+.cs-fig--close { width: min(560px, 100%); margin: 56px auto 0; } .cs-fig--close .cs-close__img { margin: 0; width: 100%; }
+.cs-fig .pm-car { margin-bottom: 0; }
 .cs-k { font-size: 13px; color: var(--muted); }
 
 /* year rail */
@@ -66,7 +69,7 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-img { width: 100%; border-radius: 6px; display: block; object-fit: cover; }
 .cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cs-pair img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; display: block; }
-.cs-pair figure { margin: 0; } .cs-pair figcaption { font-size: 14px; color: var(--text-3); margin-top: 10px; } .cs-pair figcaption b { display: block; font-weight: 500; color: var(--text); }
+.cs-pair figure { margin: 0; } .cs-pair figcaption:not(.cs-cap) { font-size: 14px; color: var(--text-3); margin-top: 10px; } .cs-pair figcaption b { display: block; font-weight: 500; color: var(--text); }
 
 /* stats: one style for every number on the page */
 .cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid var(--line); }
@@ -451,7 +454,8 @@ a.cs-card:hover .cs-card__play { transform: translate(-50%,-50%) scale(1.08); }
 .cs-card__t img.cs-card__logo { display: block; height: 44px; width: 150px; object-fit: contain; object-position: left center; margin-top: 18px; }
 .cs-fi { opacity: 0; } /* then scripts/ascii-reveal.ts */
 .cs-fi.in { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .cs-fi { opacity: 1; } }
+.cs-fo { opacity: 0; transition: opacity .45s ease-out; } .cs-fo.in { opacity: 1; } /* browsers, galleries: a plain fade */
+@media (prefers-reduced-motion: reduce) { .cs-fi, .cs-fo { opacity: 1; transition: none; } }
 .cs-close__img { display: block; width: min(560px, 100%); margin: 56px auto 0; border-radius: 6px; }
 
 /* one sticky panel for the whole case (CaseLayout side) */

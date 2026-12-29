@@ -46,7 +46,7 @@ ${strip([['100M+', 'people reached in V2’s first month'], ['1,200+', 'organisa
 ${strip([['8%', 'Pure Melt’s conversion rate, after the full rebrand'], ['8.6%', 'Genki Greens’ conversion, on the winning A/B test page'], ['25%', 'of Maggese’s website visitors click to book a table']])}
 <p>I work side by side with founders as their creative right hand: clarifying vision, shaping strategy, and turning ideas into brands and products that perform.</p></div>
 <p class="sm links">${link('puremeltchocolate.com', 'https://puremeltchocolate.com')}${dot}${link('genkigreens.nl', 'https://genkigreens.nl')}${dot}${link('maggese.com', 'https://ristorantemaggese.it')}</p></div>
-<div class="row sub"><p><strong>Designer at SPACE10</strong>, IKEA’s research and design lab</p><span class="yr">2016</span></div></div></section>
+<div><div class="row"><h2>Designer</h2><span class="yr">2016</span></div><p class="sub"><strong>SPACE10</strong>, IKEA’s research and design lab</p></div></div></section>
 <section><h3>Education</h3><div><div class="row"><p style="color:${c.text}">BA (Hons) Interaction and Moving Image, graduated with an A</p><span class="yr">2011 – 2014</span></div><p class="sub">London College of Communication, University of the Arts London</p></div></section>
 <section><h3>Skills</h3><p>Strategy  ·  UI  ·  UX  ·  Webflow  ·  Project management</p></section></body></html>`;
 (async () => {

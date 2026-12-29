@@ -27,6 +27,9 @@ export function initCase() {
     const q = new URLSearchParams(location.search);
     const v = $('.cs-hero video') as HTMLVideoElement | null;
     if (v && q.get('t')) v.currentTime = +q.get('t')!;
+    // tell the takeover the top of the page is ready; it doesn't wait for the images further down
+    const soon = new Promise((r) => setTimeout(r, 350)); const first = v && v.readyState < 2 ? new Promise((r) => v.addEventListener('loadeddata', r, { once: true })) : null;
+    Promise.race([Promise.all([first, document.fonts.ready]), soon]).then(() => parent.postMessage('take:ready', location.origin));
     addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage('take:close', location.origin); });
     $$('a[href^="/"]').forEach((a) => a.setAttribute('target', '_top'));
   }
@@ -39,7 +42,10 @@ export function initCase() {
   let q: HTMLElement[] = [], qt = 0;
   const flush = () => { qt = 0; q.sort((x, y) => { const a = x.getBoundingClientRect(), b = y.getBoundingClientRect(); return Math.abs(a.top - b.top) > 40 ? a.top - b.top : a.left - b.left; }); q.forEach((el, i) => setTimeout(() => asciiReveal(el), Math.min(i, 3) * 50)); q = []; };
   const mio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { q.push(e.target as HTMLElement); mio.unobserve(e.target); if (!qt) qt = requestAnimationFrame(flush); } }), { rootMargin: '0px 0px 2% 0px' });
-  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img, .cs-cards--v .cs-card').filter((el) => !el.closest('[data-car], .cs-gal, .bw, .cs-marquee, .cs-card__img, .cs-card__t, .cs-press, .cs-box, .cs-left, .cs-ba')).forEach((el) => { el.classList.add('cs-fi'); el.closest('.cs-rv')?.classList.add('in'); mio.observe(el); }); // its block doesn't fade as well
+  $$('.cs-ch img, .cs-ch video, .cs-ch .cs-yt, .cs-close img, .cs-cards--v .cs-card').filter((el) => !el.closest('[data-car], .cs-gal, .bw, .cs-marquee, .cs-card__img, .cs-card__t, .cs-press, .cs-box, .cs-left')).forEach((el) => { el.classList.add('cs-fi'); el.closest('.cs-rv')?.classList.add('in'); mio.observe(el); }); // its block doesn't fade as well
+
+  const fio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
+  $$('.cs-ch .bw, .cs-ch .cs-gal, .cs-ch .pm-hearts, .cs-ch .pm-acc, .cs-ch .gg-offer, .cs-ch .cs-press, .cs-ch .cs-marquee').forEach((el) => { el.classList.add('cs-fo'); fio.observe(el); });
 
   // chapter chip + progress (standalone page)
   const chs = $$('.cs-ch'); const chip = $('#chipV'); const prog = $('#prog');
