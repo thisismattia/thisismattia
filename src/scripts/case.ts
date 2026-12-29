@@ -77,15 +77,19 @@ export function initCase() {
     const set = (k: number) => { g.style.setProperty('--k', String(k)); show(k); };
     btns.forEach((b, i) => b.addEventListener('click', () => set(i)));
     g.addEventListener('keydown', (e) => { if (/Arrow(Down|Right)/.test(e.key) && cur < M) { e.preventDefault(); set(cur + 1); } if (/Arrow(Up|Left)/.test(e.key) && cur > 0) { e.preventDefault(); set(cur - 1); } });
-    const pos = (y: number) => { const r = rail.getBoundingClientRect(); return Math.min(M, Math.max(0, ((y - r.top) / r.height) * M)); };
+    const small = matchMedia('(max-width: 760px)'); // phones: the timeline lies down, see .tg in case.css
+    const pos = (ev: PointerEvent) => { const r = rail.getBoundingClientRect(); return Math.min(M, Math.max(0, ((ev.clientY - r.top) / r.height) * M)); };
     rail.addEventListener('pointerdown', (e) => {
       e.preventDefault(); rail.setPointerCapture(e.pointerId); g.classList.add('drag');
-      const mv = (ev: PointerEvent) => { const f = pos(ev.clientY); g.style.setProperty('--k', String(f)); show(Math.round(f)); };
-      const up = (ev: PointerEvent) => { g.classList.remove('drag'); rail.removeEventListener('pointermove', mv); rail.removeEventListener('pointerup', up); rail.removeEventListener('pointercancel', up); set(Math.round(pos(ev.clientY))); };
+      const mv = (ev: PointerEvent) => { const f = pos(ev); g.style.setProperty('--k', String(f)); show(Math.round(f)); };
+      const up = (ev: PointerEvent) => { g.classList.remove('drag'); rail.removeEventListener('pointermove', mv); rail.removeEventListener('pointerup', up); rail.removeEventListener('pointercancel', up); set(Math.round(pos(ev))); };
       mv(e); rail.addEventListener('pointermove', mv); rail.addEventListener('pointerup', up); rail.addEventListener('pointercancel', up);
     });
     const pin = g.closest<HTMLElement>('[data-tgpin]');
-    if (pin) {
+    if (small.matches) {
+      // phones: taps only, nothing moves on scroll. Opens on the last year, so the full result shows without a tap.
+      set(M);
+    } else if (pin) {
       // scroll drives the face: hold at each year, glide between them
       const head = (pin.closest('.cs-head') as HTMLElement) || pin; const card = (head.querySelector('.cs-head__in') as HTMLElement) || pin;
       const span = () => Math.max(1, head.offsetHeight - card.offsetHeight - 80);
