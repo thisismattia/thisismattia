@@ -20,7 +20,7 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   side={{ title: 'Genki Greens', position: 'Design Partner', resp: ['Strategy', 'Creative direction', 'Landing page', 'Launch campaign'], wins: ['New subscription', 'New landing page', '↗ 8.6% conversion rate'] }}>
 
   <Chapter label="In short" kind="outline" title="From restaurants to people’s homes, every Monday" chip="In short">
-    <p>I partnered with Genki Greens’ founder Annemarie de Graaff on both strategy and design. I helped her understand what she wanted and we defined the right strategy together. Then we moved into storytelling and user experience, through to launch, in an intensive 4-week sprint.</p>
+    <p>I partnered with Genki Greens’ founder Annemarie de Graaff on both strategy and design. I helped her understand what she wanted first, and we defined the right strategy together. Then we moved into storytelling and user experience, through to launch, in an intensive 4-week sprint.</p>
     <img class="cs-img full" src="/images/gg/team.jpg?v=2" alt="Three women from the Genki team holding trays of microgreens in front of their building" />
   </Chapter>
 
@@ -36,12 +36,12 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
   </Chapter>
 
   <Chapter label="The offer" from={2025} title="Finding the simplest unit of daily greens" chip="The offer">
-    <p>A large part of the project went into defining the offer. Monthly, weekly or daily? We tested the main variables: box format, grams per portion, delivery cadence and how to frame the price. We landed on the most basic unit: the greens you need for one day.</p>
+    <p>A large part of the project went into defining the offer. Monthly, weekly or daily? We tested the main variables: box format, grams per portion, delivery cadence and how to frame the price. We landed on the most basic unit: the greens you need for one day to stay healthy.</p>
     <p>We first wrote the offer as a poster, to see if it held up on a single page. Then we tried it across ads, funnels and the full customer journey, before locking the final go-to-market offer.</p>
     <div class="cs-box full gg-offer">
       <img src="/images/gg/offer-box.jpg" alt="A white Genki box full of red and green microgreens" loading="lazy" />
       <div class="cs-stats cs-stats--4">{offer.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div>
-      <span class="cs-legend">The Genki subscription at launch, billed monthly. Change, pause or cancel at any time.</span>
+      <span class="cs-legend">The Genki subscription at launch, billed monthly.</span>
     </div>
   </Chapter>
 
@@ -50,7 +50,7 @@ const ads: [string, string][] = [['ad-easy', 'Ad in Dutch: make healthy eating e
     <video class="cs-img full" data-inview src="/images/gg/message.mp4" poster="/images/gg/message.jpg" muted loop playsinline preload="metadata" aria-label="The opening of the landing page: Get your daily (micro) greens, two boxes a week, €2,50 a day, free delivery"></video>
   </Chapter>
 
-  <Chapter label="Landing page" from={2025} title="A funnel designed as a long story that takes you from “micro what?” to “I need to try it”" chip="Landing page">
+  <Chapter label="Landing page" from={2025} title="A funnel designed as a long story from discovery to “I need to try it”" chip="Landing page">
     <p>Building on the problem we identified in the strategy session, we built the page as a story. It explains the problem and the science behind it, and how it could be solved with Genki Greens’ microgreens subscription.</p>
     <Browser full url="getyourdailygreens.com">
       <video class="gg-shot" src="/images/gg/page.mp4" poster="/images/gg/page.jpg" data-inview muted loop playsinline preload="none" aria-label="Scrolling through the landing page: the offer, the problem, what microgreens are and how they compare to vegetables"></video>
