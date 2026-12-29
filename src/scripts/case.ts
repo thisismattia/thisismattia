@@ -172,48 +172,6 @@ export function initCase() {
     onView(st, () => { const tick = () => { if (touched) return; if (cur >= btns.length - 1) { btns[cur].classList.add('done'); return; } go(cur + 1); setTimeout(tick, wait); }; setTimeout(tick, wait + 800); }, 0.5);
   });
 
-  // scrubbers: range input over slides; optional dots (data-dots="3,40,112") fill one by one, autoplay once in view
-  $$('[data-scrub]').forEach((b) => {
-    const imgs = $$('.cs-scrub__img img', b); const r = $('input', b) as HTMLInputElement;
-    const labels = JSON.parse(b.dataset.scrub!) as [string, string][]; const dots = $$('.cs-dots i', b);
-    const counts = (b.dataset.dots || '').split(',').filter(Boolean).map(Number); let prev = 0; let timers: number[] = []; let touched = false;
-    const fill = (n: number) => {
-      timers.forEach(clearTimeout); timers = [];
-      const up = n >= prev; const from = up ? prev : n; const to = up ? n : prev; const step = Math.max(6, Math.min(40, 900 / Math.max(1, to - from)));
-      for (let k = from; k < to; k++) { const d = dots[k]; const order = up ? k - from : to - 1 - k; timers.push(window.setTimeout(() => d.classList.toggle('on', up), order * step)); }
-      dots.forEach((d, k) => { if (k < from) d.classList.add('on'); if (k >= to) d.classList.remove('on'); });
-      prev = n;
-    };
-    const set = (i: number) => {
-      r.value = String(i);
-      imgs.forEach((m, k) => m.classList.toggle('on', k === i)); $('.cs-scrub__row b', b).textContent = labels[i][0]; $('.cs-scrub__cap', b).textContent = labels[i][1];
-      if (counts.length) fill(counts[i]);
-    };
-    if (b.hasAttribute('data-pin') && counts.length > 1) {
-      // scroll-driven: the box is sticky inside .cs-pin; each scroll paints dots
-      const pin = b.parentElement as HTMLElement; const last = counts.length - 1;
-      // keyframes: hold, grow, hold, grow, hold
-      const at = (p: number) => { const seg = 1 / last; const k = Math.min(last - 1, Math.floor(p / seg)); const t0 = (p - k * seg) / seg;
-        const e = Math.min(1, Math.max(0, (t0 - 0.15) / 0.7)); return { n: Math.round(counts[k] + (counts[k + 1] - counts[k]) * e), v: k + e }; };
-      let shown = -1; let lastIdx = -1;
-      const paint = () => {
-        const rect = pin.getBoundingClientRect(); const span = pin.offsetHeight - b.offsetHeight - 120;
-        const p = Math.min(1, Math.max(0, (-rect.top + 40) / Math.max(1, span)));
-        const { n, v } = at(p); r.value = String(v);
-        if (n !== shown) { dots.forEach((d, k) => d.classList.toggle('on', k < n)); shown = n; }
-        const idx = counts.reduce((acc, c, k) => (n >= c ? k : acc), 0);
-        if (idx !== lastIdx) { imgs.forEach((m, k) => m.classList.toggle('on', k === idx)); $('.cs-scrub__row b', b).textContent = labels[idx][0]; $('.cs-scrub__cap', b).textContent = labels[idx][1]; lastIdx = idx; }
-      };
-      let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
-      addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); paint();
-      r.addEventListener('input', () => { const span = pin.offsetHeight - b.offsetHeight - 120; const v = +r.value / last;
-        scrollTo({ top: pin.getBoundingClientRect().top + scrollY - 40 + v * span, behavior: 'auto' }); });
-      return;
-    }
-    r.addEventListener('input', () => { touched = true; set(+r.value); }); set(0);
-    if (counts.length) onView(b, () => { let i = 0; const tick = () => { if (touched || i >= imgs.length - 1) return; set(++i); setTimeout(tick, 2600); }; setTimeout(tick, 1400); }, 0.5);
-  });
-
   // numbers count up
   $$('b[data-to]').forEach((b) => onView(b, () => count(b), 0.8));
 

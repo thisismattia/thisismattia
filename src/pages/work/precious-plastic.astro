@@ -24,11 +24,6 @@ const v3: [string, string, string][] = [
   ['Summer 2017', A + '5f99380e402dd31cf3158cf3_shipping%20container%20in%20eindhoven%20ready%20to%20go%20to%20kenia.jpg', 'A whole recycling workspace inside a shipping container.'],
   ['Oct 2017', P + '5e0ffd1f946b12015cabff71_products.jpg', 'Launch: online, then a full exhibition at Dutch Design Week.'],
 ];
-const v4: [string, string, string][] = [
-  ['Week 0', '/images/pp/v4-van.jpg', '3 people and a plan, in a van in Portugal.'],
-  ['Week 4', A + '5f927f5e995f54ce7e619a39_Image-from-iOS-2.jpeg', '40 people. Warm-ups before work.'],
-  ['Month 15', A + '5f9279d0f7e2842992bbdd68_version%204%20early%20team.jpg', '112 people came through Eindhoven.'],
-];
 const collabs = [
   ['UN-Habitat', 'Our first pilot: a chicken shed turned recycling workspace, run with the local government', 'Kisii, Kenya · 2017–18', 'https://i.ytimg.com/vi/4aPR45Dju-w/hqdefault.jpg', 'https://www.youtube.com/watch?v=4aPR45Dju-w', '/images/partners/unhabitat-white.png'],
   ['Parley for the Oceans', 'An educational recycling workspace in a shipping container', 'Malé, Maldives · 2017–19', 'https://i.ytimg.com/vi/Pf-foTVBmMQ/hqdefault.jpg', 'https://www.youtube.com/watch?v=Pf-foTVBmMQ', '/images/partners/parley-white.png'],
@@ -170,14 +165,6 @@ const partners = ['unhcr', 'grameen', 'unhabitat', 'moet', 'parley'].map((f) => 
     <img class="cs-img full" src="/images/pp/v4-portugal.jpg" alt="Planning Version 4 on a cliff in Portugal, the vans flying the Precious Plastic flag" loading="lazy" />
     <div class="cs-stats cs-stats--diag"><div class="y"><b>€300,000</b><span>Famae award, Paris, May 2018</span></div><div><b>16 months</b><span>to develop V4</span></div><div><b>3 → 40</b><span>people in a few weeks</span></div></div>
     <img class="cs-img full" src="/images/pp/v4-flag.jpg" alt="Fight plastic waste: the call to join Version 4" loading="lazy" />
-    <div class="cs-pin full">
-    <div class="cs-box full" data-scrub={JSON.stringify(v4.map(([m, , c]) => [m, c]))} data-dots="3,40,112" data-pin>
-      <div class="cs-scrub__img">{v4.map(([, src], i) => <img src={src} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />)}</div>
-      <div class="cs-dots">{Array.from({ length: 112 }, () => <i></i>)}</div>
-      <div class="cs-scrub__row"><input type="range" min="0" max="2" step="any" value="0" aria-label="Recruiting the V4 team" /><b></b></div>
-      <p class="cs-scrub__cap"></p>
-    </div>
-    </div>
     <h3 class="cs-h3">The Precious Plastic Universe</h3>
     <p>The core strategy: instead of asking every recycler to do everything, we split the work into roles that depend on each other, each with a clear job and focus, its own tools and a place on the map. Together they form a local recycling economy that any town can start.</p>
     <video class="cs-img full" src="/images/pp/v4/universe.mp4" poster="/images/pp/v4/universe.jpg" autoplay muted loop playsinline aria-label="The Precious Plastic Universe logo animation"></video>

@@ -109,16 +109,6 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-step__media .contain { object-fit: contain; background: #f4f4f4; }
 .cs-step__media .cs-clip__frame { border-radius: 0; height: 100%; aspect-ratio: auto; }
 
-/* scrubber: range input + slides */
-.cs-scrub__img { position: relative; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: #1a1a1a; }
-.cs-scrub__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s steps(4); }
-.cs-scrub__img img.on { opacity: 1; }
-.cs-scrub__row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
-.cs-scrub__row input { flex: 1; min-width: 0; accent-color: var(--accent); }
-.cs-scrub__row b { font-weight: 500; color: var(--y); min-width: 120px; text-align: right; }
-.cs-scrub__cap { margin-top: 8px; color: var(--text-2); font-size: 14px; }
-.cs-dots { display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
-.cs-dots i { aspect-ratio: 1; border-radius: 50%; background: #262626; transition: background .3s; } .cs-dots i.on { background: var(--y); }
 
 /* browser frame (components/case/Browser.astro): plain colours only, no gradients */
 .bw { --shell: #131313; --bar: #1b1b1b; --pill: #212121; --line: #3d3d3d; --r: 10px; position: relative; padding: 0 7px 7px; border: 1px solid var(--line); border-radius: 16px; background: var(--shell); container-type: inline-size; }
@@ -385,11 +375,6 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
 .cs-main a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--y); }
 @media (max-width: 760px) { .cs-stats--diag > div:nth-child(n) { margin-top: 0; } }
 
-/* sticky scroll-painted dots */
-.cs-pin { height: 260vh; position: relative; }
-.cs-pin > .cs-box { position: sticky; top: max(84px, calc(50vh - 330px)); }
-.cs-pin .cs-scrub__img img { transition: opacity .35s ease; }
-@media (max-width: 760px) { .cs-pin { height: 220vh; } }
 .cs-prod .p-c img { object-fit: contain; background: #fff; }
 
 /* growth card: pinned while the page scrolls through 2015 → 2019 → 2024 */
@@ -417,11 +402,6 @@ html:not(.embed) .cs-rail { left: max(28px, calc(50vw - 600px)); }
   .cs-gal__row { gap: 6px; } .cs-gal__row small, .cs-gal__row i { display: none; } .cs-gal__row span { font-size: 11px; letter-spacing: -.01em; }
   .cs { overflow-x: clip; } /* nothing may push the page sideways */
 }
-/* team dots: calm, bright instead of orange */
-.cs-pin .cs-dots i.on { background: #6e6e6e; }
-.cs-pin .cs-scrub__row input { accent-color: #6e6e6e; }
-.cs-pin .cs-scrub__row b { color: var(--text); }
-.cs-pin .cs-dots { grid-template-columns: repeat(28, 10px); justify-content: space-between; row-gap: 10px; }
 .cs-logos img { background: #f4f4f4; object-fit: contain; padding: 14%; box-sizing: border-box; aspect-ratio: 1; }
 .cs-ba { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 14px; }
 .cs-ba img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid #2a2a2a; display: block; }
@@ -510,4 +490,10 @@ html:not(.embed) .cs-q { max-width: var(--max); margin-inline: auto; }
 @media (max-width: 760px) { .cs-head { padding-left: var(--pad); } }
 
 @media (max-width: 760px) { .cs-prod .p-last { grid-column: 1 / -1; } .cs-prod .p-last img { object-position: 50% 88%; } }
-@media (max-width: 760px) { .cs-box .cs-dots { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 8px; justify-content: stretch; } .cs-box .cs-scrub__row b { min-width: 0; } .cs-box .cs-dots i { width: auto; height: auto; } } /* 112 people = 7 full rows of 16 on phones */
+/* phones, Precious Plastic (Mattia, 29 Dec 2026): taller solution images, logos stacked at full width, stats one under the other */
+@media (max-width: 760px) {
+  .cs-grid { grid-template-columns: 1fr; grid-auto-rows: auto; row-gap: 24px; grid-template-areas: "a" "b" "c" "d" "e"; }
+  .cs-grid figure > img, .cs-grid figure > video { flex: none; height: auto; aspect-ratio: 4 / 3; }
+  .cs-ba { grid-template-columns: 1fr; justify-items: center; gap: 12px; } .cs-ba img { aspect-ratio: 4 / 3; } .cs-ba span { rotate: 90deg; }
+  .cs-stats--diag { grid-template-columns: 1fr; } .cs-stats--diag > div { padding: 18px 0 20px; } .cs-stats--diag b { white-space: nowrap; } .cs-stats--diag span { line-height: 20px; }
+}
