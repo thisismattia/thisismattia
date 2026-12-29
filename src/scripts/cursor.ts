@@ -23,15 +23,15 @@ export function initCursor() {
     `<svg class="px-hand" viewBox="0 0 16 17" width="22" height="23"><path d="${HAND_FILL}" fill="#0e0e0e"/><path d="${HAND}" fill="#fff"/></svg>`;
   document.body.appendChild(el);
 
-  let x = -100, y = -100, shown = false;
+  let x = -100, y = -100;
   const move = (e: PointerEvent) => {
     x = e.clientX; y = e.clientY;
     el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    if (!shown) { shown = true; el.classList.add('is-on'); }
+    el.classList.add('is-on'); // every move: an open case hides it when the mouse enters the case (takeover.ts)
     el.classList.toggle('is-link', !!(e.target as Element | null)?.closest?.(CLICKABLE));
   };
   addEventListener('pointermove', move, { passive: true });
-  document.addEventListener('pointerleave', () => { shown = false; el.classList.remove('is-on'); });
+  document.addEventListener('pointerleave', () => el.classList.remove('is-on'));
   addEventListener('pointerdown', () => el.classList.add('is-down'));
   addEventListener('pointerup', () => el.classList.remove('is-down'));
 
