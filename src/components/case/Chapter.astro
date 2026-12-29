@@ -9,6 +9,7 @@ const box = position || resp || wins;
 ---
 <section class="cs-ch" data-v={chip ?? label} data-y0={from} data-y1={to ?? from}>
   <aside class="cs-left">
+    {box && label && <span class="cs-pill cs-pill--top">{label}</span>}
     {box
       ? <div class="cs-role">
           {label && <span class="cs-tag">{label}</span>}
@@ -20,7 +21,7 @@ const box = position || resp || wins;
       : label && <span class="cs-tag">{label}</span>}
   </aside>
   <div class="cs-main">
-    {label && <span class:list={["cs-pill", { "cs-pill--side": !box }]}>{label}</span>}
+    {label && <span class:list={["cs-pill", { "cs-pill--side": !box, "cs-pill--box": box }]}>{label}</span>}
     <h2 class="cs-h">{title}</h2>
     <slot />
   </div>
