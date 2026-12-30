@@ -3,7 +3,7 @@ export const site = {
   title: 'Mattia Bernini | Senior Designer & Design Partner for Founders',
   description:
     'Senior designer building brands: strategy, branding, UX/UI design and Webflow development. Previously Design Director at Precious Plastic.',
-  ogImage: 'https://thisismattia.com/images/call-preview.png',
+  ogImage: 'https://thisismattia.com/images/share-image.png',
   googleSiteVerification: 'rVYJ3psy3ClcSQyG43ejmi-8t2v_KEbldIgJxyBpnZs',
   gaId: 'G-VVWT8YE534',
   links: {
