@@ -63,6 +63,8 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
         cfg.page_location = location.origin + open + (q.toString() ? '?' + q : '');
         try { var ref = sessionStorage.getItem('tm_ref'); if (ref !== null) cfg.page_referrer = ref; sessionStorage.removeItem('tm_ref'); } catch (e) {}
       }
+      // /thanks receives the booker's name and email from cal.com: never send them to GA.
+      if (location.pathname.indexOf('/thanks') === 0) cfg.page_location = location.origin + '/thanks';
       gtag('config', gaId, cfg);
       var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId; document.head.appendChild(s);
       })();

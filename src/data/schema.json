@@ -7,7 +7,7 @@
     "@type": "Person",
     "name": "Mattia Bernini",
     "jobTitle": "Senior Designer",
-    "description": "Senior designer and design partner helping founders build products people want through strategy, branding, UX/UI design, and Webflow development.",
+    "description": "Senior designer building brands: strategy, branding, UX/UI design and Webflow development. Previously Design Director at Precious Plastic.",
     "image": {
       "@type": "ImageObject",
       "url": "https://thisismattia.com/images/profile.webp"
@@ -19,37 +19,9 @@
     "email": "hi@thisismattia.com",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Medellin",
+      "addressLocality": "Barichara",
       "addressCountry": "CO"
     },
-    "makesOffer": [
-      {
-        "@type": "Offer",
-        "name": "Fractional Designer",
-        "description": "Best for founders & startups who need ongoing design and strategy support without hiring full-time. Senior-level expertise, unlimited requests, avg. 48 hour delivery.",
-        "price": "1995",
-        "priceCurrency": "EUR",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "1995",
-          "priceCurrency": "EUR",
-          "unitText": "MONTH"
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Project Based",
-        "description": "Best for one-off projects where you need a senior designer to ship something specific. Pay only for the time you need.",
-        "price": "100",
-        "priceCurrency": "EUR",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "100",
-          "priceCurrency": "EUR",
-          "unitText": "HOUR"
-        }
-      }
-    ],
     "knowsAbout": [
       "Design Strategy",
       "Brand Identity",

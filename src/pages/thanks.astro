@@ -2,29 +2,21 @@
 // cal.com redirects here after a booking ("Redirect on booking"), forwarding the
 // booking details as query parameters. We show the time, record booking_completed,
 // then strip the query so name/email never reach analytics or browser history.
-import Base from '../layouts/Base.astro';
+import Redesign from '../layouts/Redesign.astro';
 import { site } from '../data/site';
 ---
-<Base title="You're booked | Mattia Bernini" noindex>
-  <div class="utility-page_component thanks">
-    <div class="utility-page_wrapper thanks_wrap">
-      <div class="is-highlight-capsule-2 thanks_tag">Discovery call booked</div>
-      <h1 class="thanks_title">Talk soon<span data-thanks-name></span>!</h1>
-      <p class="thanks_when" data-thanks-when hidden></p>
-      <p class="thanks_note">A calendar invite with the meeting link is on its way to your inbox.</p>
-      <div class="thanks_actions">
-        <a class="btn_primary w-inline-block" href="/">
-          <img alt="Mattia Bernini" class="img_profile is-mattia" src="/images/profile-p-500.webp?v=2" width="48" height="48" />
-          <div class="btn-txt_wrap">
-            <div class="btn-headingg-wrap"><div class="txt-btn-primary">Back to the site</div></div>
-            <div class="btn-subtxt-wrap"><div>See more work while you wait</div></div>
-          </div>
-        </a>
-        <a class="thanks_link" href={site.links.whatsapp} target="_blank" rel="noopener">Questions before the call? WhatsApp me</a>
-      </div>
+<Redesign title="You're booked | Mattia Bernini" noindex>
+  <main class="note">
+    <canvas aria-hidden="true"></canvas>
+    <div class="note__in">
+      <h1>Talk soon<span data-thanks-name></span>!</h1>
+      <p class="when" data-thanks-when hidden></p>
+      <p>A calendar invite with the meeting link is on its way to your inbox.</p>
+      <a class="cta" href="/">Back to the site</a>
+      <a class="more" href={site.links.whatsapp} target="_blank" rel="noopener">Questions before the call? WhatsApp me</a>
     </div>
-  </div>
-</Base>
+  </main>
+</Redesign>
 
 <script is:inline>
 (() => {
@@ -47,13 +39,18 @@ import { site } from '../data/site';
   if (location.search) history.replaceState(null, '', '/thanks');
 })();
 </script>
-
 <style>
-  .thanks_wrap { max-width: 32rem; gap: 1.25rem; align-items: center; }
-  .thanks_tag { align-self: center; }
-  .thanks_title { font-family: "Tiempos Text", Verdana, sans-serif; font-weight: 700; font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); line-height: 1.1; }
-  .thanks_when { font-size: 1.125rem; font-weight: 600; color: #6111eb; }
-  .thanks_note { color: #444; }
-  .thanks_actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: .5rem; }
-  .thanks_link { color: #111; font-size: .9rem; }
+  .note { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 24px; isolation: isolate; box-sizing: border-box; }
+  .note canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
+  .note__in { max-width: 460px; display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .note h1 { margin: 0; font-family: 'Bernini Ink', serif; font-weight: 400; font-size: clamp(38px, 9vw, 60px); line-height: 1.05; letter-spacing: -.01em; color: #fff; }
+  .note p { margin: 0; font-size: 16px; line-height: 24px; color: #b0b0b0; text-wrap: balance; }
+  .note .when { color: var(--accent); }
+  .note .cta { margin-top: 12px; padding: 0 24px; }
+  .note .more { font-size: 14px; color: #b0b0b0; text-underline-offset: 4px; }
 </style>
+<script>
+  import { initDither } from '../scripts/dither';
+  const cv = document.querySelector<HTMLCanvasElement>('.note canvas');
+  if (cv) initDither(cv, { host: cv.parentElement as HTMLElement, shape: 'field', pixel: 3 });
+</script>

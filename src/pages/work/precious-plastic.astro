@@ -8,27 +8,19 @@ import ThenNow from '../../components/case/ThenNow.astro';
 import { next, INTROS } from '../../data/cases';
 // Precious Plastic case study, built on the shared case template (components/case).
 // Most photos are hotlinked from One Army / Precious Plastic's CDN: self-host before going live.
-const A = 'https://cdn.prod.website-files.com/5f85593f825a45ae8e699102/';
-const P = 'https://cdn.prod.website-files.com/5e004b03e5da773c54823bfb/';
 const PROMO = '8J7JZcsoHyA';
 const logo = [
-  [A + '5f8e9d54e0a2d9c15fedf959_precious_plastic_logo_small.jpeg', 'Old logo', 'Hard to draw, vectorize and use.'],
-  [A + '5f8e9d54ad6d753637716da2_overview-all-logos-1500x829.jpeg', 'Community', 'We asked the community to submit their ideas.'],
-  [A + '5f8e9d559a0f000f245a2e95_logo_sketch-1500x1483.jpeg', 'Sketches', 'We selected the best ideas and refined them.'],
-  [A + '5f8e9d5585639ecf99cb5578_last-vote-1500x785.jpeg', 'Final vote', 'Top three, cleaned up and put to a vote.'],
+  ['/images/pp/logo-step-old.webp', 'Old logo', 'Hard to draw, vectorize and use.'],
+  ['/images/pp/logo-step-community.webp', 'Community', 'We asked the community to submit their ideas.'],
+  ['/images/pp/logo-step-sketches.webp', 'Sketches', 'We selected the best ideas and refined them.'],
+  ['/images/pp/logo-step-vote.webp', 'Final vote', 'Top three, cleaned up and put to a vote.'],
   ['/images/pp/logo-v1.svg', 'New logo', 'Inspired and chosen by the community.'],
-];
-const v3: [string, string, string][] = [
-  ['Feb 2017', P + '5e0fedfe6a42a465fc500c66_banan-campaign.jpg', 'The “go bananas” campaign: 200 people applied, €20k raised to fund V3.'],
-  ['Spring 2017', P + '5e13257cc5e98c3259fe8fe1_helmond.jpg', 'A team of 12 moves into the workspace in Helmond.'],
-  ['Summer 2017', A + '5f99380e402dd31cf3158cf3_shipping%20container%20in%20eindhoven%20ready%20to%20go%20to%20kenia.jpg', 'A whole recycling workspace inside a shipping container.'],
-  ['Oct 2017', P + '5e0ffd1f946b12015cabff71_products.jpg', 'Launch: online, then a full exhibition at Dutch Design Week.'],
 ];
 const collabs = [
   ['UN-Habitat', 'Our first pilot: a chicken shed turned recycling workspace, run with the local government', 'Kisii, Kenya · 2017–18', 'https://i.ytimg.com/vi/4aPR45Dju-w/hqdefault.jpg', 'https://www.youtube.com/watch?v=4aPR45Dju-w', '/images/partners/unhabitat-white.png'],
   ['Parley for the Oceans', 'An educational recycling workspace in a shipping container', 'Malé, Maldives · 2017–19', 'https://i.ytimg.com/vi/Pf-foTVBmMQ/hqdefault.jpg', 'https://www.youtube.com/watch?v=Pf-foTVBmMQ', '/images/partners/parley-white.png'],
   ['Jaden Smith', 'A boardroom table from recycled plastic', 'Los Angeles · 2019', 'https://i.ytimg.com/vi/VlsAw1LlnCs/hqdefault.jpg', 'https://www.youtube.com/watch?v=VlsAw1LlnCs', ''],
-  ['Grameen Foundation', 'Muhammad Yunus · Precious Plastic meets Grameen', 'Dhaka, Bangladesh', A + '5fb1497b3539885035fcf11c_group%20of%20people%20posing%20for%20picture.jpg', '', '/images/partners/grameen-white.png'],
+  ['Grameen Foundation', 'Muhammad Yunus · Precious Plastic meets Grameen', 'Dhaka, Bangladesh', '/images/pp/grameen-group.webp', '', '/images/partners/grameen-white.png'],
   ['Rise for Good', 'Princess Lara Faisal · An all-women recycling workspace', 'Amman, Jordan · 2021', 'https://i.ytimg.com/vi/62paZrW7OXU/hqdefault.jpg', 'https://www.youtube.com/watch?v=62paZrW7OXU', ''],
   ['Moët Hennessy', 'Sheetpress Pro and Shredder Pro to scale Victor’s recycling business', 'Lagos, Nigeria · 2021', 'https://i.ytimg.com/vi/iSGz05O5Meg/hqdefault.jpg', 'https://www.youtube.com/watch?v=iSGz05O5Meg', '/images/partners/moet-white.png'],
   ['UNHCR', 'Recycling workspace in the Sahrawi refugee camps, the biggest in the Universe', 'Tindouf, Algeria · 2021', 'https://i.ytimg.com/vi/3yxHtSx2d4I/hqdefault.jpg', 'https://www.youtube.com/watch?v=3yxHtSx2d4I', '/images/partners/unhcr-white.png'],

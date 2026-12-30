@@ -533,7 +533,7 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         const set = () => document.documentElement.classList.toggle('home-clear', stackScroller.scrollLeft < stackScroller.clientWidth * 0.5);
         set(); stackScroller.addEventListener('scroll', set, { passive: true });
       };
-      const wall = document.querySelector<HTMLElement>('.wall'), preview = new URLSearchParams(location.search).has('home');
+      const wall = document.querySelector<HTMLElement>('.wall');
       // Phone loader (first visit per session, or ?loader): the name resolves out of dither on its own, then the grid of
       // work appears far out behind it, tile by tile, and the camera dives into the first image, which is the home.
       const mroot = document.documentElement, mld = mroot.classList.contains('mld-on');
@@ -582,13 +582,6 @@ const star = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
         else { wall.classList.add('no-reel'); mldEnd(); }
       }).catch(() => { wall.classList.add('no-reel'); mldEnd(); });
       else if (mld) mldEnd();
-
-      // ?home on a computer opens the phone version in a phone-sized frame.
-      if (!phone.matches && preview && self === top) {
-        const box = document.createElement('div'); box.className = 'lab-phone';
-        box.innerHTML = `<iframe src="/" title="Phone preview"></iframe>`;
-        document.body.append(box);
-      }
 
       // Swipe hint, on every load: a cursor drags to the left and Work peeks in with it.
       // The second drag pulls the tabs in too. A swipe or tap at any moment ends it and shows the tabs.

@@ -9,7 +9,7 @@ interface Props { years?: [number, number]; title: string; metaTitle: string; de
   side?: { title: string; position: string; resp: string[]; wins: string[] } }
 const { years, title, metaTitle, description, intro, tone, video, poster, next, logo, side } = Astro.props;
 ---
-<Redesign title={metaTitle} description={description} noindex>
+<Redesign title={metaTitle} description={description}>
   <script is:inline>
     (function () { var q = new URLSearchParams(location.search), d = document.documentElement;
       // opened directly on desktop: show it as the homepage takeover, so the sidebar and columns are there
