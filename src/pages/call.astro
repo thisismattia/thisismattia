@@ -1,0 +1,52 @@
+---
+// Tracked link to the booking page, for places outside the site (LinkedIn Featured, posts, email):
+// https://thisismattia.com/call?utm_source=linkedin&utm_medium=social&utm_campaign=featured
+// GA4 records the visit and its source, then the visitor goes straight on to cal.com.
+// After booking, cal.com returns to /thanks, which records booking_completed in the same visit.
+// Self-contained on purpose: no layout, so nothing slows the redirect down.
+import { site } from '../data/site';
+const title = 'Book a 15-min discovery call | Mattia Bernini';
+const description = 'Pick a time for a 15-minute call with Mattia Bernini, senior designer.';
+const image = site.url + '/images/call-preview.png';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="preconnect" href="https://cal.com" />
+    <noscript><meta http-equiv="refresh" content={`0;url=${site.links.booking}`} /></noscript>
+    <script is:inline define:vars={{ gaId: site.gaId, to: site.links.booking }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      var gone = false;
+      function go() { if (!gone) { gone = true; location.replace(to); } }
+      gtag('js', new Date());
+      // same rule as the rest of the site: previews and Mattia's own browsers are internal traffic
+      var cfg = {}, internal = !/^(www\.)?thisismattia\.com$/.test(location.hostname);
+      try { if (localStorage.getItem('tm_internal') === '1') internal = true; } catch (e) {}
+      if (internal) cfg.traffic_type = 'internal';
+      gtag('config', gaId, cfg);
+      // leave as soon as GA has the click; never wait longer than 1.5 s (slow network, ad blocker)
+      gtag('event', 'book_click', { location: 'call_link', event_callback: go });
+      setTimeout(go, 1500);
+      var s = document.createElement('script'); s.async = true; s.onerror = go;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId; document.head.appendChild(s);
+    </script>
+    <style is:inline>
+      html { background: #0e0e0e; color: #8a8a8a; font: 16px/1.5 system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+      a { color: #fff; }
+    </style>
+  </head>
+  <body><p>Opening the calendar… <a href={site.links.booking}>Open it now</a></p></body>
+</html>
