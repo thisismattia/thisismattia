@@ -34,8 +34,17 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="preload" href="/fonts/Bernini-Ink.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
     <script is:inline define:vars={{ gaId: site.gaId }}>
+      (function () {
+      var q = new URLSearchParams(location.search), isCase = location.pathname.indexOf('/work/') === 0;
+      // A case inside the homepage: no second GA, its events go through the homepage's
+      if (isCase && q.has('embed') && window.top !== window) { try { window.gtag = function () { parent.gtag.apply(parent, arguments); }; } catch (e) {} return; }
+      // A case link opened on desktop is replaced by the homepage with the case open (CaseLayout): that page counts, not this one
+      if (isCase && !q.has('solo') && window.top === window && innerWidth > 760) {
+        window.__tmSkip = true;
+        try { sessionStorage.setItem('tm_ref', document.referrer); } catch (e) {}
+        return;
+      }
       window.dataLayer = window.dataLayer || [];
       var gtag = (window.gtag = function () { dataLayer.push(arguments); });
       gtag('js', new Date());
@@ -43,13 +52,20 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       // opened the site once with ?internal=1 (undo with ?internal=0).
       var internal = !/^(www\.)?thisismattia\.com$/.test(location.hostname);
       try {
-        var q = new URLSearchParams(location.search);
         if (q.has('internal')) q.get('internal') === '0' ? localStorage.removeItem('tm_internal') : localStorage.setItem('tm_internal', '1');
         if (localStorage.getItem('tm_internal') === '1') internal = true;
       } catch (e) {}
       var cfg = {};
       if (internal) cfg.traffic_type = 'internal';
+      // that homepage: report the case's own address, with its campaign tags and the site the visitor came from
+      if (q.get('open')) {
+        var open = q.get('open'); q.delete('open');
+        cfg.page_location = location.origin + open + (q.toString() ? '?' + q : '');
+        try { var ref = sessionStorage.getItem('tm_ref'); if (ref !== null) cfg.page_referrer = ref; sessionStorage.removeItem('tm_ref'); } catch (e) {}
+      }
       gtag('config', gaId, cfg);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId; document.head.appendChild(s);
+      })();
     </script>
   </head>
   <body>

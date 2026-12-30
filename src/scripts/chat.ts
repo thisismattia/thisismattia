@@ -2,6 +2,7 @@
 // One question at a time: Mattia "types", the line streams in, then the field arrives.
 // Adapted from the Chef Marino form (form-v5). Sends to data-endpoint (workers/contact in this repo).
 // Only ?demo=1 runs it without sending. If sending fails, the visitor can email the same answers instead.
+import { casesRead, send } from './track';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
@@ -186,7 +187,12 @@ export function initChat(root: HTMLElement) {
   }
   const hurry = () => { if (tl && busy) { tl.progress(1); return true; } return false; };
 
+  // which questions get answered, once each: the last one shows where people give up. Only the question's name, never the answer.
+  const counted = new Set<string>();
+  const count = (id: string) => { if (id === 'review' || counted.has(id)) return; counted.add(id); send('contact_step', { step: `${String(FLOW.indexOf(id) + 1).padStart(2, '0')}_${id}` }); };
+
   function go(next: string) {
+    count(st.cur);
     st.hist.push(st.cur); st.cur = next; save();
     if (REDUCED) return render(1);
     gsap.to(now, { autoAlpha: 0, y: -10, duration: 0.2, ease: 'power1.in', onComplete: () => { gsap.set(now, { clearProps: 'all' }); render(1); } });
@@ -233,10 +239,10 @@ export function initChat(root: HTMLElement) {
     if (!st.hist.length) return;
     tl?.kill(); busy = false; st.cur = st.hist.pop()!; save(); render(-1);
   }
-  function send(btn: HTMLButtonElement) {
+  function submit(btn: HTMLButtonElement) {
     if (st.sending) return;
     st.sending = true; btn.disabled = true; btn.innerHTML = 'Sending…';
-    const done = () => { st.sending = false; busy = false; (window as any).gtag?.('event', 'contact_submit', { help: st.a.help, role: st.a.role }); go('thanks'); };
+    const done = () => { st.sending = false; busy = false; send('contact_submit', { role: st.a.role, help: st.a.help, why: st.a.why, stage: st.a.stage, start: st.a.when, ...casesRead() }); go('thanks'); };
     if (DEMO) { console.info('[chat] demo mode, nothing sent', st.a); setTimeout(done, 800); return; }
     const fd = new FormData();
     Object.entries(st.a).forEach(([k, v]) => fd.append(k, v || ''));
@@ -260,7 +266,7 @@ export function initChat(root: HTMLElement) {
     if (t.hasAttribute('data-chat-back')) return goBack();
     if (t.hasAttribute('data-chat-send')) return submitText();
     if (t.hasAttribute('data-chat-skip')) { if (busy) return; st.a[STEPS[st.cur].key!] = ''; busy = true; return advance(); }
-    if (t.hasAttribute('data-chat-submit')) return send(t as HTMLButtonElement);
+    if (t.hasAttribute('data-chat-submit')) return submit(t as HTMLButtonElement);
     if (t.hasAttribute('data-chat-edit')) return edit(t.dataset.chatEdit!);
     if (t.hasAttribute('data-chat-restart')) { if (st.sending) return; st = { a: {}, hist: [], cur: 'name', sending: false }; busy = false; editing = false; save(); return render(1); }
     if (t.hasAttribute('data-chat-next')) return submitMulti();
